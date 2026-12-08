@@ -9,7 +9,7 @@
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;600&family=Newsreader:ital,opsz,wght@0,6..72,500;0,6..72,600;1,6..72,500&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;600&family=Newsreader:ital,opsz,wght@0,6..72,500;0,6..72,600;1,6..72,500&family=Noto+Sans+SC:wght@400;500;600&family=Noto+Serif+SC:wght@500;600&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" crossorigin="anonymous">
   <link rel="stylesheet" href="./site/styles.css">
 
@@ -33,20 +33,23 @@
     <div class="container header-inner">
       <a class="brand" href="./" id="reader-brand-home">
         <img class="brand-mark" src="./site/assets/favicon.svg" alt="" width="24" height="24">
-        <span>AI Safety in 100 Days</span>
+        <span id="reader-brand-title">AI Safety in 100 Days</span>
       </a>
 
-      <nav class="header-nav" aria-label="Reader navigation">
-        <a href="./">Overview</a>
-        <a href="./#curriculum">Curriculum</a>
-        <a href="./reader.html?doc=guides/STUDY_TRACKS.md">Tracks</a>
-        <a href="./reader.html?doc=guides/GLOSSARY.md">Glossary</a>
-        <a href="./reader.html?doc=labs/README.md">Labs</a>
+      <nav class="header-nav" id="reader-top-nav" aria-label="Reader navigation">
+        <a href="./" id="nav-overview">Overview</a>
+        <a href="./#curriculum" id="nav-curriculum">Curriculum</a>
+        <a href="./reader.html?doc=guides/STUDY_TRACKS.md" id="nav-tracks">Tracks</a>
+        <a href="./reader.html?doc=guides/GLOSSARY.md" id="nav-glossary">Glossary</a>
+        <a href="./reader.html?doc=labs/README.md" id="nav-labs">Labs</a>
       </nav>
 
       <div class="header-actions">
         <button type="button" class="icon-btn mobile-drawer-btn" id="mobile-drawer-btn" aria-expanded="false" aria-controls="reader-sidebar">
           Index
+        </button>
+        <button type="button" class="icon-btn lang-switch" id="lang-toggle" aria-label="Switch interface language">
+          中文
         </button>
         <button type="button" class="icon-btn" id="theme-toggle" aria-label="Toggle color theme">
           <span id="theme-label">Dark</span>
@@ -78,6 +81,8 @@
         </div>
       </div>
 
+      <aside class="reader-lang-note" id="reader-lang-note" hidden></aside>
+
       <article class="markdown-body" id="reader-article">
         <p>Loading document...</p>
       </article>
@@ -86,7 +91,7 @@
     </main>
 
     <aside class="reader-toc" id="reader-toc" aria-label="On this page">
-      <h2 class="toc-title">On This Page</h2>
+      <h2 class="toc-title" id="toc-title">On This Page</h2>
       <ul class="toc-list" id="toc-list"></ul>
     </aside>
   </div>

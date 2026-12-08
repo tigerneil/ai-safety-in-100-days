@@ -20,9 +20,9 @@
 <body>
   <header class="site-header">
     <div class="container header-inner">
-      <a class="brand" href="./">
+      <a class="brand" href="./" id="nf-brand">
         <img class="brand-mark" src="./site/assets/favicon.svg" alt="" width="24" height="24">
-        <span>AI Safety in 100 Days</span>
+        <span id="nf-brand-text">AI Safety in 100 Days</span>
       </a>
       <a class="repo-link" href="https://github.com/tigerneil/ai-safety-in-100-days" target="_blank" rel="noopener noreferrer">
         GitHub ↗
@@ -32,17 +32,45 @@
 
   <main class="container notfound-wrap">
     <div class="notfound-card">
-      <p class="kicker">HTTP 404 · Out of Distribution</p>
-      <h1 class="hero-title" style="font-size:clamp(2rem,4vw,2.9rem);">Route Not Found</h1>
-      <p class="hero-lead">
+      <p class="kicker" id="nf-kicker">HTTP 404 · Out of Distribution</p>
+      <h1 class="hero-title" id="nf-title" style="font-size:clamp(2rem,4vw,2.9rem);">Route Not Found</h1>
+      <p class="hero-lead" id="nf-lead">
         The requested document or path does not exist on this deployment. Jump back into Day 1 or explore the full
         100-day technical curriculum.
       </p>
       <div class="hero-cta-row">
-        <a class="btn-primary" href="./">Return to Course Home</a>
-        <a class="btn-secondary" href="./reader.html?doc=curriculum/phase-01-foundations-and-threat-models/day-001.md">Open Day 1 Reader →</a>
+        <a class="btn-primary" id="nf-home-btn" href="./">Return to Course Home</a>
+        <a class="btn-secondary" id="nf-day1-btn" href="./reader.html?doc=curriculum/phase-01-foundations-and-threat-models/day-001.md">Open Day 1 Reader →</a>
       </div>
     </div>
   </main>
+
+  <script>
+    (function () {
+      var isZh = false;
+      try {
+        var q = new URLSearchParams(window.location.search);
+        isZh =
+          window.location.pathname.indexOf("/zh") !== -1 ||
+          q.get("lang") === "zh" ||
+          localStorage.getItem("aisafety100_lang") === "zh";
+      } catch (_e) {}
+      if (!isZh) return;
+      document.documentElement.lang = "zh-CN";
+      document.title = "页面未找到 — 100 天掌握 AI 安全";
+      document.getElementById("nf-brand").href = "./zh/";
+      document.getElementById("nf-brand-text").textContent = "100 天掌握 AI 安全";
+      document.getElementById("nf-kicker").textContent = "HTTP 404 · 超出分布范围";
+      document.getElementById("nf-title").textContent = "页面路径不存在";
+      document.getElementById("nf-lead").textContent =
+        "你访问的页面或文档路径在当前部署中不存在，可以返回中文首页或直接开始第 1 天课程。";
+      var homeBtn = document.getElementById("nf-home-btn");
+      homeBtn.href = "./zh/";
+      homeBtn.textContent = "返回中文首页";
+      var day1Btn = document.getElementById("nf-day1-btn");
+      day1Btn.href = "./reader.html?doc=curriculum/phase-01-foundations-and-threat-models/day-001.md&lang=zh";
+      day1Btn.textContent = "打开第 1 天阅读器 →";
+    })();
+  </script>
 </body>
 </html>

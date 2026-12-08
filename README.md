@@ -2,7 +2,7 @@
 
 > **From a 2020 single-line prompt ([`Day1.md`](Day1.md): `# What is safety`) to a full 100-day technical curriculum and pure-Python simulation suite for the 2026–2035 era of reasoning models, tool-using agents, and automated AI R&D.**
 >
-> **Course Website & Interactive Reader:** [tigerneil.github.io/ai-safety-in-100-days](https://tigerneil.github.io/ai-safety-in-100-days/)
+> **Course Website & Interactive Reader:** [English](https://tigerneil.github.io/ai-safety-in-100-days/) · [中文版](https://tigerneil.github.io/ai-safety-in-100-days/zh/)
 
 ---
 

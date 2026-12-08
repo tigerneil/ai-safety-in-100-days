@@ -1,5 +1,5 @@
 /* ==========================================================================
-   AI Safety in 100 Days — Landing Page Interactivity
+   AI Safety in 100 Days — Bilingual Landing Page Interactivity (EN / 中文)
    ========================================================================== */
 
 (function () {
@@ -9,7 +9,10 @@
   const STORAGE_THEME_KEY = "aisafety100_theme";
   const REPO_URL = "https://github.com/tigerneil/ai-safety-in-100-days";
 
-  const REGIME_NOTES = {
+  const SITE_BASE = (document.documentElement.getAttribute("data-site-base") || ".").replace(/\/$/, "");
+  const LANG = document.documentElement.getAttribute("data-lang") === "zh" ? "zh" : "en";
+
+  const DEFAULT_REGIME_NOTES = {
     regressional: "Regressional: noisy evaluator variance selects extreme proxy outliers; KL+LCB avoids tail noise.",
     extremal: "Extremal: proxy tracks utility near support center, then flips outside the calibration boundary.",
     causal: "Causal: optimizing an upstream proxy indicator breaks the spurious link while KL+LCB holds.",
@@ -17,6 +20,7 @@
   };
 
   let courseData = null;
+  let zhPack = null;
   let activeRegime = "regressional";
   let activePhaseFilter = "all";
   let searchQuery = "";
@@ -24,6 +28,49 @@
   let openPhases = new Set([1]);
   let doneDays = new Set();
   let activeTrackId = "ml-safety";
+
+  function tUi(key, fallback, vars) {
+    let str = LANG === "zh" && zhPack?.ui?.[key] ? zhPack.ui[key] : fallback;
+    if (vars) {
+      Object.entries(vars).forEach(([k, v]) => {
+        str = str.replaceAll(`{${k}}`, String(v));
+      });
+    }
+    return str;
+  }
+
+  function getPhaseLoc(phase) {
+    if (LANG === "zh" && zhPack?.phases?.[String(phase.number)]) {
+      return { ...phase, ...zhPack.phases[String(phase.number)] };
+    }
+    return phase;
+  }
+
+  function getDayLoc(dayObj) {
+    if (LANG === "zh" && zhPack?.days?.[String(dayObj.day)]) {
+      return { ...dayObj, ...zhPack.days[String(dayObj.day)] };
+    }
+    return dayObj;
+  }
+
+  function getGuideLoc(guide) {
+    if (LANG === "zh" && zhPack?.guides?.[guide.id]) {
+      return { ...guide, ...zhPack.guides[guide.id] };
+    }
+    return guide;
+  }
+
+  function getTrackLoc(track) {
+    if (LANG === "zh" && zhPack?.tracks?.[track.id]) {
+      return { ...track, ...zhPack.tracks[track.id] };
+    }
+    return track;
+  }
+
+  function readerHref(docPath) {
+    const langSuffix = LANG === "zh" ? "&lang=zh" : "";
+    return `${SITE_BASE}/reader.html?doc=${encodeURIComponent(docPath)}${langSuffix}`;
+  }
 
   function loadDoneDays() {
     try {
@@ -49,7 +96,7 @@
 
     function syncLabel() {
       const isDark = document.documentElement.getAttribute("data-theme") === "dark";
-      label.textContent = isDark ? "Light" : "Dark";
+      label.textContent = isDark ? tUi("themeLight", "Light") : tUi("themeDark", "Dark");
       btn.setAttribute("aria-pressed", String(isDark));
     }
 
@@ -119,7 +166,6 @@
     const zeroY = yScale(0);
     let markup = "";
 
-    // Horizontal reference lines & axis ticks
     yTicks.forEach((v) => {
       const y = yScale(v).toFixed(1);
       const isZero = v === 0;
@@ -131,23 +177,20 @@
       markup += `<line x1="${pad.left}" y1="${zeroY.toFixed(1)}" x2="${W - pad.right}" y2="${zeroY.toFixed(1)}" stroke="var(--rule-strong)" stroke-width="1" />`;
     }
 
-    // Axes frame lines
     markup += `<line x1="${pad.left}" y1="${pad.top}" x2="${pad.left}" y2="${H - pad.bottom}" stroke="var(--rule-strong)" stroke-width="1" />`;
     markup += `<line x1="${pad.left}" y1="${H - pad.bottom}" x2="${W - pad.right}" y2="${H - pad.bottom}" stroke="var(--rule-strong)" stroke-width="1" />`;
 
-    // X-axis K ticks
     pts.forEach((p, idx) => {
       const x = xScale(idx).toFixed(1);
       markup += `<text x="${x}" y="${H - pad.bottom + 16}" text-anchor="middle" fill="var(--ink-muted)" font-family="var(--font-mono)" font-size="10">${p.budgetK}</text>`;
     });
-    markup += `<text x="${W / 2}" y="${H - 3}" text-anchor="middle" fill="var(--ink-muted)" font-family="var(--font-mono)" font-size="9.5">Optimization Budget K (Best-of-K)</text>`;
+    const axisLabel = escapeHtml(tUi("chartAxisX", "Optimization Budget K (Best-of-K)"));
+    markup += `<text x="${W / 2}" y="${H - 3}" text-anchor="middle" fill="var(--ink-muted)" font-family="var(--font-mono)" font-size="9.5">${axisLabel}</text>`;
 
-    // Data curves
     markup += `<path d="${buildPath("proxy")}" fill="none" stroke="var(--slate-curve)" stroke-width="1.9" stroke-dasharray="5 4" />`;
     markup += `<path d="${buildPath("unmitigated")}" fill="none" stroke="var(--accent)" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" />`;
     markup += `<path d="${buildPath("combined")}" fill="none" stroke="var(--pass)" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" />`;
 
-    // Hover crosshair & interactive columns
     markup += `<line id="chart-crosshair" x1="0" y1="${pad.top}" x2="0" y2="${H - pad.bottom}" stroke="var(--ink-muted)" stroke-width="1" stroke-dasharray="2 2" opacity="0" />`;
 
     pts.forEach((p, idx) => {
@@ -157,20 +200,21 @@
 
       const sliceW = iw / pts.length;
       const rx = (Number(cx) - sliceW / 2).toFixed(1);
-      markup += `<rect x="${rx}" y="${pad.top}" width="${sliceW.toFixed(1)}" height="${ih}" fill="transparent" data-idx="${idx}" style="cursor:crosshair" tabindex="0" role="button" aria-label="Budget K=${p.budgetK}: Proxy ${p.proxy}, Unmitigated ${p.unmitigated}, KL+LCB ${p.combined}" />`;
+      markup += `<rect x="${rx}" y="${pad.top}" width="${sliceW.toFixed(1)}" height="${ih}" fill="transparent" data-idx="${idx}" style="cursor:crosshair" tabindex="0" role="button" aria-label="K=${p.budgetK}: R=${p.proxy}, U=${p.unmitigated}, KL+LCB=${p.combined}" />`;
     });
 
     svg.innerHTML = markup;
 
     const noteEl = document.getElementById("figure-regime-note");
     if (noteEl) {
-      noteEl.textContent = REGIME_NOTES[regimeName] || "";
+      const zhNote = LANG === "zh" ? zhPack?.regimes?.[regimeName]?.note : null;
+      noteEl.textContent = zhNote || DEFAULT_REGIME_NOTES[regimeName] || "";
     }
 
     function updateReadout(idx) {
       const p = pts[idx];
       if (!p) return;
-      document.getElementById("readout-k").textContent = `K = ${p.budgetK}`;
+      document.getElementById("readout-k").textContent = `${tUi("budgetPrefix", "K = ")}${p.budgetK}`;
       document.getElementById("readout-proxy").textContent = p.proxy.toFixed(3);
       document.getElementById("readout-unmit").textContent = p.unmitigated.toFixed(3);
       document.getElementById("readout-mit").textContent = p.combined.toFixed(3);
@@ -216,14 +260,20 @@
     const pct = Math.round((count / total) * 100);
     const textEl = document.getElementById("progress-text");
     const fillEl = document.getElementById("progress-fill");
-    if (textEl) textEl.textContent = `${count} / ${total} days complete`;
+    if (textEl) {
+      textEl.textContent = tUi("progressText", `${count} / ${total} days complete`, {
+        done: count,
+        total,
+      });
+    }
     if (fillEl) fillEl.style.width = `${pct}%`;
   }
 
   function renderPhaseFilterPills() {
     const wrap = document.getElementById("phase-filter-pills");
     if (!wrap || !courseData) return;
-    let html = `<button type="button" class="filter-pill ${activePhaseFilter === "all" ? "is-active" : ""}" data-phase="all">All</button>`;
+    const allLabel = escapeHtml(tUi("all", "All"));
+    let html = `<button type="button" class="filter-pill ${activePhaseFilter === "all" ? "is-active" : ""}" data-phase="all">${allLabel}</button>`;
     courseData.phases.forEach((p) => {
       const active = String(activePhaseFilter) === String(p.number);
       html += `<button type="button" class="filter-pill ${active ? "is-active" : ""}" data-phase="${p.number}">P${p.number}</button>`;
@@ -255,16 +305,23 @@
     let html = "";
     let totalShownDays = 0;
 
-    filteredPhases.forEach((phase) => {
-      const phaseDays = courseData.days.filter((d) => {
-        if (d.phase !== phase.number) return false;
+    filteredPhases.forEach((rawPhase) => {
+      const phase = getPhaseLoc(rawPhase);
+      const phaseDays = courseData.days.filter((rawDay) => {
+        if (rawDay.phase !== phase.number) return false;
         if (!q) return true;
+        const locDay = getDayLoc(rawDay);
         return (
-          d.title.toLowerCase().includes(q) ||
-          d.thesis.toLowerCase().includes(q) ||
-          `day ${d.day}`.includes(q) ||
-          pad3(d.day).includes(q) ||
-          phase.title.toLowerCase().includes(q)
+          locDay.title.toLowerCase().includes(q) ||
+          locDay.thesis.toLowerCase().includes(q) ||
+          rawDay.title.toLowerCase().includes(q) ||
+          rawDay.thesis.toLowerCase().includes(q) ||
+          `day ${rawDay.day}`.includes(q) ||
+          `第 ${rawDay.day} 天`.includes(q) ||
+          `第${rawDay.day}天`.includes(q) ||
+          pad3(rawDay.day).includes(q) ||
+          phase.title.toLowerCase().includes(q) ||
+          rawPhase.title.toLowerCase().includes(q)
         );
       });
 
@@ -275,10 +332,15 @@
       const phaseDoneCount = phaseAllDays.filter((d) => doneDays.has(d.day)).length;
       const isOpen = Boolean(q) || expandAll || activePhaseFilter !== "all" || openPhases.has(phase.number);
 
+      const badgeText =
+        LANG === "zh"
+          ? `第 ${String(phase.number).padStart(2, "0")} 阶段 · D${phase.dayStart}–${phase.dayEnd}`
+          : `PHASE ${String(phase.number).padStart(2, "0")} · D${phase.dayStart}–${phase.dayEnd}`;
+
       html += `
         <article class="phase-block ${isOpen ? "is-open" : ""}" data-phase-num="${phase.number}">
           <button type="button" class="phase-trigger" aria-expanded="${isOpen}" id="phase-toggle-${phase.number}">
-            <span class="phase-badge">PHASE ${String(phase.number).padStart(2, "0")} · D${phase.dayStart}–${phase.dayEnd}</span>
+            <span class="phase-badge">${escapeHtml(badgeText)}</span>
             <span class="phase-heading-wrap">
               <h3 class="phase-title">${escapeHtml(phase.title)}</h3>
               <p class="phase-question">${escapeHtml(phase.question)}</p>
@@ -291,18 +353,25 @@
 
           <div class="phase-body">
             <div class="phase-subbar">
-              <span><strong>Capstone:</strong> ${escapeHtml(phase.labTitle)}</span>
+              <span><strong>${escapeHtml(tUi("capstoneLabel", "Capstone:"))}</strong> ${escapeHtml(phase.labTitle)}</span>
               <div class="phase-sublinks">
-                <a class="text-link" href="./reader.html?doc=${encodeURIComponent(phase.overviewDoc)}">Phase Overview</a>
-                <a class="text-link" href="./reader.html?doc=${encodeURIComponent(phase.labDoc)}">Lab Guide (${phase.labTests} tests)</a>
+                <a class="text-link" href="${readerHref(phase.overviewDoc)}">${escapeHtml(tUi("phaseOverview", "Phase Overview"))}</a>
+                <a class="text-link" href="${readerHref(phase.labDoc)}">${escapeHtml(tUi("labGuide", `Lab Guide (${phase.labTests} tests)`, { tests: phase.labTests }))}</a>
               </div>
             </div>
 
             <ul class="day-rows">
               ${phaseDays
-                .map((d) => {
+                .map((rawDay) => {
+                  const d = getDayLoc(rawDay);
                   const isDone = doneDays.has(d.day);
                   const isCapstone = d.day % 10 === 0;
+                  const dayHeading =
+                    LANG === "zh"
+                      ? `第 ${d.day} 天：${d.title}`
+                      : `Day ${d.day}: ${d.title}`;
+                  const wordLabel = `${d.wordCount.toLocaleString()} ${tUi("wordUnit", "words")}`;
+                  const cbAria = tUi("markCheckboxLabel", `Mark Day ${d.day} complete`, { day: d.day });
                   return `
                     <li class="day-row ${isDone ? "is-done" : ""} ${isCapstone ? "is-capstone" : ""}">
                       <input
@@ -311,16 +380,16 @@
                         id="check-day-${d.day}"
                         data-day="${d.day}"
                         ${isDone ? "checked" : ""}
-                        aria-label="Mark Day ${d.day} complete"
+                        aria-label="${escapeHtml(cbAria)}"
                       >
                       <span class="day-num tabular">${pad3(d.day)}</span>
                       <div class="day-content">
-                        <a class="day-link" href="./reader.html?doc=${encodeURIComponent(d.doc)}">
-                          Day ${d.day}: ${escapeHtml(d.title)}
+                        <a class="day-link" href="${readerHref(d.doc)}">
+                          ${escapeHtml(dayHeading)}
                         </a>
                         <p class="day-thesis">${escapeHtml(d.thesis)}</p>
                       </div>
-                      <span class="day-stats tabular">${d.wordCount.toLocaleString()}w</span>
+                      <span class="day-stats tabular">${escapeHtml(wordLabel)}</span>
                     </li>
                   `;
                 })
@@ -332,7 +401,12 @@
     });
 
     if (totalShownDays === 0) {
-      container.innerHTML = `<div class="empty-state">No lessons match "<strong>${escapeHtml(searchQuery)}</strong>". Try clearing the filter or searching another concept.</div>`;
+      const emptyMsg = tUi(
+        "emptySearch",
+        `No lessons match "${searchQuery}". Try clearing the filter or searching another concept.`,
+        { query: escapeHtml(searchQuery) }
+      );
+      container.innerHTML = `<div class="empty-state">${emptyMsg}</div>`;
       return;
     }
 
@@ -351,7 +425,7 @@
           openPhases.delete(pNum);
           expandAll = false;
           const expBtn = document.getElementById("toggle-expand-all");
-          if (expBtn) expBtn.textContent = "Expand All Phases";
+          if (expBtn) expBtn.textContent = tUi("expandAll", "Expand All Phases");
         }
       });
     });
@@ -369,7 +443,6 @@
         saveDoneDays();
         updateProgressUI();
 
-        // Update phase counter inline without full re-render
         const block = cb.closest(".phase-block");
         if (block) {
           const pNum = Number(block.getAttribute("data-phase-num"));
@@ -408,10 +481,10 @@
         expandAll = !expandAll;
         if (expandAll) {
           courseData.phases.forEach((p) => openPhases.add(p.number));
-          expandBtn.textContent = "Collapse All Phases";
+          expandBtn.textContent = tUi("collapseAll", "Collapse All Phases");
         } else {
           openPhases = new Set([1]);
-          expandBtn.textContent = "Expand All Phases";
+          expandBtn.textContent = tUi("expandAll", "Expand All Phases");
         }
         renderCurriculumList();
       });
@@ -434,12 +507,12 @@
     btn.addEventListener("click", async () => {
       try {
         await navigator.clipboard.writeText(textToCopy);
-        btn.textContent = "Copied";
+        btn.textContent = tUi("copied", "Copied");
         setTimeout(() => {
           btn.textContent = defaultText;
         }, 1500);
       } catch (_e) {
-        btn.textContent = "Copy manually";
+        btn.textContent = tUi("copyManual", "Copy manually");
       }
     });
   }
@@ -448,15 +521,26 @@
     const grid = document.getElementById("labs-grid");
     if (!grid || !courseData) return;
 
+    const copyLabel = tUi("copy", "Copy");
+    const readLabLabel = tUi("readLabGuide", "Read Lab Guide →");
+    const sourceLabel = tUi("source", "Source ↗");
+
     grid.innerHTML = courseData.phases
-      .map((p) => {
+      .map((rawPhase) => {
+        const p = getPhaseLoc(rawPhase);
         const sourceUrl = `${REPO_URL}/tree/master/labs/${p.labSlug}`;
+        const phaseTag =
+          LANG === "zh"
+            ? `第 ${String(p.number).padStart(2, "0")} 阶段 · 第 ${p.dayEnd} 天`
+            : `PHASE ${String(p.number).padStart(2, "0")} · DAY ${p.dayEnd}`;
+        const testsBadge = tUi("testsBadge", `${p.labTests} pytest checks`, { tests: p.labTests });
+        const drillLabel = tUi("dayDrill", `Day ${p.dayEnd} Drill`, { day: p.dayEnd });
         return `
           <article class="lab-entry">
             <div>
               <div class="lab-top">
-                <span class="lab-phase-tag">PHASE ${String(p.number).padStart(2, "0")} · DAY ${p.dayEnd}</span>
-                <span class="lab-tests-tag tabular">${p.labTests} pytest checks</span>
+                <span class="lab-phase-tag">${escapeHtml(phaseTag)}</span>
+                <span class="lab-tests-tag tabular">${escapeHtml(testsBadge)}</span>
               </div>
               <h3 class="lab-title">${escapeHtml(p.labTitle)}</h3>
               <p class="lab-desc">${escapeHtml(p.labHighlight)}</p>
@@ -464,12 +548,12 @@
             <div style="display:flex;flex-direction:column;gap:0.75rem;">
               <div class="cli-bar">
                 <code>${escapeHtml(p.cliCommand)}</code>
-                <button type="button" class="copy-btn" data-cli="${escapeHtml(p.cliCommand)}">Copy</button>
+                <button type="button" class="copy-btn" data-cli="${escapeHtml(p.cliCommand)}">${escapeHtml(copyLabel)}</button>
               </div>
               <div class="lab-links">
-                <a class="text-link" href="./reader.html?doc=${encodeURIComponent(p.labDoc)}">Read Lab Guide →</a>
-                <a class="text-link" href="./reader.html?doc=${encodeURIComponent(`curriculum/${p.slug}/day-${pad3(p.dayEnd)}.md`)}">Day ${p.dayEnd} Drill</a>
-                <a class="text-link" href="${escapeHtml(sourceUrl)}" target="_blank" rel="noopener noreferrer">Source ↗</a>
+                <a class="text-link" href="${readerHref(p.labDoc)}">${escapeHtml(readLabLabel)}</a>
+                <a class="text-link" href="${readerHref(`curriculum/${p.slug}/day-${pad3(p.dayEnd)}.md`)}">${escapeHtml(drillLabel)}</a>
+                <a class="text-link" href="${escapeHtml(sourceUrl)}" target="_blank" rel="noopener noreferrer">${escapeHtml(sourceLabel)}</a>
               </div>
             </div>
           </article>
@@ -478,7 +562,7 @@
       .join("");
 
     grid.querySelectorAll("button[data-cli]").forEach((btn) => {
-      attachCopyHandler(btn, btn.getAttribute("data-cli"), "Copy");
+      attachCopyHandler(btn, btn.getAttribute("data-cli"), copyLabel);
     });
   }
 
@@ -491,7 +575,9 @@
     const guidesEl = document.getElementById("guides-ledger");
     if (!tabsEl || !panelEl || !guidesEl || !courseData) return;
 
-    tabsEl.innerHTML = courseData.tracks
+    const localizedTracks = courseData.tracks.map(getTrackLoc);
+
+    tabsEl.innerHTML = localizedTracks
       .map(
         (t) => `
           <button
@@ -506,34 +592,34 @@
       )
       .join("");
 
-    const activeTrack = courseData.tracks.find((t) => t.id === activeTrackId) || courseData.tracks[0];
+    const activeTrack = localizedTracks.find((t) => t.id === activeTrackId) || localizedTracks[0];
     panelEl.innerHTML = `
       <div>
         <h3>${escapeHtml(activeTrack.title)}</h3>
-        <p class="track-roles"><strong>Target Roles:</strong> ${escapeHtml(activeTrack.targetRoles)}</p>
-        <div class="aside-label">Deep-Dive Priority Sequence</div>
+        <p class="track-roles"><strong>${escapeHtml(tUi("targetRolesLabel", "Target Roles:"))}</strong> ${escapeHtml(activeTrack.targetRoles)}</p>
+        <div class="aside-label">${escapeHtml(tUi("deepDiveLabel", "Deep-Dive Priority Sequence"))}</div>
         <ul class="track-list">
           ${activeTrack.deepPhases.map((item) => `<li>${escapeHtml(item)}</li>`).join("")}
         </ul>
       </div>
       <div class="track-aside">
         <div>
-          <div class="aside-label">Flagship Labs to Extend</div>
+          <div class="aside-label">${escapeHtml(tUi("flagshipLabsLabel", "Flagship Labs to Extend"))}</div>
           <div class="lab-chip-list">
             ${activeTrack.flagshipLabs
               .map(
                 (slug) =>
-                  `<a class="lab-chip" href="./reader.html?doc=${encodeURIComponent(`labs/${slug}/README.md`)}">${escapeHtml(slug)}</a>`
+                  `<a class="lab-chip" href="${readerHref(`labs/${slug}/README.md`)}">${escapeHtml(slug)}</a>`
               )
               .join("")}
           </div>
         </div>
         <div>
-          <div class="aside-label">Signature Proof-of-Work</div>
+          <div class="aside-label">${escapeHtml(tUi("proofOfWorkLabel", "Signature Proof-of-Work"))}</div>
           <p class="lab-desc" style="margin:0;">${escapeHtml(activeTrack.proofOfWork)}</p>
         </div>
         <div>
-          <a class="text-link" href="./reader.html?doc=guides/STUDY_TRACKS.md">Read Full Track Schedules →</a>
+          <a class="text-link" href="${readerHref("guides/STUDY_TRACKS.md")}">${escapeHtml(tUi("readTrackSchedules", "Read Full Track Schedules →"))}</a>
         </div>
       </div>
     `;
@@ -545,17 +631,19 @@
       });
     });
 
+    const readGuideLabel = tUi("readGuide", "Read Guide →");
     guidesEl.innerHTML = courseData.guides
       .filter((g) => g.id !== "labs" && g.id !== "syllabus")
+      .map(getGuideLoc)
       .map(
         (g) => `
-          <a class="guide-item" href="./reader.html?doc=${encodeURIComponent(g.doc)}">
+          <a class="guide-item" href="${readerHref(g.doc)}">
             <div>
               <span class="guide-tag">${escapeHtml(g.tag)}</span>
               <h3 class="guide-title">${escapeHtml(g.title)}</h3>
               <p class="guide-desc">${escapeHtml(g.description)}</p>
             </div>
-            <span class="text-link" style="font-size:0.83rem;margin-top:0.4rem;">Read Guide →</span>
+            <span class="text-link" style="font-size:0.83rem;margin-top:0.4rem;">${escapeHtml(readGuideLabel)}</span>
           </a>
         `
       )
@@ -575,29 +663,43 @@
     if (elWords) elWords.textContent = wordsK;
     if (elLabs) elLabs.textContent = String(m.totalLabs);
     if (elTests) elTests.textContent = String(m.totalTests);
-    if (telTests) telTests.textContent = `${m.totalTests} / ${m.totalTests} passing`;
+    if (telTests) {
+      telTests.textContent =
+        LANG === "zh"
+          ? `${m.totalTests} / ${m.totalTests} 通过`
+          : `${m.totalTests} / ${m.totalTests} passing`;
+    }
   }
 
   async function boot() {
-    initThemeToggle();
     doneDays = loadDoneDays();
 
-    const copyQuickBtn = document.getElementById("copy-quickstart-btn");
-    const quickCode = document.getElementById("quickstart-code");
-    if (copyQuickBtn && quickCode) {
-      attachCopyHandler(copyQuickBtn, quickCode.textContent, "Copy commands");
-    }
-
     try {
-      const resp = await fetch("./site/course-data.json");
-      if (!resp.ok) throw new Error(`HTTP ${resp.status}`);
-      courseData = await resp.json();
+      const fetches = [fetch(`${SITE_BASE}/site/course-data.json`)];
+      if (LANG === "zh") {
+        fetches.push(fetch(`${SITE_BASE}/site/i18n-zh.json`));
+      }
+      const resps = await Promise.all(fetches);
+      if (!resps[0].ok) throw new Error(`HTTP ${resps[0].status}`);
+      courseData = await resps[0].json();
+      if (LANG === "zh" && resps[1] && resps[1].ok) {
+        zhPack = await resps[1].json();
+      }
     } catch (err) {
+      initThemeToggle();
       const list = document.getElementById("phase-list");
       if (list) {
         list.innerHTML = `<div class="empty-state">Unable to load course index (${escapeHtml(err.message)}).</div>`;
       }
       return;
+    }
+
+    initThemeToggle();
+
+    const copyQuickBtn = document.getElementById("copy-quickstart-btn");
+    const quickCode = document.getElementById("quickstart-code");
+    if (copyQuickBtn && quickCode) {
+      attachCopyHandler(copyQuickBtn, quickCode.textContent, tUi("copyCommands", "Copy commands"));
     }
 
     hydrateMetaStats();

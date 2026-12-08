@@ -1,5 +1,5 @@
 /* ==========================================================================
-   AI Safety in 100 Days — Built-In Course Reader Controller
+   AI Safety in 100 Days — Bilingual Built-In Course Reader Controller
    ========================================================================== */
 
 (function () {
@@ -9,10 +9,53 @@
   const REPO_BLOB_BASE = "https://github.com/tigerneil/ai-safety-in-100-days/blob/master/";
   const STORAGE_DONE_KEY = "aisafety100_done_days";
   const STORAGE_THEME_KEY = "aisafety100_theme";
+  const STORAGE_LANG_KEY = "aisafety100_lang";
 
   let courseData = null;
+  let zhPack = null;
   let currentDoc = DEFAULT_DOC;
+  let currentMdText = "";
   let doneDays = new Set();
+  let lang = "en";
+
+  function detectInitialLang(params) {
+    const q = params.get("lang");
+    if (q === "zh" || q === "en") return q;
+    try {
+      const saved = localStorage.getItem(STORAGE_LANG_KEY);
+      if (saved === "zh" || saved === "en") return saved;
+    } catch (_e) {}
+    return "en";
+  }
+
+  function tUi(key, fallback, vars) {
+    let str = lang === "zh" && zhPack?.ui?.[key] ? zhPack.ui[key] : fallback;
+    if (vars) {
+      Object.entries(vars).forEach(([k, v]) => {
+        str = str.replaceAll(`{${k}}`, String(v));
+      });
+    }
+    return str;
+  }
+
+  function getGuideTitle(g) {
+    if (lang === "zh" && zhPack?.guides?.[g.id]?.title) {
+      return zhPack.guides[g.id].title;
+    }
+    return g.title;
+  }
+
+  function getDayTitle(d) {
+    if (lang === "zh" && zhPack?.days?.[String(d.day)]?.title) {
+      return zhPack.days[String(d.day)].title;
+    }
+    return d.title;
+  }
+
+  function readerUrlFor(docPath) {
+    const suffix = lang === "zh" ? "&lang=zh" : "";
+    return `reader.html?doc=${encodeURIComponent(docPath)}${suffix}`;
+  }
 
   function loadDoneDays() {
     try {
@@ -54,18 +97,19 @@
     return clean;
   }
 
-  function initThemeToggle() {
+  function syncThemeLabel() {
     const btn = document.getElementById("theme-toggle");
     const label = document.getElementById("theme-label");
     if (!btn || !label) return;
+    const isDark = document.documentElement.getAttribute("data-theme") === "dark";
+    label.textContent = isDark ? tUi("themeLight", "Light") : tUi("themeDark", "Dark");
+    btn.setAttribute("aria-pressed", String(isDark));
+  }
 
-    function sync() {
-      const isDark = document.documentElement.getAttribute("data-theme") === "dark";
-      label.textContent = isDark ? "Light" : "Dark";
-      btn.setAttribute("aria-pressed", String(isDark));
-    }
-    sync();
-
+  function initThemeToggle() {
+    const btn = document.getElementById("theme-toggle");
+    if (!btn) return;
+    syncThemeLabel();
     btn.addEventListener("click", () => {
       const isDark = document.documentElement.getAttribute("data-theme") === "dark";
       const next = isDark ? "light" : "dark";
@@ -77,7 +121,7 @@
       try {
         localStorage.setItem(STORAGE_THEME_KEY, next);
       } catch (_e) {}
-      sync();
+      syncThemeLabel();
     });
   }
 
@@ -91,6 +135,81 @@
     });
   }
 
+  function applyChromeLanguage() {
+    document.documentElement.lang = lang === "zh" ? "zh-CN" : "en";
+
+    const brandHome = document.getElementById("reader-brand-home");
+    const brandTitle = document.getElementById("reader-brand-title");
+    if (brandHome) brandHome.href = lang === "zh" ? "./zh/" : "./";
+    if (brandTitle) {
+      brandTitle.textContent = lang === "zh" ? "100 天掌握 AI 安全" : "AI Safety in 100 Days";
+    }
+
+    const navOverview = document.getElementById("nav-overview");
+    const navCurriculum = document.getElementById("nav-curriculum");
+    const navTracks = document.getElementById("nav-tracks");
+    const navGlossary = document.getElementById("nav-glossary");
+    const navLabs = document.getElementById("nav-labs");
+
+    if (navOverview) {
+      navOverview.href = lang === "zh" ? "./zh/" : "./";
+      navOverview.textContent = tUi("readerNavOverview", "Overview");
+    }
+    if (navCurriculum) {
+      navCurriculum.href = lang === "zh" ? "./zh/#curriculum" : "./#curriculum";
+      navCurriculum.textContent = tUi("readerNavCurriculum", "Curriculum");
+    }
+    if (navTracks) {
+      navTracks.href = readerUrlFor("guides/STUDY_TRACKS.md");
+      navTracks.textContent = tUi("readerNavTracks", "Tracks");
+    }
+    if (navGlossary) {
+      navGlossary.href = readerUrlFor("guides/GLOSSARY.md");
+      navGlossary.textContent = tUi("readerNavGlossary", "Glossary");
+    }
+    if (navLabs) {
+      navLabs.href = readerUrlFor("labs/README.md");
+      navLabs.textContent = tUi("readerNavLabs", "Labs");
+    }
+
+    const drawerBtn = document.getElementById("mobile-drawer-btn");
+    if (drawerBtn) drawerBtn.textContent = lang === "zh" ? "目录" : "Index";
+
+    const langBtn = document.getElementById("lang-toggle");
+    if (langBtn) {
+      langBtn.textContent = lang === "zh" ? "EN" : "中文";
+      langBtn.setAttribute("lang", lang === "zh" ? "en" : "zh-CN");
+      langBtn.setAttribute(
+        "aria-label",
+        lang === "zh" ? "Switch to English UI" : "切换到中文界面"
+      );
+    }
+
+    const filterInput = document.getElementById("sidebar-filter");
+    if (filterInput) {
+      filterInput.placeholder =
+        lang === "zh" ? "搜索第 1–100 天或学习指南..." : "Filter days or guides...";
+    }
+
+    const ghLink = document.getElementById("view-github-link");
+    if (ghLink) ghLink.textContent = tUi("source", "Source ↗");
+
+    const tocTitle = document.getElementById("toc-title");
+    if (tocTitle) tocTitle.textContent = tUi("onThisPage", "On This Page");
+
+    const noteEl = document.getElementById("reader-lang-note");
+    if (noteEl) {
+      if (lang === "zh") {
+        noteEl.innerHTML = tUi("readerNotice", "");
+        noteEl.hidden = false;
+      } else {
+        noteEl.hidden = true;
+      }
+    }
+
+    syncThemeLabel();
+  }
+
   function renderSidebar(filterText) {
     const nav = document.getElementById("sidebar-nav");
     if (!nav || !courseData) return;
@@ -101,14 +220,20 @@
 
     let html = "";
 
-    const matchedGuides = courseData.guides.filter(
-      (g) => !q || g.title.toLowerCase().includes(q) || g.doc.toLowerCase().includes(q)
-    );
+    const matchedGuides = courseData.guides.filter((g) => {
+      if (!q) return true;
+      const gTitle = getGuideTitle(g);
+      return (
+        gTitle.toLowerCase().includes(q) ||
+        g.title.toLowerCase().includes(q) ||
+        g.doc.toLowerCase().includes(q)
+      );
+    });
     if (matchedGuides.length > 0) {
-      html += `<div class="sidebar-group"><h2 class="sidebar-group-title">Core Guides &amp; Index</h2><ul class="sidebar-links">`;
+      html += `<div class="sidebar-group"><h2 class="sidebar-group-title">${escapeHtml(tUi("sidebarCoreGuides", "Core Guides & Index"))}</h2><ul class="sidebar-links">`;
       matchedGuides.forEach((g) => {
         const isAct = g.doc === currentDoc;
-        html += `<li><a class="sidebar-link ${isAct ? "is-active" : ""}" href="reader.html?doc=${encodeURIComponent(g.doc)}">${escapeHtml(g.title)}</a></li>`;
+        html += `<li><a class="sidebar-link ${isAct ? "is-active" : ""}" href="${readerUrlFor(g.doc)}">${escapeHtml(getGuideTitle(g))}</a></li>`;
       });
       html += `</ul></div>`;
     }
@@ -117,31 +242,47 @@
       const days = courseData.days.filter((d) => {
         if (d.phase !== phase.number) return false;
         if (!q) return true;
+        const locTitle = getDayTitle(d);
         return (
+          locTitle.toLowerCase().includes(q) ||
           d.title.toLowerCase().includes(q) ||
           `day ${d.day}`.includes(q) ||
+          `第 ${d.day} 天`.includes(q) ||
+          `第${d.day}天`.includes(q) ||
           String(d.day).padStart(3, "0").includes(q)
         );
       });
       if (days.length === 0 && q) return;
 
-      const isExpanded = Boolean(q) || phase.number === activePhaseNum || currentDoc === phase.overviewDoc || currentDoc === phase.labDoc;
+      const isExpanded =
+        Boolean(q) ||
+        phase.number === activePhaseNum ||
+        currentDoc === phase.overviewDoc ||
+        currentDoc === phase.labDoc;
+      const pLabel = tUi("sidebarPhaseLabel", `Phase ${phase.number} (${phase.dayStart}–${phase.dayEnd})`, {
+        num: phase.number,
+        start: phase.dayStart,
+        end: phase.dayEnd,
+      });
+      const overviewLabel = tUi("sidebarPhaseOverview", `Phase ${phase.number} Overview`, { num: phase.number });
+      const labLabel = tUi("sidebarLabReadme", `Lab ${phase.number} README`, { num: phase.number });
+
       html += `
         <div class="sidebar-group">
           <button type="button" class="sidebar-phase-toggle" data-sp-toggle="${phase.number}" aria-expanded="${isExpanded}">
-            <span>Phase ${phase.number} (${phase.dayStart}–${phase.dayEnd})</span>
+            <span>${escapeHtml(pLabel)}</span>
             <span aria-hidden="true">${isExpanded ? "▾" : "▸"}</span>
           </button>
           <ul class="sidebar-links ${isExpanded ? "" : "is-collapsed"}">
-            <li><a class="sidebar-link ${currentDoc === phase.overviewDoc ? "is-active" : ""}" href="reader.html?doc=${encodeURIComponent(phase.overviewDoc)}">Phase ${phase.number} Overview</a></li>
+            <li><a class="sidebar-link ${currentDoc === phase.overviewDoc ? "is-active" : ""}" href="${readerUrlFor(phase.overviewDoc)}">${escapeHtml(overviewLabel)}</a></li>
             ${days
               .map((d) => {
                 const isAct = d.doc === currentDoc;
                 const isDone = doneDays.has(d.day);
-                return `<li><a class="sidebar-link ${isAct ? "is-active" : ""} ${isDone ? "is-done" : ""}" href="reader.html?doc=${encodeURIComponent(d.doc)}"><span class="mono" style="font-size:0.74rem;opacity:0.75;">${String(d.day).padStart(3, "0")}</span><span>${escapeHtml(d.title)}</span></a></li>`;
+                return `<li><a class="sidebar-link ${isAct ? "is-active" : ""} ${isDone ? "is-done" : ""}" href="${readerUrlFor(d.doc)}"><span class="mono" style="font-size:0.74rem;opacity:0.75;">${String(d.day).padStart(3, "0")}</span><span>${escapeHtml(getDayTitle(d))}</span></a></li>`;
               })
               .join("")}
-            <li><a class="sidebar-link ${currentDoc === phase.labDoc ? "is-active" : ""}" href="reader.html?doc=${encodeURIComponent(phase.labDoc)}">Lab ${phase.number} README</a></li>
+            <li><a class="sidebar-link ${currentDoc === phase.labDoc ? "is-active" : ""}" href="${readerUrlFor(phase.labDoc)}">${escapeHtml(labLabel)}</a></li>
           </ul>
         </div>
       `;
@@ -172,7 +313,7 @@
     if (!tocList || !tocBox) return;
 
     if (!headings || headings.length === 0) {
-      tocList.innerHTML = '<li style="color:var(--ink-muted);">No subsections</li>';
+      tocList.innerHTML = `<li style="color:var(--ink-muted);">${escapeHtml(tUi("noSubsections", "No subsections"))}</li>`;
       return;
     }
 
@@ -200,32 +341,32 @@
     let html = "";
     if (prev) {
       html += `
-        <a class="pager-card" href="reader.html?doc=${encodeURIComponent(prev.doc)}">
-          <span class="pager-dir">← Previous · Day ${prev.day}</span>
-          <span class="pager-title">${escapeHtml(prev.title)}</span>
+        <a class="pager-card" href="${readerUrlFor(prev.doc)}">
+          <span class="pager-dir">${escapeHtml(tUi("prevDay", `← Previous · Day ${prev.day}`, { day: prev.day }))}</span>
+          <span class="pager-title">${escapeHtml(getDayTitle(prev))}</span>
         </a>
       `;
     } else {
       html += `
-        <a class="pager-card" href="reader.html?doc=Day1.md">
-          <span class="pager-dir">← Origin</span>
-          <span class="pager-title">Day 1 Origin Manifesto</span>
+        <a class="pager-card" href="${readerUrlFor("Day1.md")}">
+          <span class="pager-dir">${escapeHtml(tUi("originDir", "← Origin"))}</span>
+          <span class="pager-title">${escapeHtml(tUi("originTitle", "Day 1 Origin Manifesto"))}</span>
         </a>
       `;
     }
 
     if (next) {
       html += `
-        <a class="pager-card is-next" href="reader.html?doc=${encodeURIComponent(next.doc)}">
-          <span class="pager-dir">Next · Day ${next.day} →</span>
-          <span class="pager-title">${escapeHtml(next.title)}</span>
+        <a class="pager-card is-next" href="${readerUrlFor(next.doc)}">
+          <span class="pager-dir">${escapeHtml(tUi("nextDay", `Next · Day ${next.day} →`, { day: next.day }))}</span>
+          <span class="pager-title">${escapeHtml(getDayTitle(next))}</span>
         </a>
       `;
     } else {
       html += `
-        <a class="pager-card is-next" href="reader.html?doc=guides/ACTION_PLANS.md">
-          <span class="pager-dir">Beyond Day 100 →</span>
-          <span class="pager-title">30 / 60 / 90 / 100-Day Action Plans</span>
+        <a class="pager-card is-next" href="${readerUrlFor("guides/ACTION_PLANS.md")}">
+          <span class="pager-dir">${escapeHtml(tUi("beyondDir", "Beyond Day 100 →"))}</span>
+          <span class="pager-title">${escapeHtml(tUi("beyondTitle", "30 / 60 / 90 / 100-Day Action Plans"))}</span>
         </a>
       `;
     }
@@ -245,7 +386,9 @@
     const syncState = () => {
       const isDone = doneDays.has(dayObj.day);
       btn.classList.toggle("is-done", isDone);
-      btn.textContent = isDone ? `✓ Day ${dayObj.day} Complete` : `Mark Day ${dayObj.day} Complete`;
+      btn.textContent = isDone
+        ? tUi("markedDone", `✓ Day ${dayObj.day} Complete`, { day: dayObj.day })
+        : tUi("markComplete", `Mark Day ${dayObj.day} Complete`, { day: dayObj.day });
       btn.setAttribute("aria-pressed", String(isDone));
     };
     syncState();
@@ -278,20 +421,49 @@
   }
 
   function wireCodeCopyButtons(container) {
+    const copyLabel = tUi("copy", "Copy");
+    const copiedLabel = tUi("copied", "Copied");
     container.querySelectorAll("button[data-copy-code]").forEach((btn) => {
+      btn.textContent = copyLabel;
       btn.addEventListener("click", async () => {
         const wrap = btn.closest(".code-block-wrap");
         const codeEl = wrap ? wrap.querySelector("pre code") : null;
         if (!codeEl) return;
         try {
           await navigator.clipboard.writeText(codeEl.textContent);
-          btn.textContent = "Copied";
+          btn.textContent = copiedLabel;
           setTimeout(() => {
-            btn.textContent = "Copy";
+            btn.textContent = copyLabel;
           }, 1500);
         } catch (_e) {}
       });
     });
+  }
+
+  function renderCurrentMarkdown() {
+    if (!currentMdText) return;
+    const article = document.getElementById("reader-article");
+    const rendered = window.CourseMarkdown.renderMarkdown(currentMdText, currentDoc, lang);
+    if (article) {
+      article.innerHTML = rendered.html;
+      wireCodeCopyButtons(article);
+    }
+
+    const h1 = article?.querySelector("h1");
+    if (h1) {
+      const suffix = lang === "zh" ? "100 天掌握 AI 安全" : "AI Safety in 100 Days";
+      document.title = `${h1.textContent.trim()} — ${suffix}`;
+    }
+
+    renderToc(rendered.headings);
+    renderSidebar(document.getElementById("sidebar-filter")?.value || "");
+    updateCompleteButton();
+    renderPager();
+
+    const shellEl = document.querySelector(".reader-main")?.parentElement || article;
+    if (shellEl && !tryRenderMath(shellEl)) {
+      window.addEventListener("load", () => tryRenderMath(shellEl), { once: true });
+    }
   }
 
   async function loadDocument(docPath) {
@@ -306,27 +478,8 @@
     try {
       const resp = await fetch("./" + currentDoc);
       if (!resp.ok) throw new Error(`Document not found (${resp.status})`);
-      const mdText = await resp.text();
-      const rendered = window.CourseMarkdown.renderMarkdown(mdText, currentDoc);
-      if (article) {
-        article.innerHTML = rendered.html;
-        wireCodeCopyButtons(article);
-      }
-
-      const h1 = article?.querySelector("h1");
-      if (h1) {
-        document.title = `${h1.textContent.trim()} — AI Safety in 100 Days`;
-      }
-
-      renderToc(rendered.headings);
-      renderSidebar(document.getElementById("sidebar-filter")?.value || "");
-      updateCompleteButton();
-      renderPager();
-
-      const shellEl = document.querySelector(".reader-main")?.parentElement || article;
-      if (shellEl && !tryRenderMath(shellEl)) {
-        window.addEventListener("load", () => tryRenderMath(shellEl), { once: true });
-      }
+      currentMdText = await resp.text();
+      renderCurrentMarkdown();
 
       if (window.location.hash) {
         const target = document.getElementById(window.location.hash.slice(1));
@@ -337,28 +490,64 @@
     } catch (err) {
       if (article) {
         article.innerHTML = `
-          <h1>Unable to Load Document</h1>
-          <p>Could not fetch <code>${escapeHtml(currentDoc)}</code> (${escapeHtml(err.message)}).</p>
-          <p><a href="./reader.html?doc=${encodeURIComponent(DEFAULT_DOC)}">Return to Day 1</a> or <a href="./">go to Course Home</a>.</p>
+          <h1>${escapeHtml(tUi("loadErrorTitle", "Unable to Load Document"))}</h1>
+          <p><code>${escapeHtml(currentDoc)}</code> (${escapeHtml(err.message)}).</p>
+          <p><a href="${readerUrlFor(DEFAULT_DOC)}">${escapeHtml(tUi("returnDay1", "Return to Day 1"))}</a> · <a href="${lang === "zh" ? "./zh/" : "./"}">${escapeHtml(tUi("goHome", "Course Home"))}</a></p>
         `;
       }
     }
   }
 
+  function initLangToggle() {
+    const btn = document.getElementById("lang-toggle");
+    if (!btn) return;
+    btn.addEventListener("click", async () => {
+      lang = lang === "zh" ? "en" : "zh";
+      try {
+        localStorage.setItem(STORAGE_LANG_KEY, lang);
+      } catch (_e) {}
+
+      if (lang === "zh" && !zhPack) {
+        try {
+          const resp = await fetch("./site/i18n-zh.json");
+          if (resp.ok) zhPack = await resp.json();
+        } catch (_e) {}
+      }
+
+      const url = new URL(window.location.href);
+      if (lang === "zh") {
+        url.searchParams.set("lang", "zh");
+      } else {
+        url.searchParams.delete("lang");
+      }
+      window.history.replaceState({}, "", url.toString());
+
+      applyChromeLanguage();
+      renderCurrentMarkdown();
+    });
+  }
+
   async function boot() {
-    initThemeToggle();
-    initMobileDrawer();
     doneDays = loadDoneDays();
 
     const params = new URLSearchParams(window.location.search);
+    lang = detectInitialLang(params);
     const requestedDoc = sanitizeDocPath(params.get("doc"));
 
     try {
-      const resp = await fetch("./site/course-data.json");
-      if (resp.ok) {
-        courseData = await resp.json();
+      const fetches = [fetch("./site/course-data.json")];
+      if (lang === "zh") {
+        fetches.push(fetch("./site/i18n-zh.json"));
       }
+      const resps = await Promise.all(fetches);
+      if (resps[0].ok) courseData = await resps[0].json();
+      if (lang === "zh" && resps[1] && resps[1].ok) zhPack = await resps[1].json();
     } catch (_e) {}
+
+    applyChromeLanguage();
+    initThemeToggle();
+    initMobileDrawer();
+    initLangToggle();
 
     const filterInput = document.getElementById("sidebar-filter");
     if (filterInput) {

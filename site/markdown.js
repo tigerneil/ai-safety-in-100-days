@@ -52,7 +52,7 @@
     return baseParts.join("/") + hashPart;
   }
 
-  function resolveMarkdownHref(baseDocPath, rawHref) {
+  function resolveMarkdownHref(baseDocPath, rawHref, lang) {
     const trimmed = rawHref.trim();
     if (!trimmed) return { href: "#", external: false };
     if (trimmed.startsWith("#")) return { href: trimmed, external: false };
@@ -66,8 +66,9 @@
     const hashOnly = hashIdx === -1 ? "" : normalized.slice(hashIdx);
 
     if (pathOnly.toLowerCase().endsWith(".md")) {
+      const langParam = lang === "zh" ? "&lang=zh" : "";
       return {
-        href: `reader.html?doc=${encodeURIComponent(pathOnly)}${hashOnly}`,
+        href: `reader.html?doc=${encodeURIComponent(pathOnly)}${langParam}${hashOnly}`,
         external: false,
       };
     }
@@ -77,7 +78,7 @@
     };
   }
 
-  function renderInline(raw, baseDocPath) {
+  function renderInline(raw, baseDocPath, lang) {
     const codeTokens = [];
     const mathTokens = [];
 
@@ -112,7 +113,7 @@
     // 5. Links [text](href)
     work = work.replace(/\[([^\[\]]+)\]\(([^)]+)\)/g, (_, label, rawHref) => {
       const urlOnly = rawHref.trim().split(/\s+/)[0];
-      const resolved = resolveMarkdownHref(baseDocPath, urlOnly);
+      const resolved = resolveMarkdownHref(baseDocPath, urlOnly, lang);
       const attrs = resolved.external ? ' target="_blank" rel="noopener noreferrer"' : "";
       return `<a href="${escapeHtml(resolved.href)}"${attrs}>${label}</a>`;
     });
@@ -165,7 +166,7 @@
     });
   }
 
-  function renderMarkdown(mdText, currentDocPath) {
+  function renderMarkdown(mdText, currentDocPath, lang) {
     const lines = mdText.replace(/\r\n?/g, "\n").split("\n");
     const html = [];
     const headings = [];
@@ -271,7 +272,7 @@
         if (level === 2 || level === 3) {
           headings.push({ level, id, text: plain.replace(/\*\*([^*]+)\*\*/g, "$1") });
         }
-        html.push(`<h${level} id="${escapeHtml(id)}">${renderInline(rawHeading, currentDocPath)}</h${level}>`);
+        html.push(`<h${level} id="${escapeHtml(id)}">${renderInline(rawHeading, currentDocPath, lang)}</h${level}>`);
         i++;
         continue;
       }
@@ -283,7 +284,7 @@
           quoteLines.push(lines[i].trim().replace(/^>\s?/, ""));
           i++;
         }
-        const inner = renderMarkdown(quoteLines.join("\n"), currentDocPath).html;
+        const inner = renderMarkdown(quoteLines.join("\n"), currentDocPath, lang).html;
         html.push(`<blockquote>${inner}</blockquote>`);
         continue;
       }
@@ -305,7 +306,7 @@
         let tHtml = '<div class="table-wrap"><table><thead><tr>';
         headers.forEach((cell, idx) => {
           const align = aligns[idx] || "left";
-          tHtml += `<th style="text-align:${align}">${renderInline(cell, currentDocPath)}</th>`;
+          tHtml += `<th style="text-align:${align}">${renderInline(cell, currentDocPath, lang)}</th>`;
         });
         tHtml += "</tr></thead><tbody>";
         rows.forEach((row) => {
@@ -313,7 +314,7 @@
           headers.forEach((_, idx) => {
             const align = aligns[idx] || "left";
             const cell = row[idx] || "";
-            tHtml += `<td style="text-align:${align}">${renderInline(cell, currentDocPath)}</td>`;
+            tHtml += `<td style="text-align:${align}">${renderInline(cell, currentDocPath, lang)}</td>`;
           });
           tHtml += "</tr>";
         });
@@ -341,7 +342,7 @@
             while (i < lines.length) {
               const sm = lines[i].match(/^(\s*)([-*+]|\d+\.)\s+(.+)$/);
               if (!sm || sm[1].length <= baseIndent) break;
-              subItems.push(`<li>${renderInline(sm[3], currentDocPath)}</li>`);
+              subItems.push(`<li>${renderInline(sm[3], currentDocPath, lang)}</li>`);
               i++;
             }
             items[items.length - 1] += `<${subTag}>${subItems.join("")}</${subTag}>`;
@@ -358,7 +359,7 @@
             itemText += " " + lines[i].trim();
             i++;
           }
-          items.push(`<li>${renderInline(itemText, currentDocPath)}</li>`);
+          items.push(`<li>${renderInline(itemText, currentDocPath, lang)}</li>`);
         }
         html.push(`<${tag}>${items.join("")}</${tag}>`);
         continue;
@@ -374,7 +375,7 @@
         pLines.push(nextLine.trim());
         i++;
       }
-      html.push(`<p>${renderInline(pLines.join(" "), currentDocPath)}</p>`);
+      html.push(`<p>${renderInline(pLines.join(" "), currentDocPath, lang)}</p>`);
     }
 
     return { html: html.join("\n"), headings };

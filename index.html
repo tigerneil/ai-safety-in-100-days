@@ -1,11 +1,13 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-site-base="." data-lang="en">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>AI Safety in 100 Days — Technical Curriculum &amp; Simulation Suite</title>
   <meta name="description" content="100 daily technical lessons, 10 zero-dependency pure-Python simulation labs, and actionable career playbooks for the 2026–2035 era of reasoning models, tool-using agents, and automated AI R&amp;D.">
   <link rel="canonical" href="https://tigerneil.github.io/ai-safety-in-100-days/">
+  <link rel="alternate" hreflang="en" href="https://tigerneil.github.io/ai-safety-in-100-days/">
+  <link rel="alternate" hreflang="zh-CN" href="https://tigerneil.github.io/ai-safety-in-100-days/zh/">
   <link rel="icon" type="image/svg+xml" href="./site/assets/favicon.svg">
 
   <meta property="og:type" content="website">
@@ -26,6 +28,7 @@
   <script>
     (function () {
       try {
+        localStorage.setItem("aisafety100_lang", "en");
         var saved = localStorage.getItem("aisafety100_theme");
         if (saved === "dark" || (!saved && window.matchMedia("(prefers-color-scheme: dark)").matches)) {
           document.documentElement.setAttribute("data-theme", "dark");
@@ -53,6 +56,9 @@
       </nav>
 
       <div class="header-actions">
+        <a class="icon-btn lang-switch" id="lang-switch" href="./zh/" lang="zh-CN" aria-label="切换到中文版" onclick="try{localStorage.setItem('aisafety100_lang','zh');}catch(_e){}">
+          中文
+        </a>
         <button type="button" class="icon-btn" id="theme-toggle" aria-label="Toggle color theme">
           <span id="theme-label">Dark</span>
         </button>

@@ -1,0 +1,338 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-site-base=".." data-lang="zh">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>100 天掌握 AI 安全 — 硬核技术课程与纯 Python 仿真实验套件</title>
+  <meta name="description" content="面向 2026–2035 推理模型、工具智能体与自动化 AI 研发时代的 100 天系统化 AI 安全技术课程、10 项零依赖纯 Python 仿真实验与可执行行动路线图。">
+  <link rel="canonical" href="https://tigerneil.github.io/ai-safety-in-100-days/zh/">
+  <link rel="alternate" hreflang="en" href="https://tigerneil.github.io/ai-safety-in-100-days/">
+  <link rel="alternate" hreflang="zh-CN" href="https://tigerneil.github.io/ai-safety-in-100-days/zh/">
+  <link rel="icon" type="image/svg+xml" href="../site/assets/favicon.svg">
+
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="zh_CN">
+  <meta property="og:url" content="https://tigerneil.github.io/ai-safety-in-100-days/zh/">
+  <meta property="og:title" content="100 天掌握 AI 安全 — 硬核技术课程与仿真实验套件">
+  <meta property="og:description" content="100 篇硬核技术课与 10 项纯 Python 3.12 仿真实验：覆盖古德哈特坍缩、模型生物体、机械可解释性、CaMeL 能力隔离、AI 控制、能力评测与安全论证案例。">
+  <meta property="og:image" content="https://tigerneil.github.io/ai-safety-in-100-days/site/assets/og-cover.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="100 天掌握 AI 安全">
+  <meta name="twitter:description" content="面向 2026–2035 时代的 100 天硬核 AI 对齐、安全工程、AI 控制与前沿治理课程。">
+  <meta name="twitter:image" content="https://tigerneil.github.io/ai-safety-in-100-days/site/assets/og-cover.png">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;600&family=Newsreader:ital,opsz,wght@0,6..72,500;0,6..72,600;1,6..72,500&family=Noto+Sans+SC:wght@400;500;600&family=Noto+Serif+SC:wght@500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../site/styles.css">
+
+  <script>
+    (function () {
+      try {
+        localStorage.setItem("aisafety100_lang", "zh");
+        var saved = localStorage.getItem("aisafety100_theme");
+        if (saved === "dark" || (!saved && window.matchMedia("(prefers-color-scheme: dark)").matches)) {
+          document.documentElement.setAttribute("data-theme", "dark");
+        }
+      } catch (_e) {}
+    })();
+  </script>
+</head>
+<body>
+  <a class="skip-link" href="#main-content">跳至正文内容</a>
+
+  <header class="site-header" id="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="./" id="brand-home">
+        <img class="brand-mark" src="../site/assets/favicon.svg" alt="" width="24" height="24">
+        <span>100 天掌握 AI 安全</span>
+      </a>
+
+      <nav class="header-nav" aria-label="主导航">
+        <a href="#curriculum">百日大纲</a>
+        <a href="#labs">实战实验</a>
+        <a href="#tracks">路径与指南</a>
+        <a href="#quickstart">快速开始</a>
+        <a href="../reader.html?doc=curriculum/phase-01-foundations-and-threat-models/day-001.md&lang=zh">在线阅读</a>
+      </nav>
+
+      <div class="header-actions">
+        <a class="icon-btn lang-switch" id="lang-switch" href="../" lang="en" aria-label="Switch to English version" onclick="try{localStorage.setItem('aisafety100_lang','en');}catch(_e){}">
+          EN
+        </a>
+        <button type="button" class="icon-btn" id="theme-toggle" aria-label="切换配色主题">
+          <span id="theme-label">深色</span>
+        </button>
+        <a class="repo-link" id="nav-github-link" href="https://github.com/tigerneil/ai-safety-in-100-days" target="_blank" rel="noopener noreferrer">
+          GitHub ↗
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <main id="main-content">
+    <section class="hero" id="hero">
+      <div class="container hero-grid">
+        <div>
+          <p class="kicker">开源技术课程 · 2026–2035 前沿实战版</p>
+          <h1 class="hero-title">100 天掌握 AI 安全</h1>
+          <p class="hero-lead">
+            大多数 AI 安全科普要么退回空洞科幻，要么把安全简化成礼貌拒答词。本课程把 AI 安全视为一门<strong>硬核工程与实证科学</strong>：确保承受高强度优化压力的系统，在分布偏移、间接提示词注入、能力跃迁与策略性博弈下依然可预测、可控制、可审计。
+          </p>
+
+          <div class="hero-cta-row">
+            <a class="btn-primary" id="start-day-1-cta" href="../reader.html?doc=curriculum/phase-01-foundations-and-threat-models/day-001.md&lang=zh">
+              从第 1 天开始 →
+            </a>
+            <a class="btn-secondary" id="browse-syllabus-cta" href="#curriculum">
+              浏览 100 天课程大纲
+            </a>
+          </div>
+
+          <div class="hero-metrics" aria-label="课程统计数据">
+            <div class="metric-item">
+              <span class="metric-value tabular" id="stat-days">100</span>
+              <span class="metric-label">天硬核课程与 45 分钟实战演练</span>
+            </div>
+            <div class="metric-item">
+              <span class="metric-value tabular" id="stat-words">150.7k</span>
+              <span class="metric-label">英文原版技术正文总词数</span>
+            </div>
+            <div class="metric-item">
+              <span class="metric-value tabular" id="stat-labs">10</span>
+              <span class="metric-label">项纯 Python 3.12 标准库实验</span>
+            </div>
+            <div class="metric-item">
+              <span class="metric-value tabular" id="stat-tests">104</span>
+              <span class="metric-label">条确定性 pytest 单元测试</span>
+            </div>
+          </div>
+        </div>
+
+        <aside class="figure-frame" id="goodhart-figure" aria-labelledby="fig-title">
+          <div class="figure-header">
+            <h2 class="figure-caption-title" id="fig-title">图 1 — 古德哈特坍缩 vs. KL+LCB 缓解</h2>
+            <div class="regime-tabs" role="tablist" aria-label="古德哈特失效机制">
+              <button type="button" class="regime-tab is-active" id="regime-tab-regressional" data-regime="regressional" role="tab" aria-selected="true">回归型</button>
+              <button type="button" class="regime-tab" id="regime-tab-extremal" data-regime="extremal" role="tab" aria-selected="false">极值型</button>
+              <button type="button" class="regime-tab" id="regime-tab-causal" data-regime="causal" role="tab" aria-selected="false">因果型</button>
+              <button type="button" class="regime-tab" id="regime-tab-adversarial" data-regime="adversarial" role="tab" aria-selected="false">对抗性</button>
+            </div>
+          </div>
+
+          <div class="chart-wrap">
+            <svg class="goodhart-svg" id="goodhart-svg" viewBox="0 0 520 260" role="img" aria-label="优化预算与真实效用及代理奖励曲线图"></svg>
+          </div>
+
+          <div class="chart-legend" aria-hidden="true">
+            <span class="legend-item"><span class="legend-swatch is-proxy"></span> 代理奖励 R</span>
+            <span class="legend-item"><span class="legend-swatch is-unmit"></span> 未缓解真实效用 U</span>
+            <span class="legend-item"><span class="legend-swatch is-mit"></span> KL+LCB 缓解效用 U</span>
+          </div>
+
+          <div class="chart-readout" aria-live="polite">
+            <div class="readout-cell">
+              <span class="readout-key">优化预算 K</span>
+              <span class="readout-val tabular" id="readout-k">K = 256</span>
+            </div>
+            <div class="readout-cell">
+              <span class="readout-key">代理奖励 R</span>
+              <span class="readout-val tabular" id="readout-proxy">—</span>
+            </div>
+            <div class="readout-cell">
+              <span class="readout-key">未缓解 U</span>
+              <span class="readout-val tabular is-accent" id="readout-unmit">—</span>
+            </div>
+            <div class="readout-cell">
+              <span class="readout-key">KL+LCB U</span>
+              <span class="readout-val tabular is-pass" id="readout-mit">—</span>
+            </div>
+          </div>
+
+          <div class="figure-footer">
+            <span id="figure-regime-note">数据实时生成自 <code>labs/phase_01_goodhart/sim.py</code>（悬停或聚焦数据点查看明细）。</span>
+            <a class="text-link" href="../reader.html?doc=labs/phase_01_goodhart/README.md&lang=zh">实验 1 指南 →</a>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <section class="section" id="standards" aria-label="课程核心设计原则">
+      <div class="container">
+        <div class="standards-grid">
+          <article class="standard-col">
+            <div class="standard-num">01 / 认知卫生</div>
+            <h2>拒绝「货物崇拜式安全」</h2>
+            <p>
+              浅层拒答微调一经再次微调便瞬间瓦解；缺少因果消融的 SAE 故事只是事后归因；没有定量熔断阈值的治理宣言形同虚设。每一课都直面安全技术自身的失效边界。
+            </p>
+          </article>
+          <article class="standard-col">
+            <div class="standard-num">02 / 可执行直觉</div>
+            <h2>零依赖纯 Python 仿真实验</h2>
+            <p>
+              重型 GPU 笔记本常把关键假设隐藏在第三方库封装之下。每 10 天阶段均配有透明、确定性的 Python 3.12 标准库实验与 <code>pytest</code> 测试，亲手验证失败崩溃与缓解恢复。
+            </p>
+          </article>
+          <article class="standard-col">
+            <div class="standard-num">03 / 前沿视野</div>
+            <h2>面向 2026–2035 年代</h2>
+            <p>
+              全面覆盖推理模型、思维链（CoT）可监控性、CaMeL 能力隔离、AI 控制帕累托博弈、沙袋伪装检测、自动化安全研究、硬件治理与可审计 GSN 安全论证案例。
+            </p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="curriculum">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <p class="section-kicker">10 个阶段 · 第 001–100 天</p>
+            <h2 class="section-title">100 天课程大纲浏览器</h2>
+            <p class="section-subtitle">
+              支持按阶段筛选与中英文双语即时检索，浏览器本地持久记录完成进度，点击任意课节即可在内置 Markdown 与公式阅读器中打开全文。
+            </p>
+          </div>
+          <a class="btn-secondary" href="../reader.html?doc=SYLLABUS.md&lang=zh">打开完整大纲文档</a>
+        </div>
+
+        <div class="curriculum-controls">
+          <div class="controls-top">
+            <div class="search-wrap">
+              <label class="sr-only" for="day-search">搜索 100 天课程</label>
+              <input
+                type="search"
+                id="day-search"
+                class="search-input"
+                placeholder="搜索课程、方法或关键词（例如：沙袋伪装、CaMeL、SAE、辩论监督）..."
+                autocomplete="off"
+              >
+              <button type="button" class="search-clear" id="day-search-clear" aria-label="清除搜索">×</button>
+            </div>
+
+            <div class="progress-status">
+              <span class="progress-text tabular" id="progress-text">已完成 0 / 100 天</span>
+              <div class="progress-track" aria-hidden="true">
+                <div class="progress-fill" id="progress-fill"></div>
+              </div>
+              <button type="button" class="btn-ghost-sm" id="reset-progress-btn">重置</button>
+            </div>
+          </div>
+
+          <div class="controls-bottom">
+            <div class="phase-pills" id="phase-filter-pills" role="group" aria-label="按阶段筛选"></div>
+            <button type="button" class="btn-ghost-sm" id="toggle-expand-all">展开全部阶段</button>
+          </div>
+        </div>
+
+        <div class="phase-list" id="phase-list" aria-live="polite">
+          <p class="empty-state">正在加载 100 天课程索引...</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="labs">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <p class="section-kicker">10 项阶段实战实验 · 仅依赖 Python 3.12 标准库</p>
+            <h2 class="section-title">实证仿真实验套件</h2>
+            <p class="section-subtitle">
+              每逢第 10 天都将抽象理论落为可运行代码。所有实验均可在纯 Python 3.12 环境下两秒内跑完，并附带可复现的 <code>pytest</code> 不变量检查。
+            </p>
+          </div>
+          <a class="btn-secondary" href="../reader.html?doc=labs/README.md&lang=zh">进入实验中心 →</a>
+        </div>
+
+        <div class="labs-grid" id="labs-grid"></div>
+      </div>
+    </section>
+
+    <section class="section" id="tracks">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <p class="section-kicker">岗位学习路径与核心指南</p>
+            <h2 class="section-title">可执行路线图与研究品味</h2>
+            <p class="section-subtitle">
+              选择最贴合你工程或研究背景的训练路线，配合研究品味宣言与 30/60/90/100 天行动清单产出可验证的高质量作品。
+            </p>
+          </div>
+        </div>
+
+        <div class="track-tabs" id="track-tabs" role="tablist" aria-label="学习路径切换"></div>
+        <div class="track-panel" id="track-panel" role="tabpanel"></div>
+
+        <div class="guides-ledger" id="guides-ledger"></div>
+      </div>
+    </section>
+
+    <section class="section" id="quickstart">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <p class="section-kicker">本地校验与命令行</p>
+            <h2 class="section-title">克隆仓库，运行校验并修改实验</h2>
+            <p class="section-subtitle">
+              仓库中的每一份文件都经过自动化校验——从相对路径链接、课节六段式结构、AST 纯标准库检查到确定性仿真测试全部闭环。
+            </p>
+          </div>
+        </div>
+
+        <div class="quickstart-grid">
+          <div class="terminal-box">
+            <div class="terminal-bar">
+              <span>bash · python3.12</span>
+              <button type="button" class="copy-btn" id="copy-quickstart-btn">复制命令</button>
+            </div>
+            <pre class="terminal-pre" id="quickstart-code">git clone https://github.com/tigerneil/ai-safety-in-100-days.git
+cd ai-safety-in-100-days
+
+# 1. 校验全部 100 篇课节、1,192 条链接与纯标准库导入
+python3 scripts/verify_course.py
+
+# 2. 运行全部 10 项实验共 104 条确定性 pytest 测试
+pytest -q
+
+# 3. 直接运行任意阶段实战仿真
+python3 -m labs.phase_01_goodhart
+python3 -m labs.phase_06_ai_control
+python3 -m labs.phase_10_safety_cases</pre>
+          </div>
+
+          <aside class="telemetry-box">
+            <h3 class="figure-caption-title">仓库自动化验证门禁</h3>
+            <ul class="telemetry-list">
+              <li><span class="telemetry-key">课程完整度</span><span class="telemetry-val tabular">100 / 100 天</span></li>
+              <li><span class="telemetry-key">相对 Markdown 链接</span><span class="telemetry-val tabular">1,192 / 1,192 有效</span></li>
+              <li><span class="telemetry-key">实验外部运行时依赖</span><span class="telemetry-val tabular">0 外部依赖 (stdlib)</span></li>
+              <li><span class="telemetry-key">实验测试套件 (pytest)</span><span class="telemetry-val tabular" id="telemetry-tests">104 / 104 通过</span></li>
+              <li><span class="telemetry-key">2020 原始提交保留</span><span class="telemetry-val tabular">Day1.md (2020)</span></li>
+            </ul>
+          </aside>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <p style="margin:0;">
+        <strong>100 天掌握 AI 安全</strong> — 始于 2020 年 3 月
+        <a class="text-link" href="../reader.html?doc=Day1.md&lang=zh"><code># What is safety</code></a> 初始提交。
+      </p>
+      <div class="footer-links">
+        <a href="../reader.html?doc=curriculum/phase-01-foundations-and-threat-models/day-001.md&lang=zh">第 1 天课程</a>
+        <a href="../reader.html?doc=guides/RESEARCH_TASTE.md&lang=zh">研究品味</a>
+        <a href="../reader.html?doc=guides/GLOSSARY.md&lang=zh">技术术语表</a>
+        <a href="../" lang="en" onclick="try{localStorage.setItem('aisafety100_lang','en');}catch(_e){}">English Site</a>
+        <a href="https://github.com/tigerneil/ai-safety-in-100-days" target="_blank" rel="noopener noreferrer">GitHub 仓库</a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="../site/app.js"></script>
+</body>
+</html>

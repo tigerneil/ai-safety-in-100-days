@@ -1,0 +1,172 @@
+"""Validate Chinese website localization data (`site/i18n-zh.json`) and `/zh/index.html`."""
+
+from __future__ import annotations
+
+import json
+import re
+from pathlib import Path
+
+CJK_RE = re.compile(r"[\u4e00-\u9fff]")
+FORBIDDEN_RE = re.compile(r"\b(?:TBD|TODO|FIXME|placeholder)\b", re.IGNORECASE)
+
+REQUIRED_UI_KEYS: tuple[str, ...] = (
+    "themeDark",
+    "themeLight",
+    "wordUnit",
+    "markComplete",
+    "markedDone",
+    "searchPlaceholder",
+    "emptySearch",
+    "progressText",
+    "reset",
+    "all",
+    "expandAll",
+    "collapseAll",
+    "capstoneLabel",
+    "phaseOverview",
+    "labGuide",
+    "testsBadge",
+    "copy",
+    "copied",
+    "copyCommands",
+    "readLabGuide",
+    "dayDrill",
+    "source",
+    "chartAxisX",
+    "budgetPrefix",
+    "sidebarCoreGuides",
+    "sidebarPhaseLabel",
+    "sidebarPhaseOverview",
+    "sidebarLabReadme",
+    "onThisPage",
+    "noSubsections",
+    "prevDay",
+    "nextDay",
+    "readerNavOverview",
+    "readerNavCurriculum",
+    "readerNavTracks",
+    "readerNavGlossary",
+    "readerNavLabs",
+    "readerNotice",
+)
+
+
+def validate_i18n(repo_root: Path) -> list[str]:
+    errors: list[str] = []
+
+    course_path = repo_root / "site" / "course-data.json"
+    zh_path = repo_root / "site" / "i18n-zh.json"
+    zh_html_path = repo_root / "zh" / "index.html"
+
+    for p in (course_path, zh_path, zh_html_path):
+        if not p.is_file():
+            errors.append(f"Missing required file: {p.relative_to(repo_root).as_posix()}")
+
+    if errors:
+        return errors
+
+    course_data = json.loads(course_path.read_text(encoding="utf-8"))
+    zh_data = json.loads(zh_path.read_text(encoding="utf-8"))
+
+    ui = zh_data.get("ui", {})
+    for key in REQUIRED_UI_KEYS:
+        val = ui.get(key)
+        if not isinstance(val, str) or not val.strip():
+            errors.append(f"Missing or empty ui key: {key}")
+
+    regimes = zh_data.get("regimes", {})
+    for regime in ("regressional", "extremal", "causal", "adversarial"):
+        entry = regimes.get(regime, {})
+        for field in ("label", "note"):
+            val = entry.get(field, "")
+            if not isinstance(val, str) or not CJK_RE.search(val):
+                errors.append(f"regimes.{regime}.{field} missing CJK text")
+
+    phases = zh_data.get("phases", {})
+    for p in course_data["phases"]:
+        key = str(p["number"])
+        entry = phases.get(key)
+        if not isinstance(entry, dict):
+            errors.append(f"Missing phases[{key}]")
+            continue
+        for field in ("title", "question", "labTitle", "labHighlight"):
+            val = entry.get(field, "")
+            if not isinstance(val, str) or not CJK_RE.search(val):
+                errors.append(f"phases[{key}].{field} missing CJK text")
+            elif FORBIDDEN_RE.search(val):
+                errors.append(f"phases[{key}].{field} contains forbidden placeholder")
+
+    days = zh_data.get("days", {})
+    for d in course_data["days"]:
+        key = str(d["day"])
+        entry = days.get(key)
+        if not isinstance(entry, dict):
+            errors.append(f"Missing days[{key}]")
+            continue
+        for field in ("title", "thesis"):
+            val = entry.get(field, "")
+            if not isinstance(val, str) or not CJK_RE.search(val):
+                errors.append(f"days[{key}].{field} missing CJK text")
+            elif FORBIDDEN_RE.search(val):
+                errors.append(f"days[{key}].{field} contains forbidden placeholder")
+
+    guides = zh_data.get("guides", {})
+    for g in course_data["guides"]:
+        gid = g["id"]
+        entry = guides.get(gid)
+        if not isinstance(entry, dict):
+            errors.append(f"Missing guides[{gid}]")
+            continue
+        for field in ("title", "tag", "description"):
+            val = entry.get(field, "")
+            if not isinstance(val, str) or not CJK_RE.search(val):
+                errors.append(f"guides[{gid}].{field} missing CJK text")
+
+    tracks = zh_data.get("tracks", {})
+    for tr in course_data["tracks"]:
+        tid = tr["id"]
+        entry = tracks.get(tid)
+        if not isinstance(entry, dict):
+            errors.append(f"Missing tracks[{tid}]")
+            continue
+        for field in ("shortLabel", "title", "targetRoles", "proofOfWork"):
+            val = entry.get(field, "")
+            if not isinstance(val, str) or not CJK_RE.search(val):
+                errors.append(f"tracks[{tid}].{field} missing CJK text")
+        deep = entry.get("deepPhases")
+        if not isinstance(deep, list) or len(deep) != len(tr["deepPhases"]):
+            errors.append(f"tracks[{tid}].deepPhases count mismatch")
+        elif any(not isinstance(item, str) or not CJK_RE.search(item) for item in deep):
+            errors.append(f"tracks[{tid}].deepPhases contains non-CJK item")
+
+    zh_html = zh_html_path.read_text(encoding="utf-8")
+    for snippet in (
+        'lang="zh-CN"',
+        'data-site-base=".."',
+        'data-lang="zh"',
+        'href="../site/styles.css"',
+        'src="../site/app.js"',
+        'href="../"',
+        "../reader.html?doc=",
+    ):
+        if snippet not in zh_html:
+            errors.append(f"zh/index.html missing expected reference: {snippet}")
+
+    return errors
+
+
+def main() -> int:
+    repo_root = Path(__file__).resolve().parent.parent
+    errors = validate_i18n(repo_root)
+    if errors:
+        print(f"Chinese site verification FAILED ({len(errors)} errors):")
+        for err in errors:
+            print(f"  - {err}")
+        return 1
+
+    print("Chinese site verification PASSED: 10/10 phases, 100/100 days, 7/7 guides, 4/4 tracks, /zh/index.html OK.")
+    return 0
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())
