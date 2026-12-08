@@ -1,0 +1,342 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>AI Safety in 100 Days — Technical Curriculum &amp; Simulation Suite</title>
+  <meta name="description" content="100 daily technical lessons, 10 zero-dependency pure-Python simulation labs, and actionable career playbooks for the 2026–2035 era of reasoning models, tool-using agents, and automated AI R&amp;D.">
+  <link rel="canonical" href="https://tigerneil.github.io/ai-safety-in-100-days/">
+  <link rel="icon" type="image/svg+xml" href="./site/assets/favicon.svg">
+
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://tigerneil.github.io/ai-safety-in-100-days/">
+  <meta property="og:title" content="AI Safety in 100 Days — Technical Curriculum &amp; Simulation Suite">
+  <meta property="og:description" content="100 daily engineering lessons and 10 pure-Python 3.12 labs spanning Goodhart collapse, model organisms, mechanistic interpretability, CaMeL agent isolation, AI Control, evaluations, and safety cases.">
+  <meta property="og:image" content="https://tigerneil.github.io/ai-safety-in-100-days/site/assets/og-cover.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="AI Safety in 100 Days">
+  <meta name="twitter:description" content="100 daily lessons &amp; 10 pure-Python labs for technical AI alignment, security, control, and governance.">
+  <meta name="twitter:image" content="https://tigerneil.github.io/ai-safety-in-100-days/site/assets/og-cover.png">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;600&family=Newsreader:ital,opsz,wght@0,6..72,500;0,6..72,600;1,6..72,500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="./site/styles.css">
+
+  <script>
+    (function () {
+      try {
+        var saved = localStorage.getItem("aisafety100_theme");
+        if (saved === "dark" || (!saved && window.matchMedia("(prefers-color-scheme: dark)").matches)) {
+          document.documentElement.setAttribute("data-theme", "dark");
+        }
+      } catch (_e) {}
+    })();
+  </script>
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to main content</a>
+
+  <header class="site-header" id="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="./" id="brand-home">
+        <img class="brand-mark" src="./site/assets/favicon.svg" alt="" width="24" height="24">
+        <span>AI Safety in 100 Days</span>
+      </a>
+
+      <nav class="header-nav" aria-label="Primary navigation">
+        <a href="#curriculum">Curriculum</a>
+        <a href="#labs">Capstone Labs</a>
+        <a href="#tracks">Tracks &amp; Guides</a>
+        <a href="#quickstart">Quickstart</a>
+        <a href="./reader.html?doc=curriculum/phase-01-foundations-and-threat-models/day-001.md">Reader</a>
+      </nav>
+
+      <div class="header-actions">
+        <button type="button" class="icon-btn" id="theme-toggle" aria-label="Toggle color theme">
+          <span id="theme-label">Dark</span>
+        </button>
+        <a class="repo-link" id="nav-github-link" href="https://github.com/tigerneil/ai-safety-in-100-days" target="_blank" rel="noopener noreferrer">
+          GitHub ↗
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <main id="main-content">
+    <section class="hero" id="hero">
+      <div class="container hero-grid">
+        <div>
+          <p class="kicker">Open Technical Curriculum · 2026–2035 Edition</p>
+          <h1 class="hero-title">AI Safety in 100 Days</h1>
+          <p class="hero-lead">
+            Most safety primers retreat into vague science fiction or reduce alignment to refusal filters.
+            This course treats AI safety as an <strong>engineering and empirical science</strong>: ensuring systems
+            under intense optimization pressure remain predictable, controllable, and auditable across
+            distribution shift, indirect attack, and strategic failure.
+          </p>
+
+          <div class="hero-cta-row">
+            <a class="btn-primary" id="start-day-1-cta" href="./reader.html?doc=curriculum/phase-01-foundations-and-threat-models/day-001.md">
+              Start Day 1 →
+            </a>
+            <a class="btn-secondary" id="browse-syllabus-cta" href="#curriculum">
+              Explore 100-Day Syllabus
+            </a>
+          </div>
+
+          <div class="hero-metrics" aria-label="Course statistics">
+            <div class="metric-item">
+              <span class="metric-value tabular" id="stat-days">100</span>
+              <span class="metric-label">Daily lessons with 45-min drills</span>
+            </div>
+            <div class="metric-item">
+              <span class="metric-value tabular" id="stat-words">150.7k</span>
+              <span class="metric-label">Words of technical depth</span>
+            </div>
+            <div class="metric-item">
+              <span class="metric-value tabular" id="stat-labs">10</span>
+              <span class="metric-label">Pure Python 3.12 stdlib labs</span>
+            </div>
+            <div class="metric-item">
+              <span class="metric-value tabular" id="stat-tests">104</span>
+              <span class="metric-label">Deterministic pytest checks</span>
+            </div>
+          </div>
+        </div>
+
+        <aside class="figure-frame" id="goodhart-figure" aria-labelledby="fig-title">
+          <div class="figure-header">
+            <h2 class="figure-caption-title" id="fig-title">Fig. 1 — Goodhart Collapse vs. KL+LCB</h2>
+            <div class="regime-tabs" role="tablist" aria-label="Goodhart failure regime">
+              <button type="button" class="regime-tab is-active" id="regime-tab-regressional" data-regime="regressional" role="tab" aria-selected="true">Regressional</button>
+              <button type="button" class="regime-tab" id="regime-tab-extremal" data-regime="extremal" role="tab" aria-selected="false">Extremal</button>
+              <button type="button" class="regime-tab" id="regime-tab-causal" data-regime="causal" role="tab" aria-selected="false">Causal</button>
+              <button type="button" class="regime-tab" id="regime-tab-adversarial" data-regime="adversarial" role="tab" aria-selected="false">Adversarial</button>
+            </div>
+          </div>
+
+          <div class="chart-wrap">
+            <svg class="goodhart-svg" id="goodhart-svg" viewBox="0 0 520 260" role="img" aria-label="Optimization budget versus true utility and proxy reward chart"></svg>
+          </div>
+
+          <div class="chart-legend" aria-hidden="true">
+            <span class="legend-item"><span class="legend-swatch is-proxy"></span> Proxy Reward R</span>
+            <span class="legend-item"><span class="legend-swatch is-unmit"></span> Unmitigated True U</span>
+            <span class="legend-item"><span class="legend-swatch is-mit"></span> KL+LCB Mitigated U</span>
+          </div>
+
+          <div class="chart-readout" aria-live="polite">
+            <div class="readout-cell">
+              <span class="readout-key">Budget K</span>
+              <span class="readout-val tabular" id="readout-k">K = 256</span>
+            </div>
+            <div class="readout-cell">
+              <span class="readout-key">Proxy R</span>
+              <span class="readout-val tabular" id="readout-proxy">—</span>
+            </div>
+            <div class="readout-cell">
+              <span class="readout-key">Unmitigated U</span>
+              <span class="readout-val tabular is-accent" id="readout-unmit">—</span>
+            </div>
+            <div class="readout-cell">
+              <span class="readout-key">KL+LCB U</span>
+              <span class="readout-val tabular is-pass" id="readout-mit">—</span>
+            </div>
+          </div>
+
+          <div class="figure-footer">
+            <span id="figure-regime-note">Live trajectory from <code>labs/phase_01_goodhart/sim.py</code> (hover points to inspect).</span>
+            <a class="text-link" href="./reader.html?doc=labs/phase_01_goodhart/README.md">Read Lab 1 →</a>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <section class="section" id="standards" aria-label="Course design principles">
+      <div class="container">
+        <div class="standards-grid">
+          <article class="standard-col">
+            <div class="standard-num">01 / EPISTEMIC HYGIENE</div>
+            <h2>No Cargo-Cult Safety</h2>
+            <p>
+              Shallow refusal filters collapse under fine-tuning; SAE storytelling fails without causal ablations;
+              safety pledges without quantitative triggers are window dressing. Every lesson critiques the failure modes
+              of safety methods themselves.
+            </p>
+          </article>
+          <article class="standard-col">
+            <div class="standard-num">02 / EXECUTABLE INTUITION</div>
+            <h2>Zero-Dependency Labs</h2>
+            <p>
+              GPU notebooks hide assumptions behind library wrappers. Every 10-day phase terminates in a transparent,
+              deterministic Python 3.12 stdlib simulation with <code>pytest</code> checks demonstrating both failure
+              collapse and mitigation recovery.
+            </p>
+          </article>
+          <article class="standard-col">
+            <div class="standard-num">03 / FRONTIER HORIZON</div>
+            <h2>Built for 2026–2035</h2>
+            <p>
+              Covers reasoning models, CoT monitorability, CaMeL capability isolation, AI Control Pareto games,
+              sandbagging detection, automated alignment R&amp;D, hardware-enabled governance, and auditable GSN safety cases.
+            </p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="curriculum">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <p class="section-kicker">10 Phases · Days 001–100</p>
+            <h2 class="section-title">Curriculum Explorer</h2>
+            <p class="section-subtitle">
+              Filter by phase, search any concept or day title, track your completion locally in your browser,
+              and open any lesson directly in the built-in Markdown &amp; math reader.
+            </p>
+          </div>
+          <a class="btn-secondary" href="./reader.html?doc=SYLLABUS.md">Open Full Syllabus Doc</a>
+        </div>
+
+        <div class="curriculum-controls">
+          <div class="controls-top">
+            <div class="search-wrap">
+              <label class="sr-only" for="day-search">Search 100 daily lessons</label>
+              <input
+                type="search"
+                id="day-search"
+                class="search-input"
+                placeholder="Search lessons, methods, or keywords (e.g. sandbagging, CaMeL, SAE, debate)..."
+                autocomplete="off"
+              >
+              <button type="button" class="search-clear" id="day-search-clear" aria-label="Clear search">×</button>
+            </div>
+
+            <div class="progress-status">
+              <span class="progress-text tabular" id="progress-text">0 / 100 days complete</span>
+              <div class="progress-track" aria-hidden="true">
+                <div class="progress-fill" id="progress-fill"></div>
+              </div>
+              <button type="button" class="btn-ghost-sm" id="reset-progress-btn">Reset</button>
+            </div>
+          </div>
+
+          <div class="controls-bottom">
+            <div class="phase-pills" id="phase-filter-pills" role="group" aria-label="Filter by phase"></div>
+            <button type="button" class="btn-ghost-sm" id="toggle-expand-all">Expand All Phases</button>
+          </div>
+        </div>
+
+        <div class="phase-list" id="phase-list" aria-live="polite">
+          <p class="empty-state">Loading 100-day syllabus...</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="labs">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <p class="section-kicker">10 Capstone Simulations · Python 3.12 Stdlib Only</p>
+            <h2 class="section-title">Empirical Lab Suite</h2>
+            <p class="section-subtitle">
+              Every 10th day turns theory into runnable code. Each lab executes in under two seconds on pure Python
+              3.12 stdlib with deterministic <code>pytest</code> invariants and zero external runtime packages.
+            </p>
+          </div>
+          <a class="btn-secondary" href="./reader.html?doc=labs/README.md">Open Labs Hub →</a>
+        </div>
+
+        <div class="labs-grid" id="labs-grid"></div>
+      </div>
+    </section>
+
+    <section class="section" id="tracks">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <p class="section-kicker">Role Tracks &amp; Field Guides</p>
+            <h2 class="section-title">Actionable Plans &amp; Research Taste</h2>
+            <p class="section-subtitle">
+              Pick the track matching your engineering or research background, then follow the field guides
+              to build falsifiable experiments and portfolio-grade artifacts.
+            </p>
+          </div>
+        </div>
+
+        <div class="track-tabs" id="track-tabs" role="tablist" aria-label="Role study tracks"></div>
+        <div class="track-panel" id="track-panel" role="tabpanel"></div>
+
+        <div class="guides-ledger" id="guides-ledger"></div>
+      </div>
+    </section>
+
+    <section class="section" id="quickstart">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <p class="section-kicker">Local Verification &amp; CLI</p>
+            <h2 class="section-title">Clone, Verify, and Hack the Labs</h2>
+            <p class="section-subtitle">
+              Everything in the repository is mechanically checked—from relative markdown links and schema headings
+              to AST stdlib compliance and deterministic simulation tests.
+            </p>
+          </div>
+        </div>
+
+        <div class="quickstart-grid">
+          <div class="terminal-box">
+            <div class="terminal-bar">
+              <span>bash · python3.12</span>
+              <button type="button" class="copy-btn" id="copy-quickstart-btn">Copy commands</button>
+            </div>
+            <pre class="terminal-pre" id="quickstart-code">git clone https://github.com/tigerneil/ai-safety-in-100-days.git
+cd ai-safety-in-100-days
+
+# 1. Verify all 100 lessons, 1,192 links, and pure-stdlib imports
+python3 scripts/verify_course.py
+
+# 2. Run all 104 deterministic tests across the 10 labs
+pytest -q
+
+# 3. Run any capstone simulation directly
+python3 -m labs.phase_01_goodhart
+python3 -m labs.phase_06_ai_control
+python3 -m labs.phase_10_safety_cases</pre>
+          </div>
+
+          <aside class="telemetry-box">
+            <h3 class="figure-caption-title">Repository Verification Gate</h3>
+            <ul class="telemetry-list">
+              <li><span class="telemetry-key">Curriculum completeness</span><span class="telemetry-val tabular">100 / 100 days</span></li>
+              <li><span class="telemetry-key">Relative markdown links</span><span class="telemetry-val tabular">1,192 / 1,192 valid</span></li>
+              <li><span class="telemetry-key">Lab runtime dependencies</span><span class="telemetry-val tabular">0 external (stdlib)</span></li>
+              <li><span class="telemetry-key">Lab test suite (pytest)</span><span class="telemetry-val tabular" id="telemetry-tests">104 / 104 passing</span></li>
+              <li><span class="telemetry-key">Origin commit preserved</span><span class="telemetry-val tabular">Day1.md (2020)</span></li>
+            </ul>
+          </aside>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <p style="margin:0;">
+        <strong>AI Safety in 100 Days</strong> — Built from the March 2020
+        <a class="text-link" href="./reader.html?doc=Day1.md"><code># What is safety</code></a> commit.
+      </p>
+      <div class="footer-links">
+        <a href="./reader.html?doc=curriculum/phase-01-foundations-and-threat-models/day-001.md">Start Day 1</a>
+        <a href="./reader.html?doc=guides/RESEARCH_TASTE.md">Research Taste</a>
+        <a href="./reader.html?doc=guides/GLOSSARY.md">Glossary</a>
+        <a href="https://github.com/tigerneil/ai-safety-in-100-days" target="_blank" rel="noopener noreferrer">GitHub Repository</a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="./site/app.js"></script>
+</body>
+</html>

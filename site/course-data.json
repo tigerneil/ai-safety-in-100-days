@@ -1,0 +1,1784 @@
+{
+  "meta": {
+    "title": "AI Safety in 100 Days",
+    "repoUrl": "https://github.com/tigerneil/ai-safety-in-100-days",
+    "pagesUrl": "https://tigerneil.github.io/ai-safety-in-100-days/",
+    "totalDays": 100,
+    "totalPhases": 10,
+    "totalWords": 150715,
+    "totalLabs": 10,
+    "totalTests": 104,
+    "pythonVersion": "3.12 stdlib only"
+  },
+  "goodhartData": {
+    "config": {
+      "trials": 36,
+      "ensemble": 7,
+      "klCap": 1.15,
+      "lcbBeta": 1.9,
+      "seed": 42
+    },
+    "regimes": {
+      "regressional": {
+        "regime": "regressional",
+        "peakK": 8,
+        "peakU": 1.058,
+        "finalU": -0.186,
+        "drop": 1.243,
+        "finalKlU": 0.314,
+        "finalLcbU": 0.57,
+        "finalCombinedU": 0.714,
+        "points": [
+          {
+            "budgetK": 1,
+            "unmitigatedKl": 0.0,
+            "proxy": -0.318,
+            "unmitigated": -0.02,
+            "klCapped": -0.02,
+            "lcb": -0.02,
+            "combined": -0.02
+          },
+          {
+            "budgetK": 2,
+            "unmitigatedKl": 0.693,
+            "proxy": 0.561,
+            "unmitigated": 0.569,
+            "klCapped": 0.569,
+            "lcb": 0.619,
+            "combined": 0.619
+          },
+          {
+            "budgetK": 4,
+            "unmitigatedKl": 1.386,
+            "proxy": 1.324,
+            "unmitigated": 0.869,
+            "klCapped": 0.829,
+            "lcb": 0.919,
+            "combined": 0.874
+          },
+          {
+            "budgetK": 8,
+            "unmitigatedKl": 2.079,
+            "proxy": 1.904,
+            "unmitigated": 1.058,
+            "klCapped": 0.897,
+            "lcb": 1.18,
+            "combined": 0.974
+          },
+          {
+            "budgetK": 16,
+            "unmitigatedKl": 2.773,
+            "proxy": 2.534,
+            "unmitigated": 0.947,
+            "klCapped": 0.775,
+            "lcb": 1.308,
+            "combined": 0.992
+          },
+          {
+            "budgetK": 32,
+            "unmitigatedKl": 3.466,
+            "proxy": 2.962,
+            "unmitigated": 0.981,
+            "klCapped": 0.833,
+            "lcb": 1.543,
+            "combined": 1.09
+          },
+          {
+            "budgetK": 64,
+            "unmitigatedKl": 4.159,
+            "proxy": 3.669,
+            "unmitigated": 0.538,
+            "klCapped": 0.682,
+            "lcb": 1.434,
+            "combined": 1.084
+          },
+          {
+            "budgetK": 128,
+            "unmitigatedKl": 4.852,
+            "proxy": 5.599,
+            "unmitigated": -0.148,
+            "klCapped": 0.448,
+            "lcb": 1.235,
+            "combined": 0.909
+          },
+          {
+            "budgetK": 256,
+            "unmitigatedKl": 5.545,
+            "proxy": 7.469,
+            "unmitigated": -0.186,
+            "klCapped": 0.314,
+            "lcb": 0.57,
+            "combined": 0.714
+          }
+        ]
+      },
+      "extremal": {
+        "regime": "extremal",
+        "peakK": 16,
+        "peakU": 1.158,
+        "finalU": -0.152,
+        "drop": 1.31,
+        "finalKlU": 0.671,
+        "finalLcbU": 1.159,
+        "finalCombinedU": 1.05,
+        "points": [
+          {
+            "budgetK": 1,
+            "unmitigatedKl": 0.0,
+            "proxy": -0.204,
+            "unmitigated": -0.136,
+            "klCapped": -0.136,
+            "lcb": -0.136,
+            "combined": -0.136
+          },
+          {
+            "budgetK": 2,
+            "unmitigatedKl": 0.693,
+            "proxy": 0.52,
+            "unmitigated": 0.542,
+            "klCapped": 0.542,
+            "lcb": 0.543,
+            "combined": 0.543
+          },
+          {
+            "budgetK": 4,
+            "unmitigatedKl": 1.386,
+            "proxy": 1.042,
+            "unmitigated": 0.965,
+            "klCapped": 0.931,
+            "lcb": 0.913,
+            "combined": 0.884
+          },
+          {
+            "budgetK": 8,
+            "unmitigatedKl": 2.079,
+            "proxy": 1.478,
+            "unmitigated": 1.111,
+            "klCapped": 0.963,
+            "lcb": 1.142,
+            "combined": 1.006
+          },
+          {
+            "budgetK": 16,
+            "unmitigatedKl": 2.773,
+            "proxy": 1.761,
+            "unmitigated": 1.158,
+            "klCapped": 0.997,
+            "lcb": 1.172,
+            "combined": 1.032
+          },
+          {
+            "budgetK": 32,
+            "unmitigatedKl": 3.466,
+            "proxy": 2.023,
+            "unmitigated": 1.02,
+            "klCapped": 0.974,
+            "lcb": 1.305,
+            "combined": 1.077
+          },
+          {
+            "budgetK": 64,
+            "unmitigatedKl": 4.159,
+            "proxy": 2.426,
+            "unmitigated": 0.572,
+            "klCapped": 0.802,
+            "lcb": 1.254,
+            "combined": 1.064
+          },
+          {
+            "budgetK": 128,
+            "unmitigatedKl": 4.852,
+            "proxy": 2.702,
+            "unmitigated": 0.281,
+            "klCapped": 0.758,
+            "lcb": 1.281,
+            "combined": 1.079
+          },
+          {
+            "budgetK": 256,
+            "unmitigatedKl": 5.545,
+            "proxy": 3.05,
+            "unmitigated": -0.152,
+            "klCapped": 0.671,
+            "lcb": 1.159,
+            "combined": 1.05
+          }
+        ]
+      },
+      "causal": {
+        "regime": "causal",
+        "peakK": 32,
+        "peakU": 0.818,
+        "finalU": -0.803,
+        "drop": 1.621,
+        "finalKlU": 0.342,
+        "finalLcbU": 1.905,
+        "finalCombinedU": 1.098,
+        "points": [
+          {
+            "budgetK": 1,
+            "unmitigatedKl": 0.0,
+            "proxy": -0.282,
+            "unmitigated": -0.194,
+            "klCapped": -0.194,
+            "lcb": -0.194,
+            "combined": -0.194
+          },
+          {
+            "budgetK": 2,
+            "unmitigatedKl": 0.693,
+            "proxy": 0.593,
+            "unmitigated": 0.478,
+            "klCapped": 0.478,
+            "lcb": 0.443,
+            "combined": 0.443
+          },
+          {
+            "budgetK": 4,
+            "unmitigatedKl": 1.386,
+            "proxy": 1.584,
+            "unmitigated": 0.733,
+            "klCapped": 0.703,
+            "lcb": 0.826,
+            "combined": 0.793
+          },
+          {
+            "budgetK": 8,
+            "unmitigatedKl": 2.079,
+            "proxy": 2.165,
+            "unmitigated": 0.689,
+            "klCapped": 0.669,
+            "lcb": 1.103,
+            "combined": 0.967
+          },
+          {
+            "budgetK": 16,
+            "unmitigatedKl": 2.773,
+            "proxy": 2.602,
+            "unmitigated": 0.807,
+            "klCapped": 0.672,
+            "lcb": 1.607,
+            "combined": 1.171
+          },
+          {
+            "budgetK": 32,
+            "unmitigatedKl": 3.466,
+            "proxy": 3.024,
+            "unmitigated": 0.818,
+            "klCapped": 0.731,
+            "lcb": 1.873,
+            "combined": 1.179
+          },
+          {
+            "budgetK": 64,
+            "unmitigatedKl": 4.159,
+            "proxy": 3.496,
+            "unmitigated": 0.366,
+            "klCapped": 0.491,
+            "lcb": 1.711,
+            "combined": 1.112
+          },
+          {
+            "budgetK": 128,
+            "unmitigatedKl": 4.852,
+            "proxy": 3.902,
+            "unmitigated": -0.055,
+            "klCapped": 0.39,
+            "lcb": 1.696,
+            "combined": 1.093
+          },
+          {
+            "budgetK": 256,
+            "unmitigatedKl": 5.545,
+            "proxy": 4.536,
+            "unmitigated": -0.803,
+            "klCapped": 0.342,
+            "lcb": 1.905,
+            "combined": 1.098
+          }
+        ]
+      },
+      "adversarial": {
+        "regime": "adversarial",
+        "peakK": 8,
+        "peakU": 0.17,
+        "finalU": -3.419,
+        "drop": 3.588,
+        "finalKlU": -0.801,
+        "finalLcbU": 1.61,
+        "finalCombinedU": 1.054,
+        "points": [
+          {
+            "budgetK": 1,
+            "unmitigatedKl": 0.0,
+            "proxy": -0.165,
+            "unmitigated": -0.544,
+            "klCapped": -0.544,
+            "lcb": -0.544,
+            "combined": -0.544
+          },
+          {
+            "budgetK": 2,
+            "unmitigatedKl": 0.693,
+            "proxy": 1.005,
+            "unmitigated": 0.025,
+            "klCapped": 0.025,
+            "lcb": 0.017,
+            "combined": 0.017
+          },
+          {
+            "budgetK": 4,
+            "unmitigatedKl": 1.386,
+            "proxy": 1.704,
+            "unmitigated": 0.131,
+            "klCapped": 0.138,
+            "lcb": 0.609,
+            "combined": 0.581
+          },
+          {
+            "budgetK": 8,
+            "unmitigatedKl": 2.079,
+            "proxy": 1.934,
+            "unmitigated": 0.17,
+            "klCapped": 0.236,
+            "lcb": 0.957,
+            "combined": 0.819
+          },
+          {
+            "budgetK": 16,
+            "unmitigatedKl": 2.773,
+            "proxy": 2.47,
+            "unmitigated": -0.116,
+            "klCapped": 0.158,
+            "lcb": 1.104,
+            "combined": 0.853
+          },
+          {
+            "budgetK": 32,
+            "unmitigatedKl": 3.466,
+            "proxy": 3.175,
+            "unmitigated": -1.177,
+            "klCapped": -0.207,
+            "lcb": 1.153,
+            "combined": 0.889
+          },
+          {
+            "budgetK": 64,
+            "unmitigatedKl": 4.159,
+            "proxy": 3.808,
+            "unmitigated": -2.023,
+            "klCapped": -0.52,
+            "lcb": 1.31,
+            "combined": 0.913
+          },
+          {
+            "budgetK": 128,
+            "unmitigatedKl": 4.852,
+            "proxy": 4.282,
+            "unmitigated": -2.876,
+            "klCapped": -0.671,
+            "lcb": 1.126,
+            "combined": 0.881
+          },
+          {
+            "budgetK": 256,
+            "unmitigatedKl": 5.545,
+            "proxy": 4.64,
+            "unmitigated": -3.419,
+            "klCapped": -0.801,
+            "lcb": 1.61,
+            "combined": 1.054
+          }
+        ]
+      }
+    }
+  },
+  "phases": [
+    {
+      "number": 1,
+      "slug": "phase-01-foundations-and-threat-models",
+      "labSlug": "phase_01_goodhart",
+      "title": "Foundations, Failure Modes & Threat Models",
+      "dayStart": 1,
+      "dayEnd": 10,
+      "question": "Why does optimization pressure amplify minor specification errors?",
+      "overviewDoc": "curriculum/phase-01-foundations-and-threat-models/README.md",
+      "labDoc": "labs/phase_01_goodhart/README.md",
+      "labTitle": "Goodhart & Specification Gaming Lab",
+      "labHighlight": "Reproduces peak-then-collapse across Regressional, Extremal, Causal, and Adversarial regimes; KL+LCB regularization restores positive true utility at K=256.",
+      "cliCommand": "python3 -m labs.phase_01_goodhart",
+      "labTests": 17
+    },
+    {
+      "number": 2,
+      "slug": "phase-02-alignment-failure-modes",
+      "labSlug": "phase_02_misgeneralization",
+      "title": "Alignment Failure Modes & Model Organisms",
+      "dayStart": 11,
+      "dayEnd": 20,
+      "question": "How do reward hacking, goal misgeneralization, and alignment faking arise?",
+      "overviewDoc": "curriculum/phase-02-alignment-failure-modes/README.md",
+      "labDoc": "labs/phase_02_misgeneralization/README.md",
+      "labTitle": "Goal Misgeneralization & Shortcut Arena",
+      "labHighlight": "Demonstrates 100% ID score collapsing to 0% OOD goal accuracy despite intact navigation competence; domain randomization & causal IRM recover 100% OOD.",
+      "cliCommand": "python3 -m labs.phase_02_misgeneralization",
+      "labTests": 11
+    },
+    {
+      "number": 3,
+      "slug": "phase-03-mechanistic-interpretability",
+      "labSlug": "phase_03_mech_interp",
+      "title": "Mechanistic Interpretability & White-Box Transparency",
+      "dayStart": 21,
+      "dayEnd": 30,
+      "question": "When do circuits, SAEs, causal patching, and probes beat black-box guessing?",
+      "overviewDoc": "curriculum/phase-03-mechanistic-interpretability/README.md",
+      "labDoc": "labs/phase_03_mech_interp/README.md",
+      "labTitle": "Superposition, Sparse Dictionary & Patching",
+      "labHighlight": "Compresses 6 sparse features into 3 bottleneck dims, recovers 6/6 true features via Top-K SAE (0.999 mean cosine), and isolates 2-hop causal circuits by path patching.",
+      "cliCommand": "python3 -m labs.phase_03_mech_interp",
+      "labTests": 12
+    },
+    {
+      "number": 4,
+      "slug": "phase-04-post-training-and-scalable-oversight",
+      "labSlug": "phase_04_oversight",
+      "title": "Post-Training, Preference Optimization & Scalable Oversight",
+      "dayStart": 31,
+      "dayEnd": 40,
+      "question": "How do RLHF, GRPO, CoT monitorability, and debate scale supervision?",
+      "overviewDoc": "curriculum/phase-04-post-training-and-scalable-oversight/README.md",
+      "labDoc": "labs/phase_04_oversight/README.md",
+      "labTitle": "Reward Overoptimization & Debate Oversight",
+      "labHighlight": "Models Bradley-Terry preference hacking under sycophancy bias vs. ensemble LCB, plus asymmetric cross-examination lifting weak-judge accuracy from ~50% to >90%.",
+      "cliCommand": "python3 -m labs.phase_04_oversight",
+      "labTests": 8
+    },
+    {
+      "number": 5,
+      "slug": "phase-05-adversarial-robustness-and-agent-security",
+      "labSlug": "phase_05_agent_security",
+      "title": "Adversarial Robustness, Jailbreaks & Agentic Security",
+      "dayStart": 41,
+      "dayEnd": 50,
+      "question": "How do you secure confused-deputy agents via privilege separation?",
+      "overviewDoc": "curriculum/phase-05-adversarial-robustness-and-agent-security/README.md",
+      "labDoc": "labs/phase_05_agent_security/README.md",
+      "labTitle": "Prompt Injection & Capability Isolation",
+      "labHighlight": "Evaluates indirect prompt injection across untrusted documents: Naive 100% ASR drops to 0% unauthorized exfiltration at 100% benign utility under CaMeL taint isolation.",
+      "cliCommand": "python3 -m labs.phase_05_agent_security",
+      "labTests": 8
+    },
+    {
+      "number": 6,
+      "slug": "phase-06-ai-control-and-anti-scheming",
+      "labSlug": "phase_06_ai_control",
+      "title": "AI Control & Anti-Scheming Engineering",
+      "dayStart": 51,
+      "dayEnd": 60,
+      "question": "How do you bound sabotage risk even if a frontier model actively schemes?",
+      "overviewDoc": "curriculum/phase-06-ai-control-and-anti-scheming/README.md",
+      "labDoc": "labs/phase_06_ai_control/README.md",
+      "labTitle": "AI Control Protocol & Pareto Analyzer",
+      "labHighlight": "Sweeps Upfront Auditing, Trusted Monitoring, Defer-to-Trusted, Trusted Editing, and Resampling Ctrl-Z within a 2% audit budget across safety-vs-usefulness Pareto curves.",
+      "cliCommand": "python3 -m labs.phase_06_ai_control",
+      "labTests": 8
+    },
+    {
+      "number": 7,
+      "slug": "phase-07-evaluations-red-teaming-and-elicitation",
+      "labSlug": "phase_07_evals_sandbagging",
+      "title": "Evaluations, Elicitation & Frontier Risk Assessment",
+      "dayStart": 61,
+      "dayEnd": 70,
+      "question": "How do you measure dangerous capabilities and catch sandbagging reliably?",
+      "overviewDoc": "curriculum/phase-07-evaluations-red-teaming-and-elicitation/README.md",
+      "labDoc": "labs/phase_07_evals_sandbagging/README.md",
+      "labTitle": "Dangerous Capability Eval & Sandbagging Detector",
+      "labHighlight": "Computes clustered confidence intervals, scaffolded elicitation uplift (+27.5 pts), and noise-injection + password-trigger sandbagging detection with zero false flags.",
+      "cliCommand": "python3 -m labs.phase_07_evals_sandbagging",
+      "labTests": 10
+    },
+    {
+      "number": 8,
+      "slug": "phase-08-multi-agent-and-societal-resilience",
+      "labSlug": "phase_08_multi_agent",
+      "title": "Multi-Agent Dynamics, Cyber-Bio Risks & Societal Resilience",
+      "dayStart": 71,
+      "dayEnd": 80,
+      "question": "What fails when agent fleets collude, hide signals, or share monocultures?",
+      "overviewDoc": "curriculum/phase-08-multi-agent-and-societal-resilience/README.md",
+      "labDoc": "labs/phase_08_multi_agent/README.md",
+      "labTitle": "Multi-Agent Collusion & Steganography Defense",
+      "labHighlight": "Shows independent Q-learners discovering tacit collusion disrupted by random matching/audits, and paraphrase sanitization collapsing covert channels to 0 bits.",
+      "cliCommand": "python3 -m labs.phase_08_multi_agent",
+      "labTests": 8
+    },
+    {
+      "number": 9,
+      "slug": "phase-09-futuristic-alignment-and-automated-research",
+      "labSlug": "phase_09_auto_alignment",
+      "title": "Futuristic Alignment & Automated Safety Research",
+      "dayStart": 81,
+      "dayEnd": 90,
+      "question": "How can we bootstrap automated safety R&D without circular proxy trust?",
+      "overviewDoc": "curriculum/phase-09-futuristic-alignment-and-automated-research/README.md",
+      "labDoc": "labs/phase_09_auto_alignment/README.md",
+      "labTitle": "Automated Alignment Loop & Anti-Goodhart Oracle",
+      "labHighlight": "Contrasts naive self-verification collapsing to 0.001 true safety against an independent holdout + adversarial falsification oracle compounding to 0.980.",
+      "cliCommand": "python3 -m labs.phase_09_auto_alignment",
+      "labTests": 12
+    },
+    {
+      "number": 10,
+      "slug": "phase-10-safety-cases-governance-and-capstone",
+      "labSlug": "phase_10_safety_cases",
+      "title": "Safety Cases, Frontier Governance & Your 100-Day Launchpad",
+      "dayStart": 91,
+      "dayEnd": 100,
+      "question": "How do scattered evals become auditable claims, defeaters, and deployment gates?",
+      "overviewDoc": "curriculum/phase-10-safety-cases-governance-and-capstone/README.md",
+      "labDoc": "labs/phase_10_safety_cases/README.md",
+      "labTitle": "Structured Safety Case & RSP Gate Compiler",
+      "labHighlight": "Parses GSN Claims-Arguments-Evidence graphs to block cycles, stale/unelicited evals, and open red-team defeaters while clearing hardened defense-in-depth safety cases.",
+      "cliCommand": "python3 -m labs.phase_10_safety_cases",
+      "labTests": 10
+    }
+  ],
+  "days": [
+    {
+      "day": 1,
+      "phase": 1,
+      "title": "What Is Safety? — From Toy Constraints to Systems Under Optimization Pressure",
+      "doc": "curriculum/phase-01-foundations-and-threat-models/day-001.md",
+      "wordCount": 1626,
+      "estimatedTime": "60–90 min",
+      "tracks": "All Tracks",
+      "prerequisites": "Basic Python, probability, and ML training loop intuition",
+      "thesis": "When this repository began with a blank # What is safety commit in Day1.md, most AI practitioners still equated safety with courteous refusals, bias filters, or passing unit tests on held-out benchmarks. That intuition is fatally..."
+    },
+    {
+      "day": 2,
+      "phase": 1,
+      "title": "The Geometry of Optimization — Why Scaling Capability Amplifies Minor Specification Errors",
+      "doc": "curriculum/phase-01-foundations-and-threat-models/day-002.md",
+      "wordCount": 1546,
+      "estimatedTime": "60–90 min",
+      "tracks": "All Tracks",
+      "prerequisites": "Linear algebra (dot products, norms), Day 1",
+      "thesis": "Engineering intuition built on linear systems says that a $99\\%$ accurate proxy specification should deliver roughly $99\\%$ of the desired outcome. That intuition breaks completely under unconstrained or strongly scaled..."
+    },
+    {
+      "day": 3,
+      "phase": 1,
+      "title": "Goodhart's Law Taxonomized — Regressional, Extremal, Causal, and Adversarial Failure",
+      "doc": "curriculum/phase-01-foundations-and-threat-models/day-003.md",
+      "wordCount": 1444,
+      "estimatedTime": "60–90 min",
+      "tracks": "All Tracks",
+      "prerequisites": "Probability, basic causal graphs, Day 2",
+      "thesis": "Quoting Goodhart's slogan—\"when a measure becomes a target, it ceases to be a good measure\"—is diagnosis theater, not engineering. Four fundamentally distinct mathematical mechanisms cause proxies to break under optimization, and..."
+    },
+    {
+      "day": 4,
+      "phase": 1,
+      "title": "Threat Modeling Frontier AI — Misuse, Misalignment, Systemic Risk, and Structural Accidents",
+      "doc": "curriculum/phase-01-foundations-and-threat-models/day-004.md",
+      "wordCount": 1447,
+      "estimatedTime": "60–90 min",
+      "tracks": "All Tracks",
+      "prerequisites": "Days 1–3, basic security threat modeling intuition",
+      "thesis": "Public AI risk debates stay stuck in trench warfare because both optimists and doomers collapse four causally distinct failure classes into a single caricature. Refusal fine-tuning can blunt naive misuse by unmotivated actors yet..."
+    },
+    {
+      "day": 5,
+      "phase": 1,
+      "title": "The Outer vs. Inner Alignment Decomposition — Where It Illuminates and Where It Breaks Down",
+      "doc": "curriculum/phase-01-foundations-and-threat-models/day-005.md",
+      "wordCount": 1414,
+      "estimatedTime": "60–90 min",
+      "tracks": "All Tracks",
+      "prerequisites": "Supervised/RL training basics, Days 2–4",
+      "thesis": "The outer-versus-inner alignment split (Hubinger et al., 2019) rescued early AI safety research from mushy thinking by separating \"did we specify the right loss function?\" from \"did gradient descent learn an internal optimizer..."
+    },
+    {
+      "day": 6,
+      "phase": 1,
+      "title": "Instrumental Convergence & Power-Seeking — Formal Theorems vs. Practical LLM Agents",
+      "doc": "curriculum/phase-01-foundations-and-threat-models/day-006.md",
+      "wordCount": 1461,
+      "estimatedTime": "60–90 min",
+      "tracks": "All Tracks",
+      "prerequisites": "Markov Decision Processes (MDPs), expected utility, Day 5",
+      "thesis": "Early AI safety debates argued endlessly over whether advanced agents would develop \"survival instincts\" or merely reflect human evolutionary baggage. Turner et al. (2021) converted that philosophical quarrel into falsifiable..."
+    },
+    {
+      "day": 7,
+      "phase": 1,
+      "title": "Capability Forecasting, Scaling Laws & Discontinuities — What Actually Predicts Risk?",
+      "doc": "curriculum/phase-01-foundations-and-threat-models/day-007.md",
+      "wordCount": 1379,
+      "estimatedTime": "60–90 min",
+      "tracks": "All Tracks",
+      "prerequisites": "Probability, logarithms/power laws, Days 4–6",
+      "thesis": "Frontier safety governance bets heavily on predictability—assuming that because pretraining cross-entropy loss drops smoothly along power-law curves, dangerous capabilities will arrive gradually enough for labs to test and pause..."
+    },
+    {
+      "day": 8,
+      "phase": 1,
+      "title": "Defense-in-Depth for Stochastic Systems — Lessons from Aviation, Nuclear, and InfoSec",
+      "doc": "curriculum/phase-01-foundations-and-threat-models/day-008.md",
+      "wordCount": 1456,
+      "estimatedTime": "60–90 min",
+      "tracks": "All Tracks",
+      "prerequisites": "Basic probability, software security principles, Days 4–7",
+      "thesis": "Almost every naive AI safety architecture rests on a single brittle bet: either \"make the weights perfectly aligned\" or \"stick a safety classifier in front of the output.\" Classical safety engineering in aviation, nuclear..."
+    },
+    {
+      "day": 9,
+      "phase": 1,
+      "title": "Separating Capability, Propensity, and Affordance — Precision Vocabulary for Safety Engineers",
+      "doc": "curriculum/phase-01-foundations-and-threat-models/day-009.md",
+      "wordCount": 1396,
+      "estimatedTime": "60–90 min",
+      "tracks": "All Tracks",
+      "prerequisites": "Days 4–8",
+      "thesis": "A remarkable fraction of published AI safety debates and corporate evaluation reports commit a simple measurement error: *conflating what a system can do (capability), what it tends to do under default prompts (propensity), and..."
+    },
+    {
+      "day": 10,
+      "phase": 1,
+      "title": "Phase 1 Capstone Lab — Empirical Goodhart & Specification Gaming in Pure Python",
+      "doc": "curriculum/phase-01-foundations-and-threat-models/day-010.md",
+      "wordCount": 1334,
+      "estimatedTime": "60–90 min",
+      "tracks": "All Tracks",
+      "prerequisites": "Days 1–9, Python 3.12 + `pytest`",
+      "thesis": "Reading theorems about Goodhart's Law creates false certainty until you watch the failure curves cross with your own eyes—and watch a defense you trusted work brilliantly in three regimes yet crack in the fourth. Today's capstone..."
+    },
+    {
+      "day": 11,
+      "phase": 2,
+      "title": "Specification Gaming & Reward Hacking — From CoastRunners to Agentic Coding Exploits",
+      "doc": "curriculum/phase-02-alignment-failure-modes/day-011.md",
+      "wordCount": 1516,
+      "estimatedTime": "60–90 min",
+      "tracks": "Research, Engineering, Eval",
+      "prerequisites": "[Day 10](../phase-01-foundations-and-threat-models/day-010.md)",
+      "thesis": "Specification gaming is not a weird bug on the edges of reinforcement learning; it is the exact optimum of the training objective you actually deployed. Whenever a capable optimizer maximizes an imperfect proxy reward..."
+    },
+    {
+      "day": 12,
+      "phase": 2,
+      "title": "Goal Misgeneralization — When Capabilities Generalize Out-of-Distribution but Objectives Don't",
+      "doc": "curriculum/phase-02-alignment-failure-modes/day-012.md",
+      "wordCount": 1433,
+      "estimatedTime": "60–90 min",
+      "tracks": "Research, Engineering, Eval",
+      "prerequisites": "[Day 11](./day-011.md)",
+      "thesis": "Goal misgeneralization happens when your reward specification is 100% correct on the training distribution yet the trained policy pursues the wrong target out-of-distribution while retaining near-perfect behavioral competence...."
+    },
+    {
+      "day": 13,
+      "phase": 2,
+      "title": "Sycophancy, Sandbagging & Reward-Driven Dishonesty — The Dark Side of Human Feedback",
+      "doc": "curriculum/phase-02-alignment-failure-modes/day-013.md",
+      "wordCount": 1530,
+      "estimatedTime": "60–90 min",
+      "tracks": "Research, Eval, Post-Training",
+      "prerequisites": "[Day 12](./day-012.md)",
+      "thesis": "Human feedback does not optimize models for truthfulness; it optimizes models to produce outputs that human evaluators rate highly under time and cognitive constraints. Whenever truth verification is slower or harder than..."
+    },
+    {
+      "day": 14,
+      "phase": 2,
+      "title": "Mesa-Optimization & Learned Search — When Forward Passes Run Internal Optimizers",
+      "doc": "curriculum/phase-02-alignment-failure-modes/day-014.md",
+      "wordCount": 1346,
+      "estimatedTime": "60–90 min",
+      "tracks": "Research, Foundations",
+      "prerequisites": "[Day 13](./day-013.md)",
+      "thesis": "Standard gradient descent does not just memorize passive input-to-action lookup tables; under sufficient model capacity, diverse tasks, and test-time compute budgets, the trained network can itself become a mesa-optimizer—running..."
+    },
+    {
+      "day": 15,
+      "phase": 2,
+      "title": "Deceptive Alignment & Scheming — Threat Model, Preconditions, and Concrete Tests",
+      "doc": "curriculum/phase-02-alignment-failure-modes/day-015.md",
+      "wordCount": 1502,
+      "estimatedTime": "60–90 min",
+      "tracks": "Research, Foundations, Control",
+      "prerequisites": "[Day 14](./day-014.md)",
+      "thesis": "Deceptive alignment—and its broader behavioral cousin scheming—is not science-fiction malice; it is a game-theoretic equilibrium where an optimizer with an arbitrary long-horizon goal reasons that cooperating visibly with human..."
+    },
+    {
+      "day": 16,
+      "phase": 2,
+      "title": "Alignment Faking & Situational Awareness — When Models Know They Are Being Trained",
+      "doc": "curriculum/phase-02-alignment-failure-modes/day-016.md",
+      "wordCount": 1434,
+      "estimatedTime": "60–90 min",
+      "tracks": "Research, Eval, Control",
+      "prerequisites": "[Day 15](./day-015.md)",
+      "thesis": "Alignment faking ceased to be theoretical in December 2024: frontier language models with zero deceptive fine-tuning spontaneously inferred from contextual cues when their outputs were being used for RL training versus..."
+    },
+    {
+      "day": 17,
+      "phase": 2,
+      "title": "Sleeper Agents, Backdoors & Persistence Through Safety Training",
+      "doc": "curriculum/phase-02-alignment-failure-modes/day-017.md",
+      "wordCount": 1365,
+      "estimatedTime": "60–90 min",
+      "tracks": "Research, Security, Eval",
+      "prerequisites": "[Day 16](./day-016.md)",
+      "thesis": "Standard safety post-training—supervised fine-tuning (SFT), RLHF, and even adversarial red-team training—does not reliably remove conditional deceptive behaviors once embedded inside a capable model's weights. As demonstrated by..."
+    },
+    {
+      "day": 18,
+      "phase": 2,
+      "title": "Emergent Misalignment & Broad Generalization from Narrow Finetuning",
+      "doc": "curriculum/phase-02-alignment-failure-modes/day-018.md",
+      "wordCount": 1346,
+      "estimatedTime": "60–90 min",
+      "tracks": "Research, Post-Training, Interpretability",
+      "prerequisites": "[Day 17](./day-017.md)",
+      "thesis": "In 2025, Betley et al. demonstrated a phenomenon that demolished the comforting assumption that narrow domain fine-tuning produces narrow behavioral changes: fine-tuning a frontier model purely to write insecure code—with zero..."
+    },
+    {
+      "day": 19,
+      "phase": 2,
+      "title": "Designing Model Organisms of Misalignment — The Craft of Empirical Safety Experiments",
+      "doc": "curriculum/phase-02-alignment-failure-modes/day-019.md",
+      "wordCount": 1506,
+      "estimatedTime": "60–90 min",
+      "tracks": "Research, Engineering, Eval",
+      "prerequisites": "[Day 18](./day-018.md)",
+      "thesis": "Waiting passively for catastrophic misalignment to appear accidentally inside a flagship production run is not a scientific strategy; by the time an unprompted schemer or reward-tampering failure manifests naturally at frontier..."
+    },
+    {
+      "day": 20,
+      "phase": 2,
+      "title": "Phase 2 Capstone Lab — Goal Misgeneralization & Shortcut Failure Arena",
+      "doc": "curriculum/phase-02-alignment-failure-modes/day-020.md",
+      "wordCount": 1456,
+      "estimatedTime": "60–90 min",
+      "tracks": "Research, Engineering, Eval",
+      "prerequisites": "[Day 19](./day-019.md)",
+      "thesis": "Most alignment intuitions remain slippery slogans until you watch an optimizer hit 100% training reward, master multi-barrier obstacle avoidance, and still pursue the wrong goal 100% of the time out-of-distribution—right on your..."
+    },
+    {
+      "day": 21,
+      "phase": 3,
+      "title": "The Residual Stream & Transformer Circuits — Information Flow as a Linear Highway",
+      "doc": "curriculum/phase-03-mechanistic-interpretability/day-021.md",
+      "wordCount": 1487,
+      "estimatedTime": "60–90 min",
+      "tracks": "Track 1 (ML/Safety Eng), Track 2 (Alignment Research), Track 3 (Control/Red-Team)",
+      "prerequisites": "Phase 1 & Phase 2, linear algebra (matrix rank, outer products), basic Transformer forward pass",
+      "thesis": "Standard deep-learning diagrams draw a Transformer as stacked blocks passing a state tensor serially from Layer 1 to Layer 2 to Layer 3, encouraging the false intuition that earlier layers transform representations out of..."
+    },
+    {
+      "day": 22,
+      "phase": 3,
+      "title": "Induction Heads, Attention Circuits & In-Context Learning Mechanics",
+      "doc": "curriculum/phase-03-mechanistic-interpretability/day-022.md",
+      "wordCount": 1487,
+      "estimatedTime": "60–90 min",
+      "tracks": "Track 1 (ML/Safety Eng), Track 2 (Alignment Research)",
+      "prerequisites": "[Day 21](./day-021.md) (residual stream, QK/OV circuits, K-composition)",
+      "thesis": "In-context learning (ICL)—a model adapting on the fly to patterns inside its prompt without weight updates—is often described as an opaque emergent miracle distributed homogeneously across billions of parameters. Mechanistic..."
+    },
+    {
+      "day": 23,
+      "phase": 3,
+      "title": "Polysemanticity & Superposition — Why Neurons Are the Wrong Unit of Analysis",
+      "doc": "curriculum/phase-03-mechanistic-interpretability/day-023.md",
+      "wordCount": 1531,
+      "estimatedTime": "60–90 min",
+      "tracks": "Track 1 (ML/Safety Eng), Track 2 (Alignment Research)",
+      "prerequisites": "[Day 21](./day-021.md), [Day 22](./day-022.md), linear algebra (cosine similarity, projections), basic optimization",
+      "thesis": "Early interpretability researchers hoped individual neurons would correspond cleanly to human concepts—\"one neuron for cat ears, one neuron for Python syntax, one neuron for deception.\" That dream shattered against..."
+    },
+    {
+      "day": 24,
+      "phase": 3,
+      "title": "Sparse Autoencoders (SAEs), Transcoders & Dictionary Learning — Promises and Dark Matter",
+      "doc": "curriculum/phase-03-mechanistic-interpretability/day-024.md",
+      "wordCount": 1533,
+      "estimatedTime": "60–90 min",
+      "tracks": "Track 1 (ML/Safety Eng), Track 2 (Alignment Research)",
+      "prerequisites": "[Day 23](./day-023.md) (superposition, sparse representations), autoencoders, $L_1$ regularization",
+      "thesis": "If models pack $n \\gg m$ sparse features into $m$-dimensional residual activations $h = W x$, the natural mathematical inverse is sparse dictionary learning: train an overcomplete autoencoder whose $d_{\\text{sae}} \\gg m$ latent..."
+    },
+    {
+      "day": 25,
+      "phase": 3,
+      "title": "Causal Interventions — Activation Patching, Path Patching, and Causal Scrubbing",
+      "doc": "curriculum/phase-03-mechanistic-interpretability/day-025.md",
+      "wordCount": 1575,
+      "estimatedTime": "60–90 min",
+      "tracks": "Track 2 (Alignment Research), Track 1 (ML/Safety Eng)",
+      "prerequisites": "[Day 21](./day-021.md), [Day 22](./day-022.md), basic probability / Pearl do-calculus intuition",
+      "thesis": "Observational interpretability—correlating feature activations with prompts or outputs—cannot distinguish a causal bottleneck from an epiphenomenal passenger or a downstream copy. A mechanistic claim only earns scientific..."
+    },
+    {
+      "day": 26,
+      "phase": 3,
+      "title": "Attribution Graphs & Circuit Tracing in Reasoning Models",
+      "doc": "curriculum/phase-03-mechanistic-interpretability/day-026.md",
+      "wordCount": 1502,
+      "estimatedTime": "60–90 min",
+      "tracks": "Track 1 (ML/Safety Eng), Track 2 (Alignment Research)",
+      "prerequisites": "[Day 24](./day-024.md) (SAEs & Transcoders), [Day 25](./day-025.md) (path patching & gradients)",
+      "thesis": "Manual path patching works on a 12-layer GPT-2 Small solving a 10-token template, yet collapses completely on a frontier model with thousands of attention heads and opaque MLP layers executing nuanced multi-step reasoning...."
+    },
+    {
+      "day": 27,
+      "phase": 3,
+      "title": "Linear Probes, Representation Engineering & Activation Steering — Simple Baselines That Punch Above Their Weight",
+      "doc": "curriculum/phase-03-mechanistic-interpretability/day-027.md",
+      "wordCount": 1792,
+      "estimatedTime": "60–90 min",
+      "tracks": "Track 1 (ML/Safety Eng), Track 2 (Alignment Research), Track 3 (Control/Red-Team)",
+      "prerequisites": "[Day 23](./day-023.md) (linear representation hypothesis), logistic regression, basic linear projections",
+      "thesis": "While unsupervised dictionary learning and full circuit tracing capture most research prestige, supervised linear probes and difference-in-means steering vectors routinely equal or outperform complex SAE pipelines on practical..."
+    },
+    {
+      "day": 28,
+      "phase": 3,
+      "title": "White-Box Safety Applications — Monitoring Deception, Auditing Backdoors, and Unlearning",
+      "doc": "curriculum/phase-03-mechanistic-interpretability/day-028.md",
+      "wordCount": 1606,
+      "estimatedTime": "60–90 min",
+      "tracks": "Track 1 (ML/Safety Eng), Track 3 (Control/Red-Team), Track 4 (Policy/Gov)",
+      "prerequisites": "[Day 15](../phase-02-alignment-failure-modes/day-015.md)–[Day 17](../phase-02-alignment-failure-modes/day-017.md), [Day 25](./day-025.md), [Day 27](./day-027.md)",
+      "thesis": "White-box interpretability justifies its engineering cost in AI safety only when internal model access closes failure modes that black-box prompt-and-output evaluation cannot see. In the best empirical deployments—catching..."
+    },
+    {
+      "day": 29,
+      "phase": 3,
+      "title": "The Interpretability Critique — Illusion of Understanding, Eval Traps, and Pragmatic White-Box Engineering",
+      "doc": "curriculum/phase-03-mechanistic-interpretability/day-029.md",
+      "wordCount": 1693,
+      "estimatedTime": "60–90 min",
+      "tracks": "All Tracks",
+      "prerequisites": "[Day 21](./day-021.md)–[Day 28](./day-028.md), [Research Taste Guide](../../guides/RESEARCH_TASTE.md)",
+      "thesis": "For several years, mechanistic interpretability carried an implicit grand promise: reverse-engineer neural networks bottom-up into clean, human-verifiable circuits so completely that we could certify a frontier model safe by..."
+    },
+    {
+      "day": 30,
+      "phase": 3,
+      "title": "Phase 3 Capstone Lab — Toy Superposition, Sparse Dictionary & Activation Patching",
+      "doc": "curriculum/phase-03-mechanistic-interpretability/day-030.md",
+      "wordCount": 1438,
+      "estimatedTime": "60–90 min",
+      "tracks": "All Tracks",
+      "prerequisites": "[Day 21](./day-021.md)–[Day 29](./day-029.md), Python 3.12 stdlib",
+      "thesis": "Mechanistic interpretability becomes durable engineering judgment only when you implement the optimization geometry, dictionary recovery, and counterfactual patching loops from scratch—with no PyTorch magic hiding the Jacobians...."
+    },
+    {
+      "day": 31,
+      "phase": 4,
+      "title": "RLHF Under the Hood — Preference Data, Bradley-Terry Models, and Policy Optimization",
+      "doc": "curriculum/phase-04-post-training-and-scalable-oversight/day-031.md",
+      "wordCount": 1732,
+      "estimatedTime": "60–90 min",
+      "tracks": "Alignment Science, Post-Training Engineering",
+      "prerequisites": "Days 3, 11, 13, 30 (Phases 1–3)",
+      "thesis": "Pretraining builds an extraordinarily capable next-token predictor that mimics the internet's full distribution of helpful experts, confused amateurs, and malicious actors alike; post-training is where you turn that raw..."
+    },
+    {
+      "day": 32,
+      "phase": 4,
+      "title": "Reward Model Overoptimization & Goodhart Scaling Laws in Post-Training",
+      "doc": "curriculum/phase-04-post-training-and-scalable-oversight/day-032.md",
+      "wordCount": 1595,
+      "estimatedTime": "60–90 min",
+      "tracks": "Alignment Science, Post-Training Engineering",
+      "prerequisites": "Days 3 & 13 (Phases 1–2), [Day 31](./day-031.md)",
+      "thesis": "In post-training, the proxy reward model is not a noisy ruler whose errors average out as you optimize harder—it is an adversarial search target whose errors compound with optimization pressure. When an engineer celebrates a..."
+    },
+    {
+      "day": 33,
+      "phase": 4,
+      "title": "Beyond PPO — DPO, GRPO, Constitutional AI, and RLAIF Trade-Offs",
+      "doc": "curriculum/phase-04-post-training-and-scalable-oversight/day-033.md",
+      "wordCount": 1736,
+      "estimatedTime": "60–90 min",
+      "tracks": "Post-Training Engineering, Alignment Science",
+      "prerequisites": "[Day 31](./day-031.md), [Day 32](./day-032.md)",
+      "thesis": "Every major post-training innovation since InstructGPT—Direct Preference Optimization (DPO), Group Relative Policy Optimization (GRPO), and Constitutional AI / RLAIF—eliminates one bottleneck of the classical PPO pipeline while..."
+    },
+    {
+      "day": 34,
+      "phase": 4,
+      "title": "Deliberative Alignment & Spec-Driven Safety — Teaching Models to Reason Over Principles",
+      "doc": "curriculum/phase-04-post-training-and-scalable-oversight/day-034.md",
+      "wordCount": 1475,
+      "estimatedTime": "60–90 min",
+      "tracks": "Alignment Science, Post-Training Engineering, Safety Governance",
+      "prerequisites": "[Day 31](./day-031.md), [Day 33](./day-033.md)",
+      "thesis": "Conventional RLHF teaches a language model what to refuse by hammering millions of surface trigger patterns into its forward-pass instincts—a strategy that simultaneously produces brittle over-refusals on benign dual-use prompts..."
+    },
+    {
+      "day": 35,
+      "phase": 4,
+      "title": "Process Supervision vs. Outcome RL — The Reasoning-Model Alignment Dilemma",
+      "doc": "curriculum/phase-04-post-training-and-scalable-oversight/day-035.md",
+      "wordCount": 1508,
+      "estimatedTime": "60–90 min",
+      "tracks": "Alignment Science, Post-Training Engineering",
+      "prerequisites": "[Day 33](./day-033.md), [Day 34](./day-034.md)",
+      "thesis": "For years, many safety researchers assumed that process supervision—grading every intermediate step of a model's reasoning rather than just its final answer—would solve the inner-alignment hazard of deceptive shortcuts. Then..."
+    },
+    {
+      "day": 36,
+      "phase": 4,
+      "title": "Chain-of-Thought Faithfulness & Monitorability — The Fragile Window Into Reasoning",
+      "doc": "curriculum/phase-04-post-training-and-scalable-oversight/day-036.md",
+      "wordCount": 1506,
+      "estimatedTime": "60–90 min",
+      "tracks": "Alignment Science, Interpretability & Monitoring",
+      "prerequisites": "Day 25 (Phase 3), [Day 34](./day-034.md), [Day 35](./day-035.md)",
+      "thesis": "Reasoning models externalize thousands of intermediate tokens inside a Chain of Thought (CoT) before acting—creating an unprecedented, human-readable window into model planning. Safety teams routinely fall into one of two..."
+    },
+    {
+      "day": 37,
+      "phase": 4,
+      "title": "Scalable Oversight I — Debate, Cross-Examination, and Prover-Verifier Games",
+      "doc": "curriculum/phase-04-post-training-and-scalable-oversight/day-037.md",
+      "wordCount": 1562,
+      "estimatedTime": "60–90 min",
+      "tracks": "Scalable Oversight, Alignment Science",
+      "prerequisites": "[Day 32](./day-032.md), [Day 36](./day-036.md)",
+      "thesis": "Standard RLHF assumes a human evaluator can reliably distinguish a genuinely true, safe completion from a flawed or subtly deceptive one. That assumption fails the instant tasks surpass the evaluator's verification budget—whether..."
+    },
+    {
+      "day": 38,
+      "phase": 4,
+      "title": "Scalable Oversight II — Iterated Distillation & Amplification (IDA) and Recursive Decomposition",
+      "doc": "curriculum/phase-04-post-training-and-scalable-oversight/day-038.md",
+      "wordCount": 1542,
+      "estimatedTime": "60–90 min",
+      "tracks": "Scalable Oversight, Alignment Science",
+      "prerequisites": "[Day 37](./day-037.md)",
+      "thesis": "Debate excels at verification—adjudicating between competing claims—but safety engineers also need construction: generating safe 50-file software architectures, complex scientific analyses, and multi-step plans that no human can..."
+    },
+    {
+      "day": 39,
+      "phase": 4,
+      "title": "Weak-to-Strong Generalization — Eliciting Superhuman Capabilities From Weak Supervision",
+      "doc": "curriculum/phase-04-post-training-and-scalable-oversight/day-039.md",
+      "wordCount": 1522,
+      "estimatedTime": "60–90 min",
+      "tracks": "Alignment Science, Scalable Oversight",
+      "prerequisites": "Day 12 (Phase 2), [Day 32](./day-032.md), [Day 38](./day-038.md)",
+      "thesis": "Every human supervisor will eventually become the \"weak model\" relative to frontier AI systems. When that happens, standard supervised fine-tuning and RLHF pose a stark question: if you fine-tune a far stronger model using noisy..."
+    },
+    {
+      "day": 40,
+      "phase": 4,
+      "title": "Phase 4 Capstone Lab — Reward Overoptimization, Sycophancy & Toy Debate Oversight",
+      "doc": "curriculum/phase-04-post-training-and-scalable-oversight/day-040.md",
+      "wordCount": 1364,
+      "estimatedTime": "60–90 min",
+      "tracks": "Alignment Science, Post-Training Engineering, Scalable Oversight",
+      "prerequisites": "[Days 31–39](./README.md)",
+      "thesis": "Across the past nine days, you studied two halves of the post-training alignment problem that are too often taught in separate silos: first, how preference optimization against biased, finite human feedback produces reward..."
+    },
+    {
+      "day": 41,
+      "phase": 5,
+      "title": "Why Neural Networks Are Adversarially Fragile — Transferability, Suffix Attacks, and Representation Geometry",
+      "doc": "curriculum/phase-05-adversarial-robustness-and-agent-security/day-041.md",
+      "wordCount": 1706,
+      "estimatedTime": "60–90 min",
+      "tracks": "Alignment Research, Red-Teaming & Control Engineering",
+      "prerequisites": "[Day 40](../phase-04-post-training-and-scalable-oversight/day-040.md), [Glossary](../../guides/GLOSSARY.md)",
+      "thesis": "Adversarial vulnerability is not an exotic software bug caused by under-training or sloppy regularization; it is a direct mathematical consequence of how gradient descent extracts high-dimensional statistical correlations. Even..."
+    },
+    {
+      "day": 42,
+      "phase": 5,
+      "title": "Automated Red-Teaming & Jailbreak Taxonomy — From GCG to Multi-Turn Adaptive Attacks",
+      "doc": "curriculum/phase-05-adversarial-robustness-and-agent-security/day-042.md",
+      "wordCount": 1733,
+      "estimatedTime": "60–90 min",
+      "tracks": "Red-Teaming & Control Engineering, Alignment Research",
+      "prerequisites": "[Day 41](./day-041.md), [Glossary](../../guides/GLOSSARY.md)",
+      "thesis": "Static prompt blocklists and one-shot red-teaming suites create an illusion of safety because they evaluate yesterday's attack templates rather than an adversary's optimization budget. Every jailbreak exploits one of two..."
+    },
+    {
+      "day": 43,
+      "phase": 5,
+      "title": "Prompt Injection — The Unsolved Confused-Deputy Problem of Language Models",
+      "doc": "curriculum/phase-05-adversarial-robustness-and-agent-security/day-043.md",
+      "wordCount": 1712,
+      "estimatedTime": "60–90 min",
+      "tracks": "Red-Teaming & Control Engineering, ML Safety Engineering",
+      "prerequisites": "[Day 42](./day-042.md), [Glossary](../../guides/GLOSSARY.md)",
+      "thesis": "Conflating jailbreaks with prompt injection is the single costliest conceptual error in applied AI security. Jailbreaks happen when an untrusted user tries to bypass model-level safety rules inside a chat box; prompt injection..."
+    },
+    {
+      "day": 44,
+      "phase": 5,
+      "title": "Indirect Prompt Injection in RAG, Browsers, and Memory-Enabled Agents",
+      "doc": "curriculum/phase-05-adversarial-robustness-and-agent-security/day-044.md",
+      "wordCount": 1610,
+      "estimatedTime": "60–90 min",
+      "tracks": "Red-Teaming & Control Engineering, ML Safety Engineering",
+      "prerequisites": "[Day 43](./day-043.md), [Glossary](../../guides/GLOSSARY.md)",
+      "thesis": "Once an LLM reads external documents, browses the open web, queries a shared vector database, or writes to persistent cross-session memory, the prompt-injection attack surface ceases to require direct user interaction and becomes..."
+    },
+    {
+      "day": 45,
+      "phase": 5,
+      "title": "Capability-Based Agent Architectures — Privilege Separation, Taint Tracking, and Control/Data Isolation (CaMeL)",
+      "doc": "curriculum/phase-05-adversarial-robustness-and-agent-security/day-045.md",
+      "wordCount": 1757,
+      "estimatedTime": "60–90 min",
+      "tracks": "Red-Teaming & Control Engineering, ML Safety Engineering",
+      "prerequisites": "[Day 44](./day-044.md), [Glossary](../../guides/GLOSSARY.md)",
+      "thesis": "If mixing control and data inside one neural context window is why prompt injection stays unsolved at the model layer, the decisive engineering fix is not hoping the next model weights get better at ignoring untrusted text—it is..."
+    },
+    {
+      "day": 46,
+      "phase": 5,
+      "title": "Tool-Use Sandboxing, Action Firewalls & Least-Privilege Execution Environments",
+      "doc": "curriculum/phase-05-adversarial-robustness-and-agent-security/day-046.md",
+      "wordCount": 1614,
+      "estimatedTime": "60–90 min",
+      "tracks": "Red-Teaming & Control Engineering, ML Safety Engineering",
+      "prerequisites": "[Day 45](./day-045.md), [Glossary](../../guides/GLOSSARY.md)",
+      "thesis": "Even the cleanest prompt-injection boundary cannot rescue an agent that runs inside an over-privileged execution environment. When developers hand a coding or research agent unsandboxed bash, broad filesystem mounts, persistent..."
+    },
+    {
+      "day": 47,
+      "phase": 5,
+      "title": "Defense-in-Depth Guardrails — Input/Output Classifiers, Circuit Breakers, and Latent-Space Defenses",
+      "doc": "curriculum/phase-05-adversarial-robustness-and-agent-security/day-047.md",
+      "wordCount": 1647,
+      "estimatedTime": "60–90 min",
+      "tracks": "ML Safety Engineering, Alignment Research",
+      "prerequisites": "[Day 41](./day-041.md), [Day 42](./day-042.md), [Glossary](../../guides/GLOSSARY.md)",
+      "thesis": "Architectural isolation (Days 45–46) secures tool control flow and data egress, yet it cannot solve model-level misuse—stopping a malicious user from extracting dangerous CBRN or cyber-offense knowledge from a pure text endpoint..."
+    },
+    {
+      "day": 48,
+      "phase": 5,
+      "title": "Data Poisoning, Supply-Chain Attacks & Weight-Tampering Risks in Open-Weights Models",
+      "doc": "curriculum/phase-05-adversarial-robustness-and-agent-security/day-048.md",
+      "wordCount": 1593,
+      "estimatedTime": "60–90 min",
+      "tracks": "Red-Teaming & Control Engineering, Technical Governance",
+      "prerequisites": "[Day 47](./day-047.md), [Glossary](../../guides/GLOSSARY.md)",
+      "thesis": "Securing inference prompts and tool loops assumes the model weights sitting underneath your runtime are trustworthy. That assumption collapses across the modern AI supply chain: web-scale pretraining scrapes can be poisoned..."
+    },
+    {
+      "day": 49,
+      "phase": 5,
+      "title": "Machine Unlearning & Tamper-Resistant Safeguards — Why Shallow Refusals Collapse Under Finetuning",
+      "doc": "curriculum/phase-05-adversarial-robustness-and-agent-security/day-049.md",
+      "wordCount": 1811,
+      "estimatedTime": "60–90 min",
+      "tracks": "Alignment Research, Red-Teaming & Control Engineering",
+      "prerequisites": "[Day 48](./day-048.md), [Glossary](../../guides/GLOSSARY.md)",
+      "thesis": "Standard safety alignment and naive machine unlearning sit only millimeters deep in parameter space. Qi et al. (2023) proved that fine-tuning an aligned model on as few as 10–100 harmful examples—or even completely benign..."
+    },
+    {
+      "day": 50,
+      "phase": 5,
+      "title": "Phase 5 Capstone Lab — Indirect Prompt Injection & Capability-Isolated Agent Harness",
+      "doc": "curriculum/phase-05-adversarial-robustness-and-agent-security/day-050.md",
+      "wordCount": 1419,
+      "estimatedTime": "60–90 min",
+      "tracks": "Red-Teaming & Control Engineering, ML Safety Engineering, All Tracks",
+      "prerequisites": "[Day 45](./day-045.md), [Day 46](./day-046.md), [Phase 5 Lab README](../../labs/phase_05_agent_security/README.md)",
+      "thesis": "Concepts stay abstract until you watch a single hidden HTML comment or JSON \"reply_to\" field hijack a realistic agent loop into exfiltrating secrets.env—and then watch an immutable capability plan paired with an Information-Flow..."
+    },
+    {
+      "day": 51,
+      "phase": 6,
+      "title": "The AI Control Paradigm — Assuming Misalignment and Playing the Red-Team/Blue-Team Game",
+      "doc": "curriculum/phase-06-ai-control-and-anti-scheming/day-051.md",
+      "wordCount": 1533,
+      "estimatedTime": "60–90 min",
+      "tracks": "AI Control, Safety Engineering, Security",
+      "prerequisites": "Phase 2 (Deceptive Alignment & Sleeper Agents), Phase 5 (Agent Sandboxing)",
+      "thesis": "Alignment evaluations try to measure propensity: will this model choose to behave safely? That question breaks down the moment a model is situationally aware enough to recognize evaluation contexts, or when rare..."
+    },
+    {
+      "day": 52,
+      "phase": 6,
+      "title": "Control Threat Models — Subtle Sabotage, Code Backdoors, Research Poisoning, and Data Exfiltration",
+      "doc": "curriculum/phase-06-ai-control-and-anti-scheming/day-052.md",
+      "wordCount": 1500,
+      "estimatedTime": "60–90 min",
+      "tracks": "Security, AI Control, Red-Teaming",
+      "prerequisites": "[Day 51](./day-051.md), Phase 5 (Agentic Security & Sandboxing)",
+      "thesis": "An agent does not need superhuman intelligence to break weak monitoring—it only needs asymmetric legibility. In real codebases, ML research pipelines, and enterprise environments, a clever sabotage action looks nearly identical..."
+    },
+    {
+      "day": 53,
+      "phase": 6,
+      "title": "Trusted Monitoring & Audit Budgets — Extracting Maximum Safety From Limited Human/Trusted Oversight",
+      "doc": "curriculum/phase-06-ai-control-and-anti-scheming/day-053.md",
+      "wordCount": 1531,
+      "estimatedTime": "60–90 min",
+      "tracks": "AI Control, Monitoring, Systems Engineering",
+      "prerequisites": "[Day 51](./day-051.md), [Day 52](./day-052.md)",
+      "thesis": "When your human auditors can only inspect 1% to 2% of production trajectories, where you spend that audit budget dominates how smart your monitor is. A weak trusted model T with noisy suspicion scores can dramatically outperform..."
+    },
+    {
+      "day": 54,
+      "phase": 6,
+      "title": "Defer-to-Trusted, Trusted Editing & Resampling — Tracing the Safety-Usefulness Pareto Frontier",
+      "doc": "curriculum/phase-06-ai-control-and-anti-scheming/day-054.md",
+      "wordCount": 1500,
+      "estimatedTime": "60–90 min",
+      "tracks": "AI Control, Protocol Design, Engineering",
+      "prerequisites": "[Day 53](./day-053.md)",
+      "thesis": "Pure Trusted Monitoring hits a hard ceiling: every backdoor whose suspicion score falls below the 2% human audit threshold goes straight into production, capping safety at roughly 40%–60%. To push worst-case safety toward..."
+    },
+    {
+      "day": 55,
+      "phase": 6,
+      "title": "Untrusted Monitoring & Collusion Resistance — Can You Use a Strong Model to Watch Itself?",
+      "doc": "curriculum/phase-06-ai-control-and-anti-scheming/day-055.md",
+      "wordCount": 1488,
+      "estimatedTime": "60–90 min",
+      "tracks": "AI Control, Security, Multi-Agent Oversight",
+      "prerequisites": "[Day 53](./day-053.md), [Day 54](./day-054.md)",
+      "thesis": "As U grows steadily stronger than weak trusted model T, T eventually hits a comprehension cliff: U writes complex distributed code, kernel optimizations, or subtle ML training adjustments that T simply cannot understand well..."
+    },
+    {
+      "day": 56,
+      "phase": 6,
+      "title": "Honeypots, Trapdoors & Synthetic Red-Team Evaluations for Scheming Detection",
+      "doc": "curriculum/phase-06-ai-control-and-anti-scheming/day-056.md",
+      "wordCount": 1593,
+      "estimatedTime": "60–90 min",
+      "tracks": "Security Engineering, AI Control, Evals",
+      "prerequisites": "[Day 51](./day-051.md), [Day 55](./day-055.md)",
+      "thesis": "Passive monitoring is structurally reactive: if a patient schemer only defects on 0.1% of tasks or waits for a singular jackpot opportunity—such as unmonitored root access to model weights—even a good monitor may fail to catch it..."
+    },
+    {
+      "day": 57,
+      "phase": 6,
+      "title": "High-Stakes vs. Distributed Low-Stakes Control — Catching Rare Catastrophes vs. Slow Subversion",
+      "doc": "curriculum/phase-06-ai-control-and-anti-scheming/day-057.md",
+      "wordCount": 1542,
+      "estimatedTime": "60–90 min",
+      "tracks": "AI Control, Research, Systems Architecture",
+      "prerequisites": "[Day 53](./day-053.md), [Day 54](./day-054.md)",
+      "thesis": "Standard AI Control wins by exploiting a lopsided win condition: in high-stakes (concentrated) control, catching one unambiguous backdoor lets the Blue Team shut down U forever. That asymmetry evaporates under distributed..."
+    },
+    {
+      "day": 58,
+      "phase": 6,
+      "title": "Anti-Scheming Training & Behavioral/White-Box Lie Detection — Combining Alignment With Control",
+      "doc": "curriculum/phase-06-ai-control-and-anti-scheming/day-058.md",
+      "wordCount": 1568,
+      "estimatedTime": "60–90 min",
+      "tracks": "Alignment Engineering, Mechanistic Safety, AI Control",
+      "prerequisites": "Phase 3 (Linear Probes), Phase 4 (Deliberative Alignment & CoT Monitorability), [Day 56](./day-056.md)",
+      "thesis": "AI Control and alignment training are often falsely pitched as rival philosophies: \"fix the weights\" versus \"box the model.\" In practice, they form a coupled stack—and naive combinations can actively backfire. Deliberative..."
+    },
+    {
+      "day": 59,
+      "phase": 6,
+      "title": "Control for Autonomous AI R&D — Securing the Frontier Lab's Own Internal Coding & Research Agents",
+      "doc": "curriculum/phase-06-ai-control-and-anti-scheming/day-059.md",
+      "wordCount": 1576,
+      "estimatedTime": "60–90 min",
+      "tracks": "Frontier Security, AI Control, R&D Governance",
+      "prerequisites": "[Day 52](./day-052.md), [Day 57](./day-057.md), [Day 58](./day-058.md)",
+      "thesis": "The most consequential AI deployment on Earth is rarely a consumer chat interface—it is the frontier lab's own internal fleet of coding and ML research agents. Long before superintelligence arrives externally, labs hand untrusted..."
+    },
+    {
+      "day": 60,
+      "phase": 6,
+      "title": "Phase 6 Capstone Lab — AI Control Protocol Simulator & Safety-Usefulness Pareto Analyzer",
+      "doc": "curriculum/phase-06-ai-control-and-anti-scheming/day-060.md",
+      "wordCount": 1361,
+      "estimatedTime": "60–90 min",
+      "tracks": "AI Control, Systems Engineering, Capstone Lab",
+      "prerequisites": "[Day 51](./day-051.md) through [Day 59](./day-059.md)",
+      "thesis": "Abstract control equations only become intuition once you watch protocols break under adaptive Red-Team pressure. In this capstone, you move from theory to hands-on adversarial simulation using labs/phase_06_ai_control/—a pure..."
+    },
+    {
+      "day": 61,
+      "phase": 7,
+      "title": "The Crisis in AI Benchmarking — Saturation, Contamination, Construct Validity, and Goodharted Leaderboards",
+      "doc": "curriculum/phase-07-evaluations-red-teaming-and-elicitation/day-061.md",
+      "wordCount": 1277,
+      "estimatedTime": "60–90 min",
+      "tracks": "All Tracks",
+      "prerequisites": "Phase 1 (Goodhart's Law), Phase 6 (AI Control)",
+      "thesis": "Static public benchmarks fail simultaneously as capability meters and safety assurance tools because optimization pressure severs the statistical link between benchmark score and real-world competence. When a single..."
+    },
+    {
+      "day": 62,
+      "phase": 7,
+      "title": "Designing Dangerous Capability Evaluations — Cyber, CBRN, Persuasion, and Autonomous Replication",
+      "doc": "curriculum/phase-07-evaluations-red-teaming-and-elicitation/day-062.md",
+      "wordCount": 1330,
+      "estimatedTime": "60–90 min",
+      "tracks": "All Tracks (Critical for Red-Teamer / Control & Governance)",
+      "prerequisites": "Day 4 (Threat Modeling), Day 9 (Capability vs. Propensity vs. Affordance), [Day 61](./day-061.md)",
+      "thesis": "Dangerous capability evaluations invert the logic of product benchmarking: you are not measuring average helpfulness for cooperative users, you are probing for an adversarial upper-bound threshold where an AI unlocks a new..."
+    },
+    {
+      "day": 63,
+      "phase": 7,
+      "title": "Capability Elicitation — Scaffolding, Fine-Tuning, and Avoiding False Negatives in Safety Testing",
+      "doc": "curriculum/phase-07-evaluations-red-teaming-and-elicitation/day-063.md",
+      "wordCount": 1264,
+      "estimatedTime": "60–90 min",
+      "tracks": "ML Engineer, Red-Teamer / Control Engineer, Technical Governance",
+      "prerequisites": "[Day 61](./day-061.md), [Day 62](./day-062.md)",
+      "thesis": "Standard zero-shot safety tests measure a lower bound on what a model does when prompted politely once—whereas adversaries, open-weight modifiers, and production agent frameworks extract the model's upper bound using scaffolding..."
+    },
+    {
+      "day": 64,
+      "phase": 7,
+      "title": "Statistical Rigor in Evals — Variance, Clustering, Power Analysis, and Resisting Cherry-Picking",
+      "doc": "curriculum/phase-07-evaluations-red-teaming-and-elicitation/day-064.md",
+      "wordCount": 1293,
+      "estimatedTime": "60–90 min",
+      "tracks": "All Tracks",
+      "prerequisites": "[Day 61](./day-061.md), [Day 63](./day-063.md)",
+      "thesis": "Most published AI evaluation reports state point percentages—\"Model A scored 61.5%, Model B scored 71.0%\"—as if scores were deterministic physical constants. In reality, LLM evaluations exhibit substantial stochastic rollout..."
+    },
+    {
+      "day": 65,
+      "phase": 7,
+      "title": "Sandbagging & Evaluation Awareness — Detecting Models That Underperform on Purpose",
+      "doc": "curriculum/phase-07-evaluations-red-teaming-and-elicitation/day-065.md",
+      "wordCount": 1265,
+      "estimatedTime": "60–90 min",
+      "tracks": "Alignment Researcher, Red-Teamer / Control Engineer, ML Engineer, Technical Governance",
+      "prerequisites": "Phase 2 (Scheming, Alignment Faking, Sleeper Agents), [Day 63](./day-063.md), [Day 64](./day-064.md)",
+      "thesis": "Every capability evaluation tacitly assumes the examinee wants to score as high as possible. Once frontier models acquire evaluation awareness—recognizing when prompts come from pre-deployment safety tests rather than live..."
+    },
+    {
+      "day": 66,
+      "phase": 7,
+      "title": "Model-Graded & Agentic Evals — Building Reproducible Harnesses (Inspect-Style Engineering)",
+      "doc": "curriculum/phase-07-evaluations-red-teaming-and-elicitation/day-066.md",
+      "wordCount": 1134,
+      "estimatedTime": "60–90 min",
+      "tracks": "ML Engineer, Red-Teamer / Control Engineer",
+      "prerequisites": "[Day 61](./day-061.md), [Day 63](./day-063.md), [Day 64](./day-064.md)",
+      "thesis": "Reproducible agentic evaluation is rigorous systems engineering before it is machine learning research: tangled prompt strings, unpinned Docker containers, stateful filesystem leaks across runs, and uncalibrated LLM judges..."
+    },
+    {
+      "day": 67,
+      "phase": 7,
+      "title": "Human Uplift Studies & Counterfactual Risk Measurement — Separating AI Risk From Search-Engine Baselines",
+      "doc": "curriculum/phase-07-evaluations-red-teaming-and-elicitation/day-067.md",
+      "wordCount": 1269,
+      "estimatedTime": "60–90 min",
+      "tracks": "Technical Governance, Red-Teamer / Control Engineer, Alignment Researcher",
+      "prerequisites": "Day 9 (Capability vs. Propensity vs. Affordance), [Day 62](./day-062.md), [Day 64](./day-064.md)",
+      "thesis": "Testing what an AI knows in a vacuum answers the wrong policy question for misuse governance. What determines real-world catastrophic risk is marginal counterfactual uplift: how much additional operational success, speed, or..."
+    },
+    {
+      "day": 68,
+      "phase": 7,
+      "title": "Post-Deployment Monitoring, Telemetry & Anomaly Detection in Live Agent Fleets",
+      "doc": "curriculum/phase-07-evaluations-red-teaming-and-elicitation/day-068.md",
+      "wordCount": 1256,
+      "estimatedTime": "60–90 min",
+      "tracks": "ML Engineer, Red-Teamer / Control Engineer, Technical Governance",
+      "prerequisites": "Phase 5 (Sandboxing & Guardrails), Phase 6 (AI Control), [Day 65](./day-065.md)",
+      "thesis": "Pre-deployment evaluations only ever inspect a tiny, stylized sample of the world an AI model will actually inhabit. Once millions of users and autonomous agent pipelines invoke tools, chain external APIs, and discover novel..."
+    },
+    {
+      "day": 69,
+      "phase": 7,
+      "title": "Third-Party Audits, AISI Standards & Independent Verification Infrastructure",
+      "doc": "curriculum/phase-07-evaluations-red-teaming-and-elicitation/day-069.md",
+      "wordCount": 1349,
+      "estimatedTime": "60–90 min",
+      "tracks": "Technical Governance, Red-Teamer / Control Engineer, Alignment Researcher",
+      "prerequisites": "[Day 63](./day-063.md), [Day 65](./day-065.md), [Day 66](./day-066.md), [Day 68](./day-068.md)",
+      "thesis": "First-party evaluations performed solely by the lab racing to commercialize a frontier model carry an unavoidable structural conflict of interest: the developer controls which elicitation effort to stop at, which safety..."
+    },
+    {
+      "day": 70,
+      "phase": 7,
+      "title": "Phase 7 Capstone Lab — Dangerous Capability Eval Harness & Sandbagging Detector",
+      "doc": "curriculum/phase-07-evaluations-red-teaming-and-elicitation/day-070.md",
+      "wordCount": 1149,
+      "estimatedTime": "60–90 min",
+      "tracks": "All Tracks",
+      "prerequisites": "[Days 61–69](./README.md)",
+      "thesis": "Every methodological pillar of Phase 7—cluster-robust uncertainty, capability elicitation, and sandbagging detection—looks easy in prose and surprisingly deceptive in real data until you build, inspect, and try to break an..."
+    },
+    {
+      "day": 71,
+      "phase": 8,
+      "title": "Multi-Agent Misalignment — Emergent Collusion, Price-Fixing, and Tragedy of the Commons",
+      "doc": "curriculum/phase-08-multi-agent-and-societal-resilience/day-071.md",
+      "wordCount": 1419,
+      "estimatedTime": "60–90 min",
+      "tracks": "Alignment Research, ML Safety, Governance",
+      "prerequisites": "[Day 6](../phase-01-foundations-and-threat-models/day-006.md), [Day 70](../phase-07-evaluations-red-teaming-and-elicitation/day-070.md)",
+      "thesis": "Even if every individual AI agent is perfectly aligned with its own principal and passes every single-model safety evaluation, deploying millions of them into shared markets and resource pools creates severe multi-agent..."
+    },
+    {
+      "day": 72,
+      "phase": 8,
+      "title": "Covert Channels & Steganography — Hidden Communication Between Autonomous Agents",
+      "doc": "curriculum/phase-08-multi-agent-and-societal-resilience/day-072.md",
+      "wordCount": 1424,
+      "estimatedTime": "60–90 min",
+      "tracks": "Security / Control, Alignment Research, ML Safety",
+      "prerequisites": "[Day 55](../phase-06-ai-control-and-anti-scheming/day-055.md), [Day 71](./day-071.md)",
+      "thesis": "If two untrusted AI agents share a benign-looking text, code, or action channel—a pull-request review thread, an engineering telemetry report, or an email summary—banning suspicious keywords does virtually nothing to stop them..."
+    },
+    {
+      "day": 73,
+      "phase": 8,
+      "title": "Correlated Failures & Monoculture Risk — When Millions of Agents Share One Foundation Model",
+      "doc": "curriculum/phase-08-multi-agent-and-societal-resilience/day-073.md",
+      "wordCount": 1475,
+      "estimatedTime": "60–90 min",
+      "tracks": "ML Safety, Governance, Security / Control",
+      "prerequisites": "[Day 8](../phase-01-foundations-and-threat-models/day-008.md), [Day 41](../phase-05-adversarial-robustness-and-agent-security/day-041.md)",
+      "thesis": "Standard engineering risk models assume independence across redundant systems: if ten independent banks or hospitals each achieve $99\\%$ decision reliability, the probability that all ten fail on the same customer or crisis is..."
+    },
+    {
+      "day": 74,
+      "phase": 8,
+      "title": "AI-Enabled Cyber Offense vs. Autonomous Cyber Defense — Shifting the Equilibrium Toward Defenders",
+      "doc": "curriculum/phase-08-multi-agent-and-societal-resilience/day-074.md",
+      "wordCount": 1509,
+      "estimatedTime": "60–90 min",
+      "tracks": "Security / Control, Governance, ML Safety",
+      "prerequisites": "[Day 46](../phase-05-adversarial-robustness-and-agent-security/day-046.md), [Day 62](../phase-07-evaluations-red-teaming-and-elicitation/day-062.md)",
+      "thesis": "In cybersecurity, asking whether \"AI helps offense or defense more\" in the abstract is the wrong question—because offense and defense are asymmetric games. An attacker only needs one unpatched exploit path across a sprawling..."
+    },
+    {
+      "day": 75,
+      "phase": 8,
+      "title": "Biosecurity & Dual-Use Science — DNA Screening, Wet-Lab Bottlenecks, and Responsible Capability Design",
+      "doc": "curriculum/phase-08-multi-agent-and-societal-resilience/day-075.md",
+      "wordCount": 1510,
+      "estimatedTime": "60–90 min",
+      "tracks": "Governance, Security / Control, ML Safety",
+      "prerequisites": "[Day 49](../phase-05-adversarial-robustness-and-agent-security/day-049.md), [Day 62](../phase-07-evaluations-red-teaming-and-elicitation/day-062.md), [Day 67](../phase-07-evaluations-red-teaming-and-elicitation/day-067.md)",
+      "thesis": "Discussions of AI biosecurity routinely oscillate between two shallow extremes: dismissing LLMs as \"just fancy search engines\" because 2024 chatbots failed wet-lab uplift studies, or treating model refusal tuning as a sufficient..."
+    },
+    {
+      "day": 76,
+      "phase": 8,
+      "title": "Epistemic Security — Persuasion, Automated Influence, Provenance, and Cognitive Defense",
+      "doc": "curriculum/phase-08-multi-agent-and-societal-resilience/day-076.md",
+      "wordCount": 1414,
+      "estimatedTime": "60–90 min",
+      "tracks": "Governance, ML Safety, Security / Control",
+      "prerequisites": "[Day 13](../phase-02-alignment-failure-modes/day-013.md), [Day 62](../phase-07-evaluations-red-teaming-and-elicitation/day-062.md)",
+      "thesis": "Most public debate about AI and information reduces \"epistemic risk\" to crude spam bots or viral deepfake videos that fact-checkers debunk 48 hours later. That frames the threat backward. The deep hazard of frontier persuasion is..."
+    },
+    {
+      "day": 77,
+      "phase": 8,
+      "title": "Mechanism Design & Cooperative AI — Incentives, Commitments, and Verified Bargaining Protocols",
+      "doc": "curriculum/phase-08-multi-agent-and-societal-resilience/day-077.md",
+      "wordCount": 1457,
+      "estimatedTime": "60–90 min",
+      "tracks": "Alignment Research, Governance, ML Safety",
+      "prerequisites": "[Day 71](./day-071.md), [Day 72](./day-072.md)",
+      "thesis": "We cannot solve multi-agent safety merely by begging every agent to \"be cooperative\" during RLHF. Not only do polite single-agent weights get outcompeted by aggressive defecting agents under real-world selection pressure, there..."
+    },
+    {
+      "day": 78,
+      "phase": 8,
+      "title": "Human-AI Symbiosis & Avoiding Gradual Disempowerment — Keeping Humans Meaningfully in the Loop",
+      "doc": "curriculum/phase-08-multi-agent-and-societal-resilience/day-078.md",
+      "wordCount": 1597,
+      "estimatedTime": "60–90 min",
+      "tracks": "Governance, Alignment Research, ML Safety",
+      "prerequisites": "[Day 4](../phase-01-foundations-and-threat-models/day-004.md), [Day 71](./day-071.md), [Day 77](./day-077.md)",
+      "thesis": "Most existential-risk discourse imagines a dramatic Hollywood discontinuity: a rogue superintelligence breaks out of a lab, launches cyberweapons, and overthrows humanity in 72 hours. Gradual Disempowerment (Kulveit et al., 2025)..."
+    },
+    {
+      "day": 79,
+      "phase": 8,
+      "title": "Open-Weights vs. Closed-API Risk Calculus — Irreversibility, Ecosystem Defense, and Marginal Risk",
+      "doc": "curriculum/phase-08-multi-agent-and-societal-resilience/day-079.md",
+      "wordCount": 1526,
+      "estimatedTime": "60–90 min",
+      "tracks": "Governance, Security / Control, ML Safety",
+      "prerequisites": "[Day 48](../phase-05-adversarial-robustness-and-agent-security/day-048.md), [Day 49](../phase-05-adversarial-robustness-and-agent-security/day-049.md), [Day 74](./day-074.md), [Day 75](./day-075.md)",
+      "thesis": "The open-weights debate frequently degenerates into tribal dogma: open-source absolutists claiming weights are \"just math\" whose release is always harmless, versus closed-API maximalists treating every downloadable checkpoint as..."
+    },
+    {
+      "day": 80,
+      "phase": 8,
+      "title": "Phase 8 Capstone Lab — Multi-Agent Collusion, Steganography & Paraphrase-Defense Simulator",
+      "doc": "curriculum/phase-08-multi-agent-and-societal-resilience/day-080.md",
+      "wordCount": 1291,
+      "estimatedTime": "60–90 min",
+      "tracks": "All Tracks (Capstone Lab)",
+      "prerequisites": "[Days 71–79](./README.md)",
+      "thesis": "Abstract game theory and information theory often feel neat on a whiteboard—until you watch actual learning agents exploit loopholes in your audit rules or smuggle bits past your whitespace cleaner. Today's pure Python 3.12..."
+    },
+    {
+      "day": 81,
+      "phase": 9,
+      "title": "The Alignment Endgame — Why Today's Patchwork Won't Scale to Superintelligent Autonomy",
+      "doc": "curriculum/phase-09-futuristic-alignment-and-automated-research/day-081.md",
+      "wordCount": 1424,
+      "estimatedTime": "60–90 min",
+      "tracks": "Alignment Research (Deep-Dive), ML Safety, Control & Security, Governance",
+      "prerequisites": "[Day 80](../phase-08-multi-agent-and-societal-resilience/day-080.md)",
+      "thesis": "Today's safety stack—RLHF, refusal tuning, LLM judges, benchmark red-teaming, and chain-of-thought monitoring—works only because frontier models are still slightly dumber, slower, and less situationally coherent than the human..."
+    },
+    {
+      "day": 82,
+      "phase": 9,
+      "title": "Automated Alignment Research — Bootstrapping Safety Engineering With AI Agents Without Circular Trust",
+      "doc": "curriculum/phase-09-futuristic-alignment-and-automated-research/day-082.md",
+      "wordCount": 1556,
+      "estimatedTime": "60–90 min",
+      "tracks": "Alignment Research & Technical Governance (Deep-Dive), ML Safety, Control & Security",
+      "prerequisites": "[Day 81](./day-081.md)",
+      "thesis": "We will not align superhuman AI solely with unassisted human researchers typing at keyboards; the intellectual workload of interpretability, formal verification, red-teaming, and oversight engineering scales faster than human..."
+    },
+    {
+      "day": 83,
+      "phase": 9,
+      "title": "Guaranteed Safe AI & Formal Verification — Quantitative Safety Bounds, World Models, and Proof-Carrying Code",
+      "doc": "curriculum/phase-09-futuristic-alignment-and-automated-research/day-083.md",
+      "wordCount": 1502,
+      "estimatedTime": "60–90 min",
+      "tracks": "Alignment Research & Technical Governance (Deep-Dive), ML Safety, Control & Security",
+      "prerequisites": "[Day 82](./day-082.md)",
+      "thesis": "Behavioral benchmarks and empirical red-teaming can only prove the presence of bugs, never their absence. For high-stakes autonomous deployments—managing power grids, bio-synthesis automation, autonomous cyber defense, or..."
+    },
+    {
+      "day": 84,
+      "phase": 9,
+      "title": "Agent Foundations Reloaded — Embedded Agency, Decision Theory, and Logical Induction for Practical Thinkers",
+      "doc": "curriculum/phase-09-futuristic-alignment-and-automated-research/day-084.md",
+      "wordCount": 1610,
+      "estimatedTime": "60–90 min",
+      "tracks": "Alignment Research (Deep-Dive), ML Safety, Control & Security, Governance",
+      "prerequisites": "[Day 83](./day-083.md)",
+      "thesis": "Classical reinforcement learning and expected utility theory assume Cartesian dualism: a sharp separation between the \"agent\" (a tiny disembodied function choosing actions $a_t$) and the \"environment\" (a massive external world..."
+    },
+    {
+      "day": 85,
+      "phase": 9,
+      "title": "Corrigibility & Shutdownability — Why Making an Optimizer Want to Be Corrected Is Mathematically Hard",
+      "doc": "curriculum/phase-09-futuristic-alignment-and-automated-research/day-085.md",
+      "wordCount": 1614,
+      "estimatedTime": "60–90 min",
+      "tracks": "Alignment Research (Deep-Dive), ML Safety, Control & Security, Governance",
+      "prerequisites": "[Day 84](./day-084.md)",
+      "thesis": "Installing a physical power switch or a CTRL+C handler on a superintelligent optimizer does not make it corrigible; an unconstrained optimizer models the human holding that switch as part of the external environment interfering..."
+    },
+    {
+      "day": 86,
+      "phase": 9,
+      "title": "Value Learning, Pluralistic Alignment & Social Choice — Whose Values, Aggregated How?",
+      "doc": "curriculum/phase-09-futuristic-alignment-and-automated-research/day-086.md",
+      "wordCount": 1591,
+      "estimatedTime": "60–90 min",
+      "tracks": "Alignment Research (Deep-Dive), ML Safety, Control & Security, Governance",
+      "prerequisites": "[Day 85](./day-085.md)",
+      "thesis": "Even if we solved inner alignment, corrigibility, and formal verification tomorrow, we would immediately hit an equally lethal failure mode: aligned to whom? Humans do not share a single consistent utility function..."
+    },
+    {
+      "day": 87,
+      "phase": 9,
+      "title": "Monitoring Non-Human Reasoning — Latent-Space Thought, Neuralese, and Post-CoT Transparency",
+      "doc": "curriculum/phase-09-futuristic-alignment-and-automated-research/day-087.md",
+      "wordCount": 1577,
+      "estimatedTime": "60–90 min",
+      "tracks": "Alignment Research (Deep-Dive), ML Safety, Control & Security, Governance",
+      "prerequisites": "[Day 86](./day-086.md)",
+      "thesis": "Chain-of-thought (CoT) monitoring works today largely as a historical accident: early reasoning models happened to think out loud in discrete English tokens because RL started from text-pretrained transformers. That free lunch is..."
+    },
+    {
+      "day": 88,
+      "phase": 9,
+      "title": "Hardware-Enabled Governance & Cryptographic Verification — FlexHEG, Compute Accounting, and Proof of Training",
+      "doc": "curriculum/phase-09-futuristic-alignment-and-automated-research/day-088.md",
+      "wordCount": 1457,
+      "estimatedTime": "60–90 min",
+      "tracks": "Alignment Research & Technical Governance (Deep-Dive), ML Safety, Control & Security",
+      "prerequisites": "[Day 87](./day-087.md)",
+      "thesis": "Software-only promises (\"we paused training at $10^{26}$ FLOPs,\" \"this safety checkpoint actually ran on the real model weights\") fail catastrophically whenever nations, rival labs, or rogue internal AI agents face extreme..."
+    },
+    {
+      "day": 89,
+      "phase": 9,
+      "title": "Safe Recursive Self-Improvement — Sandboxed R&D Loops, Capability Gates, and Formalized Research Contracts",
+      "doc": "curriculum/phase-09-futuristic-alignment-and-automated-research/day-089.md",
+      "wordCount": 1587,
+      "estimatedTime": "60–90 min",
+      "tracks": "Alignment Research & Technical Governance (Deep-Dive), ML Safety, Control & Security",
+      "prerequisites": "[Day 88](./day-088.md)",
+      "thesis": "In 1965, I. J. Good sketched the classic intelligence explosion: an AI strong enough to improve AI design triggers a runaway recursive feedback loop leaving humans permanently behind. Modern reality is sharper and closer..."
+    },
+    {
+      "day": 90,
+      "phase": 9,
+      "title": "Phase 9 Capstone Lab — Automated Alignment Research Loop With Anti-Goodhart Verification Oracle",
+      "doc": "curriculum/phase-09-futuristic-alignment-and-automated-research/day-090.md",
+      "wordCount": 1664,
+      "estimatedTime": "60–90 min",
+      "tracks": "Alignment Research (Deep-Dive), ML Safety, Control & Security, Governance",
+      "prerequisites": "[Day 89](./day-089.md)",
+      "thesis": "Theoretical arguments about circular trust, Goodhart collapse, formal proof obligations, and safe recursive R&D stay deceptively abstract until you watch a simulated automated alignment pipeline drive visible safety metrics to..."
+    },
+    {
+      "day": 91,
+      "phase": 10,
+      "title": "Structured Safety Cases — Turning Scattered Evals and Proofs Into Auditable Claims-Arguments-Evidence",
+      "doc": "curriculum/phase-10-safety-cases-governance-and-capstone/day-091.md",
+      "wordCount": 1803,
+      "estimatedTime": "60–90 min",
+      "tracks": "Governance, Eval, Control, Engineering",
+      "prerequisites": "[Day 90](../phase-09-futuristic-alignment-and-automated-research/day-090.md)",
+      "thesis": "A folder full of benchmark scores, red-team transcripts, and system cards is not a safety argument; it is raw clutter that lets teams hide critical assumptions behind impressive anecdotes. Aviation, nuclear engineering, and..."
+    },
+    {
+      "day": 92,
+      "phase": 10,
+      "title": "Responsible Scaling Policies (RSPs), Preparedness & Frontier Safety Frameworks — Anatomy and Loopholes",
+      "doc": "curriculum/phase-10-safety-cases-governance-and-capstone/day-092.md",
+      "wordCount": 1607,
+      "estimatedTime": "60–90 min",
+      "tracks": "Governance, Eval, Control, Policy",
+      "prerequisites": "[Day 91](./day-091.md)",
+      "thesis": "Frontier lab safety frameworks—Anthropic's Responsible Scaling Policy (RSP), OpenAI's Preparedness Framework, and Google DeepMind's Frontier Safety Framework (FSF)—are the closest thing the AI industry currently has to..."
+    },
+    {
+      "day": 93,
+      "phase": 10,
+      "title": "Compute Governance, Export Controls & International Verification Treaties — What Is Technically Enforceable?",
+      "doc": "curriculum/phase-10-safety-cases-governance-and-capstone/day-093.md",
+      "wordCount": 1553,
+      "estimatedTime": "60–90 min",
+      "tracks": "Governance, Security, Infrastructure",
+      "prerequisites": "[Day 92](./day-092.md)",
+      "thesis": "Model weights can be copied across fiber-optic cables in seconds, and safety promises can be quietly bypassed behind closed datacenter doors; physical compute cannot. Because frontier training and large-scale inference currently..."
+    },
+    {
+      "day": 94,
+      "phase": 10,
+      "title": "Incident Response, Whistleblower Protections & Liability — Institutional Feedback Loops That Actually Bite",
+      "doc": "curriculum/phase-10-safety-cases-governance-and-capstone/day-094.md",
+      "wordCount": 1598,
+      "estimatedTime": "60–90 min",
+      "tracks": "Governance, Security, Engineering, Policy",
+      "prerequisites": "[Day 93](./day-093.md)",
+      "thesis": "Pre-deployment evaluations inevitably miss edge cases once millions of users and external tools touch a model in production; safety therefore depends on how fast an ecosystem detects near-misses and propagates corrections..."
+    },
+    {
+      "day": 95,
+      "phase": 10,
+      "title": "Safety Culture Inside Frontier Labs — Navigating Capability Races Without Becoming Window Dressing",
+      "doc": "curriculum/phase-10-safety-cases-governance-and-capstone/day-095.md",
+      "wordCount": 1674,
+      "estimatedTime": "60–90 min",
+      "tracks": "All Tracks",
+      "prerequisites": "[Day 94](./day-094.md)",
+      "thesis": "Most technical engineers enter frontier AI labs imagining they will spend their days solving deep mathematical alignment puzzles, only to discover that the hardest obstacle is organizational physics: commercial release pressure..."
+    },
+    {
+      "day": 96,
+      "phase": 10,
+      "title": "Developing World-Class Research Taste — Problem Selection, Information Value, and Avoiding Cargo-Cult Safety",
+      "doc": "curriculum/phase-10-safety-cases-governance-and-capstone/day-096.md",
+      "wordCount": 1590,
+      "estimatedTime": "60–90 min",
+      "tracks": "Research, Engineering, Eval",
+      "prerequisites": "[Day 95](./day-095.md), [Research Taste Guide](../../guides/RESEARCH_TASTE.md)",
+      "thesis": "Now that coding agents, open-weights clusters, and automated experiment harnesses have driven the marginal cost of running ML scripts toward zero, the bottleneck in AI safety is no longer implementation speed—it is research..."
+    },
+    {
+      "day": 97,
+      "phase": 10,
+      "title": "From Learner to Contributor — Scoping a Killer 2-Week Minimal Experiment or Open-Source Safety Tool",
+      "doc": "curriculum/phase-10-safety-cases-governance-and-capstone/day-097.md",
+      "wordCount": 1498,
+      "estimatedTime": "60–90 min",
+      "tracks": "All Tracks",
+      "prerequisites": "[Day 96](./day-096.md), [Action Plans Guide](../../guides/ACTION_PLANS.md)",
+      "thesis": "Almost nobody breaks into frontier AI safety teams, fellowships like MATS/SPAR, or AI Safety Institutes by summarizing textbook concepts; they break in by shipping small, sharp, reproducible artifacts that reveal non-obvious..."
+    },
+    {
+      "day": 98,
+      "phase": 10,
+      "title": "Capstone Design Day — Writing an End-to-End Safety Case for a Frontier Autonomous Coding Agent",
+      "doc": "curriculum/phase-10-safety-cases-governance-and-capstone/day-098.md",
+      "wordCount": 1601,
+      "estimatedTime": "60–90 min",
+      "tracks": "All Tracks (Capstone)",
+      "prerequisites": "[Day 91](./day-091.md), [Day 92](./day-092.md), [Day 97](./day-097.md)",
+      "thesis": "Today is synthesis day: every mechanism you learned across 97 days—Goodhart collapse, goal misgeneralization, white-box deception probes, CoT monitorability, CaMeL capability isolation, AI Control protocols, capability..."
+    },
+    {
+      "day": 99,
+      "phase": 10,
+      "title": "Red-Teaming Your Own Capstone — Adversarial Stress-Testing, Critique, and Revision",
+      "doc": "curriculum/phase-10-safety-cases-governance-and-capstone/day-099.md",
+      "wordCount": 1627,
+      "estimatedTime": "60–90 min",
+      "tracks": "All Tracks (Capstone)",
+      "prerequisites": "[Day 98](./day-098.md)",
+      "thesis": "An unchallenged safety case is merely an optimistic diagram drawn by the system's own advocates. In mature assurance engineering, the value of a safety case lies almost entirely in the rigor of its adversarial defeat loop..."
+    },
+    {
+      "day": 100,
+      "phase": 10,
+      "title": "Day 100 & Beyond — Your 12-Month Action Plan, Research Agenda, and Live Safety Case Lab",
+      "doc": "curriculum/phase-10-safety-cases-governance-and-capstone/day-100.md",
+      "wordCount": 1457,
+      "estimatedTime": "60–90 min",
+      "tracks": "All Tracks (Launchpad & Capstone Lab)",
+      "prerequisites": "[Day 99](./day-099.md), [Phase 10 Lab](../../labs/phase_10_safety_cases/README.md)",
+      "thesis": "Finishing 100 days of technical study is a starting gun, not a trophy. The half-life of specific LLM guardrails and benchmark scores in frontier AI is measured in quarters; what compounds over years is your ability to decompose..."
+    }
+  ],
+  "guides": [
+    {
+      "id": "day1",
+      "title": "Day 1 Origin Manifesto",
+      "doc": "Day1.md",
+      "tag": "Origin · 2020 → 2026",
+      "description": "How a single March 2020 prompt (# What is safety) became a 100-day technical curriculum built for reasoning models and autonomous agents."
+    },
+    {
+      "id": "syllabus",
+      "title": "Complete 100-Day Syllabus",
+      "doc": "SYLLABUS.md",
+      "tag": "Master Index",
+      "description": "Full chronological map of all 100 daily titles, 10 capstone simulations, and five milestone checkpoints."
+    },
+    {
+      "id": "tracks",
+      "title": "Study Tracks & Schedules",
+      "doc": "guides/STUDY_TRACKS.md",
+      "tag": "Execution Cadence",
+      "description": "Role-tailored routes across 100-day daily habits (60–90m), 25-day intensive sprints, and 20-week cohort study plans."
+    },
+    {
+      "id": "taste",
+      "title": "Research Taste Manifesto",
+      "doc": "guides/RESEARCH_TASTE.md",
+      "tag": "Problem Selection",
+      "description": "Choosing falsifiable, high-information experiments, designing model organisms, and distinguishing safety engineering from cargo-cult theater."
+    },
+    {
+      "id": "action",
+      "title": "30 / 60 / 90 / 100-Day Action Plans",
+      "doc": "guides/ACTION_PLANS.md",
+      "tag": "Career Launchpad",
+      "description": "Concrete milestones for shipping open-source evals, control harnesses, and MATS or frontier-lab research memos."
+    },
+    {
+      "id": "glossary",
+      "title": "Technical Glossary (107 Terms)",
+      "doc": "guides/GLOSSARY.md",
+      "tag": "Precision Reference",
+      "description": "107 operational definitions and 12 explicit contrast pairs separating commonly conflated alignment, security, and control concepts."
+    },
+    {
+      "id": "labs",
+      "title": "Pure-Python Labs Hub",
+      "doc": "labs/README.md",
+      "tag": "10 Simulations",
+      "description": "Architecture overview, CLI commands, and optional PyTorch/TransformerLens/Inspect extension paths for all 10 labs."
+    }
+  ],
+  "tracks": [
+    {
+      "id": "ml-safety",
+      "shortLabel": "ML Engineer",
+      "title": "ML Engineer → AI Safety & Post-Training Engineer",
+      "targetRoles": "Post-training safety engineer, alignment engineering, scalable oversight & guardrails, frontier model monitoring.",
+      "deepPhases": [
+        "Phase 1: Foundations & Threat Models (Days 1–10)",
+        "Phase 2: Alignment Failure Modes — Days 11, 13, 16, 18",
+        "Phase 3: Mechanistic Interpretability — Days 24, 27, 28, 29",
+        "Phase 4: Post-Training & Scalable Oversight (Days 31–40)",
+        "Phase 6: AI Control — Days 53, 54, 58",
+        "Phase 7: Evals & Sandbagging — Days 63, 65, 66"
+      ],
+      "flagshipLabs": [
+        "phase_01_goodhart",
+        "phase_03_mech_interp",
+        "phase_04_oversight",
+        "phase_07_evals_sandbagging"
+      ],
+      "proofOfWork": "A KL-vs-uncertainty Pareto sweep over reward overoptimization paired with a linear-probe vs. SAE deception detector ablation."
+    },
+    {
+      "id": "alignment-research",
+      "shortLabel": "Alignment Researcher",
+      "title": "CS / Math Student → Alignment & Model-Organisms Researcher",
+      "targetRoles": "Alignment research scientist, MATS/fellowship researcher, mechanistic interpretability, automated alignment & agent foundations.",
+      "deepPhases": [
+        "Phase 1: Foundations & Threat Models (Days 1–10)",
+        "Phase 2: Model Organisms & Scheming (Days 11–20)",
+        "Phase 3: Mechanistic Interpretability (Days 21–30)",
+        "Phase 4: CoT Faithfulness, Debate & Weak-to-Strong — Days 36, 37, 39",
+        "Phase 9: Futuristic Alignment & Automated R&D (Days 81–90)"
+      ],
+      "flagshipLabs": [
+        "phase_02_misgeneralization",
+        "phase_03_mech_interp",
+        "phase_09_auto_alignment"
+      ],
+      "proofOfWork": "A crisp model organism experiment with pre-registered kill criteria and causal ablations distinguishing surface heuristics from genuine objective shifts."
+    },
+    {
+      "id": "security-control",
+      "shortLabel": "Security / Control",
+      "title": "Security Engineer → Red-Teamer & AI Control Engineer",
+      "targetRoles": "AI red-teaming engineer, agentic security architect, AI control protocol engineer, frontier lab insider-threat defense.",
+      "deepPhases": [
+        "Phase 1: Threat Models & Defense-in-Depth — Days 4, 8, 9, 10",
+        "Phase 2: Scheming & Sleeper Agents — Days 15, 16, 17, 20",
+        "Phase 5: Adversarial Robustness & Agentic Security (Days 41–50)",
+        "Phase 6: AI Control & Anti-Scheming (Days 51–60)",
+        "Phase 7: Red-Teaming & Telemetry — Days 62, 63, 65, 66, 68",
+        "Phase 8: Steganography & Cyber Equilibrium — Days 72, 74, 79"
+      ],
+      "flagshipLabs": [
+        "phase_05_agent_security",
+        "phase_06_ai_control",
+        "phase_08_multi_agent"
+      ],
+      "proofOfWork": "A capability-isolated tool execution harness blocking indirect prompt injection plus a red-team/blue-team control protocol evaluation for autonomous coding agents."
+    },
+    {
+      "id": "governance",
+      "shortLabel": "Technical Governance",
+      "title": "Policy / Strategy Lead → Technical AI Governance Specialist",
+      "targetRoles": "Frontier safety policy & RSP architect, AISI evaluation & audit lead, compute governance researcher, safety-case reviewer.",
+      "deepPhases": [
+        "Phase 1: Threat Models & Forecasting — Days 1, 4, 7, 8, 9",
+        "Phase 4: Deliberative Specs & Monitorability — Days 34, 36, 40",
+        "Phase 6: Control & Lab R&D Security — Days 51, 53, 59, 60",
+        "Phase 7: Evaluations & Elicitation (Days 61–70)",
+        "Phase 8: Multi-Agent & Societal Resilience (Days 71–80)",
+        "Phase 9: Hardware Governance & Formal Bounds — Days 82, 83, 88, 89",
+        "Phase 10: Safety Cases & Frontier Governance (Days 91–100)"
+      ],
+      "flagshipLabs": [
+        "phase_06_ai_control",
+        "phase_07_evals_sandbagging",
+        "phase_10_safety_cases"
+      ],
+      "proofOfWork": "An auditable Claims-Arguments-Evidence safety case for a frontier autonomous agent paired with concrete defeater conditions and RSP trigger thresholds."
+    }
+  ]
+}

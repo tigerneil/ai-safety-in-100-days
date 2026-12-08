@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Course Reader — AI Safety in 100 Days</title>
+  <meta name="description" content="Read all 100 daily technical lessons, field guides, and 10 pure-Python lab docs directly in your browser.">
+  <link rel="icon" type="image/svg+xml" href="./site/assets/favicon.svg">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;600&family=Newsreader:ital,opsz,wght@0,6..72,500;0,6..72,600;1,6..72,500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" crossorigin="anonymous">
+  <link rel="stylesheet" href="./site/styles.css">
+
+  <script>
+    (function () {
+      try {
+        var saved = localStorage.getItem("aisafety100_theme");
+        if (saved === "dark" || (!saved && window.matchMedia("(prefers-color-scheme: dark)").matches)) {
+          document.documentElement.setAttribute("data-theme", "dark");
+        }
+      } catch (_e) {}
+    })();
+  </script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js" crossorigin="anonymous"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js" crossorigin="anonymous"></script>
+</head>
+<body>
+  <a class="skip-link" href="#reader-article">Skip to lesson content</a>
+
+  <header class="site-header" id="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="./" id="reader-brand-home">
+        <img class="brand-mark" src="./site/assets/favicon.svg" alt="" width="24" height="24">
+        <span>AI Safety in 100 Days</span>
+      </a>
+
+      <nav class="header-nav" aria-label="Reader navigation">
+        <a href="./">Overview</a>
+        <a href="./#curriculum">Curriculum</a>
+        <a href="./reader.html?doc=guides/STUDY_TRACKS.md">Tracks</a>
+        <a href="./reader.html?doc=guides/GLOSSARY.md">Glossary</a>
+        <a href="./reader.html?doc=labs/README.md">Labs</a>
+      </nav>
+
+      <div class="header-actions">
+        <button type="button" class="icon-btn mobile-drawer-btn" id="mobile-drawer-btn" aria-expanded="false" aria-controls="reader-sidebar">
+          Index
+        </button>
+        <button type="button" class="icon-btn" id="theme-toggle" aria-label="Toggle color theme">
+          <span id="theme-label">Dark</span>
+        </button>
+        <a class="repo-link" href="https://github.com/tigerneil/ai-safety-in-100-days" target="_blank" rel="noopener noreferrer">
+          GitHub ↗
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <div class="reader-shell">
+    <aside class="reader-sidebar" id="reader-sidebar" aria-label="Course index">
+      <label class="sr-only" for="sidebar-filter">Filter lessons</label>
+      <input type="search" class="sidebar-filter" id="sidebar-filter" placeholder="Filter days or guides..." autocomplete="off">
+      <nav id="sidebar-nav"></nav>
+    </aside>
+
+    <main class="reader-main">
+      <div class="reader-topbar">
+        <div class="reader-breadcrumb" id="reader-breadcrumb">Loading document...</div>
+        <div class="reader-actions">
+          <button type="button" class="complete-btn" id="mark-complete-btn" style="display:none;">
+            Mark Complete
+          </button>
+          <a class="icon-btn" id="view-github-link" href="https://github.com/tigerneil/ai-safety-in-100-days" target="_blank" rel="noopener noreferrer">
+            Source ↗
+          </a>
+        </div>
+      </div>
+
+      <article class="markdown-body" id="reader-article">
+        <p>Loading document...</p>
+      </article>
+
+      <nav class="reader-pager" id="reader-pager" aria-label="Previous and next lesson"></nav>
+    </main>
+
+    <aside class="reader-toc" id="reader-toc" aria-label="On this page">
+      <h2 class="toc-title">On This Page</h2>
+      <ul class="toc-list" id="toc-list"></ul>
+    </aside>
+  </div>
+
+  <script src="./site/markdown.js"></script>
+  <script src="./site/reader.js"></script>
+</body>
+</html>

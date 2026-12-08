@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Page Not Found — AI Safety in 100 Days</title>
+  <link rel="icon" type="image/svg+xml" href="./site/assets/favicon.svg">
+  <link rel="stylesheet" href="./site/styles.css">
+  <script>
+    (function () {
+      try {
+        var saved = localStorage.getItem("aisafety100_theme");
+        if (saved === "dark" || (!saved && window.matchMedia("(prefers-color-scheme: dark)").matches)) {
+          document.documentElement.setAttribute("data-theme", "dark");
+        }
+      } catch (_e) {}
+    })();
+  </script>
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="./">
+        <img class="brand-mark" src="./site/assets/favicon.svg" alt="" width="24" height="24">
+        <span>AI Safety in 100 Days</span>
+      </a>
+      <a class="repo-link" href="https://github.com/tigerneil/ai-safety-in-100-days" target="_blank" rel="noopener noreferrer">
+        GitHub ↗
+      </a>
+    </div>
+  </header>
+
+  <main class="container notfound-wrap">
+    <div class="notfound-card">
+      <p class="kicker">HTTP 404 · Out of Distribution</p>
+      <h1 class="hero-title" style="font-size:clamp(2rem,4vw,2.9rem);">Route Not Found</h1>
+      <p class="hero-lead">
+        The requested document or path does not exist on this deployment. Jump back into Day 1 or explore the full
+        100-day technical curriculum.
+      </p>
+      <div class="hero-cta-row">
+        <a class="btn-primary" href="./">Return to Course Home</a>
+        <a class="btn-secondary" href="./reader.html?doc=curriculum/phase-01-foundations-and-threat-models/day-001.md">Open Day 1 Reader →</a>
+      </div>
+    </div>
+  </main>
+</body>
+</html>
