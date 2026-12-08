@@ -183,6 +183,47 @@ def validate_i18n(repo_root: Path) -> list[str]:
         if not isinstance(d3d.get("hint"), str) or not CJK_RE.search(d3d["hint"]):
             errors.append("diagram3d.hint missing CJK string")
 
+    orgs_path = repo_root / "site" / "orgs.js"
+    if not orgs_path.is_file():
+        errors.append("Missing site/orgs.js")
+    else:
+        orgs_text = orgs_path.read_text(encoding="utf-8")
+        expected_urls = (
+            "https://www.anthropic.com/research",
+            "https://deepmind.google/responsibility-and-safety/",
+            "https://openai.com/safety-alignment/",
+            "https://www.redwoodresearch.org/",
+            "https://www.aisi.gov.uk/",
+            "https://metr.org/",
+            "https://www.apolloresearch.ai/",
+            "https://www.safe.ai/",
+            "https://www.matsprogram.org/",
+            "https://far.ai/",
+            "https://intelligence.org/",
+            "https://www.governance.ai/",
+        )
+        for url in expected_urls:
+            if url not in orgs_text:
+                errors.append(f"site/orgs.js missing expected org URL: {url}")
+        if FORBIDDEN_RE.search(orgs_text):
+            errors.append("site/orgs.js contains forbidden placeholder")
+        if not CJK_RE.search(orgs_text):
+            errors.append("site/orgs.js missing Chinese metadata")
+
+    for html_name, marker in (
+        ("index.html", 'id="ecosystem"'),
+        ("index.html", 'id="orgs-grid"'),
+        ("index.html", 'src="./site/orgs.js"'),
+        ("zh/index.html", 'id="ecosystem"'),
+        ("zh/index.html", 'id="orgs-grid"'),
+        ("zh/index.html", 'src="../site/orgs.js"'),
+        ("reader.html", 'id="reader-orgs"'),
+        ("reader.html", 'src="./site/orgs.js"'),
+    ):
+        html_path = repo_root / html_name
+        if html_path.is_file() and marker not in html_path.read_text(encoding="utf-8"):
+            errors.append(f"{html_name} missing expected org reference: {marker}")
+
     return errors
 
 

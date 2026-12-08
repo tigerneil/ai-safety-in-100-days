@@ -50,9 +50,9 @@
       <nav class="header-nav" aria-label="Primary navigation">
         <a href="#architecture-3d">3D Map</a>
         <a href="#curriculum">Curriculum</a>
-        <a href="#labs">Capstone Labs</a>
-        <a href="#tracks">Tracks &amp; Guides</a>
-        <a href="#quickstart">Quickstart</a>
+        <a href="#labs">Labs</a>
+        <a href="#tracks">Tracks</a>
+        <a href="#ecosystem">Ecosystem</a>
         <a href="./reader.html?doc=curriculum/phase-01-foundations-and-threat-models/day-001.md">Reader</a>
       </nav>
 
@@ -344,6 +344,29 @@
       </div>
     </section>
 
+    <section class="section" id="ecosystem" aria-labelledby="ecosystem-title">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <p class="section-kicker">Primary Research &amp; Evaluation Ecosystem</p>
+            <h2 class="section-title" id="ecosystem-title">Reference Organizations</h2>
+            <p class="section-subtitle">
+              Canonical safety research teams, independent evaluation institutes, fellowships, and governance centers
+              whose empirical models, tooling, and frameworks are studied across the 100 days.
+            </p>
+          </div>
+        </div>
+
+        <div class="orgs-filters" id="orgs-filters" role="group" aria-label="Filter organizations by category"></div>
+        <div class="orgs-grid" id="orgs-grid" aria-live="polite"></div>
+
+        <p class="orgs-disclaimer">
+          External links point to canonical primary research, evaluation, and fellowship resources referenced in the curriculum;
+          listing does not imply official affiliation or endorsement.
+        </p>
+      </div>
+    </section>
+
     <section class="section" id="quickstart">
       <div class="container">
         <div class="section-header">
@@ -403,6 +426,7 @@ python3 -m labs.phase_10_safety_cases</pre>
         <a href="./reader.html?doc=curriculum/phase-01-foundations-and-threat-models/day-001.md">Start Day 1</a>
         <a href="./reader.html?doc=guides/RESEARCH_TASTE.md">Research Taste</a>
         <a href="./reader.html?doc=guides/GLOSSARY.md">Glossary</a>
+        <a href="#ecosystem">Ecosystem</a>
         <a href="https://github.com/tigerneil/ai-safety-in-100-days" target="_blank" rel="noopener noreferrer">GitHub Repository</a>
       </div>
     </div>
@@ -410,5 +434,6 @@ python3 -m labs.phase_10_safety_cases</pre>
 
   <script src="./site/app.js"></script>
   <script src="./site/course-3d.js"></script>
+  <script src="./site/orgs.js"></script>
 </body>
 </html>

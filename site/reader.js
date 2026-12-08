@@ -460,6 +460,22 @@
     updateCompleteButton();
     renderPager();
 
+    if (window.CourseOrgs) {
+      let activePhaseNum = null;
+      if (courseData) {
+        const dObj = courseData.days.find((d) => d.doc === currentDoc);
+        if (dObj) {
+          activePhaseNum = dObj.phase;
+        } else {
+          const pObj = courseData.phases.find(
+            (p) => p.overviewDoc === currentDoc || p.labDoc === currentDoc
+          );
+          if (pObj) activePhaseNum = pObj.number;
+        }
+      }
+      window.CourseOrgs.renderPhaseOrgsStrip("reader-orgs", activePhaseNum, lang);
+    }
+
     const shellEl = document.querySelector(".reader-main")?.parentElement || article;
     if (shellEl && !tryRenderMath(shellEl)) {
       window.addEventListener("load", () => tryRenderMath(shellEl), { once: true });
