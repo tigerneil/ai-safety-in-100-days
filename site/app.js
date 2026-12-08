@@ -442,6 +442,7 @@
         if (row) row.classList.toggle("is-done", cb.checked);
         saveDoneDays();
         updateProgressUI();
+        window.dispatchEvent(new CustomEvent("aisafety:progress-updated"));
 
         const block = cb.closest(".phase-block");
         if (block) {
@@ -496,8 +497,23 @@
         saveDoneDays();
         updateProgressUI();
         renderCurriculumList();
+        window.dispatchEvent(new CustomEvent("aisafety:progress-updated"));
       });
     }
+
+    window.addEventListener("aisafety:focus-phase", (ev) => {
+      const pNum = Number(ev?.detail?.phase);
+      if (!pNum) return;
+      activePhaseFilter = pNum;
+      openPhases.add(pNum);
+      if (searchInput) searchInput.value = "";
+      if (clearBtn) clearBtn.classList.remove("is-visible");
+      searchQuery = "";
+      renderPhaseFilterPills();
+      renderCurriculumList();
+      const target = document.getElementById("curriculum");
+      if (target) target.scrollIntoView({ behavior: "smooth" });
+    });
   }
 
   /* --------------------------------------------------------------------------

@@ -1788,6 +1788,292 @@ input {
 }
 
 /* ==========================================================================
+   Fig. 2 — Interactive 3D Architectural Course Diagram
+   ========================================================================== */
+
+.diagram3d-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1.62fr) minmax(300px, 0.98fr);
+  gap: 1.5rem;
+  align-items: stretch;
+}
+
+.diagram3d-stage {
+  display: flex;
+  flex-direction: column;
+  background: var(--surface-elevated);
+  border: 1px solid var(--rule);
+  border-radius: var(--radius-md);
+  box-shadow: var(--shadow-subtle);
+  overflow: hidden;
+  min-width: 0;
+}
+
+.diagram3d-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.65rem;
+  padding: 0.75rem 1rem;
+  border-bottom: 1px solid var(--rule);
+  background: var(--surface);
+}
+
+.diagram3d-group {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.3rem;
+}
+
+.d3d-btn {
+  padding: 0.28rem 0.62rem;
+  background: var(--surface-elevated);
+  border: 1px solid var(--rule);
+  border-radius: var(--radius-sm);
+  font-family: var(--font-mono);
+  font-size: 0.74rem;
+  color: var(--ink-muted);
+  cursor: pointer;
+  white-space: nowrap;
+  transition: color 130ms ease, border-color 130ms ease, background-color 130ms ease;
+}
+
+.d3d-btn:hover {
+  color: var(--ink);
+  border-color: var(--rule-strong);
+}
+
+.d3d-btn.is-active {
+  background: var(--accent-soft);
+  color: var(--accent);
+  border-color: var(--rule-strong);
+  font-weight: 600;
+}
+
+.d3d-btn.is-track.is-active {
+  background: var(--ink);
+  color: var(--bg);
+  border-color: var(--ink);
+}
+
+.diagram3d-canvas-wrap {
+  position: relative;
+  width: 100%;
+  height: 490px;
+  background: var(--surface-elevated);
+  cursor: grab;
+  touch-action: none;
+  user-select: none;
+}
+
+.diagram3d-canvas-wrap:active {
+  cursor: grabbing;
+}
+
+.diagram3d-canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.diagram3d-legend {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  padding: 0.65rem 1rem;
+  border-top: 1px solid var(--rule);
+  background: var(--surface);
+  font-size: 0.77rem;
+  color: var(--ink-muted);
+}
+
+.d3d-legend-items {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.9rem;
+}
+
+.d3d-swatch {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  white-space: nowrap;
+}
+
+.d3d-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  display: inline-block;
+}
+
+.d3d-dot.is-capstone {
+  border: 2px solid var(--accent);
+  background: var(--surface-elevated);
+  width: 10px;
+  height: 10px;
+}
+
+.d3d-dot.is-done {
+  background: var(--pass);
+}
+
+.d3d-line {
+  width: 16px;
+  height: 2px;
+  background: var(--accent);
+  display: inline-block;
+}
+
+.diagram3d-inspector {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 1.1rem;
+  padding: 1.35rem;
+  background: var(--surface-elevated);
+  border: 1px solid var(--rule);
+  border-radius: var(--radius-md);
+  box-shadow: var(--shadow-subtle);
+  min-width: 0;
+}
+
+.d3d-insp-stratum {
+  margin: 0 0 0.35rem;
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--accent);
+}
+
+.d3d-insp-badge {
+  margin: 0 0 0.4rem;
+  font-family: var(--font-mono);
+  font-size: 0.76rem;
+  color: var(--ink-muted);
+}
+
+.d3d-insp-title {
+  margin: 0 0 0.6rem;
+  font-family: var(--font-serif);
+  font-size: 1.32rem;
+  font-weight: 600;
+  line-height: 1.24;
+  letter-spacing: -0.015em;
+  color: var(--ink);
+}
+
+.d3d-insp-copy {
+  margin: 0;
+  font-size: 0.9rem;
+  line-height: 1.56;
+  color: var(--ink-muted);
+}
+
+.d3d-sublabel {
+  margin: 0 0 0.45rem;
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.07em;
+  color: var(--ink-muted);
+}
+
+.mini-day-grid {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 0.35rem;
+}
+
+.mini-day-btn {
+  padding: 0.35rem 0.2rem;
+  font-family: var(--font-mono);
+  font-size: 0.74rem;
+  background: var(--surface);
+  border: 1px solid var(--rule);
+  border-radius: var(--radius-sm);
+  color: var(--ink-muted);
+  cursor: pointer;
+  text-align: center;
+  transition: border-color 120ms ease, color 120ms ease, background-color 120ms ease;
+}
+
+.mini-day-btn:hover {
+  border-color: var(--rule-strong);
+  color: var(--ink);
+}
+
+.mini-day-btn.is-capstone {
+  border-style: dashed;
+}
+
+.mini-day-btn.is-done {
+  border-color: var(--pass);
+  color: var(--pass);
+  background: var(--pass-soft);
+}
+
+.mini-day-btn.is-selected {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: hsl(40, 33%, 98%);
+  font-weight: 600;
+}
+
+.dep-groups {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.85rem;
+  padding-top: 0.85rem;
+  border-top: 1px solid var(--rule);
+}
+
+.dep-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem;
+}
+
+.dep-chip {
+  padding: 0.24rem 0.5rem;
+  background: var(--surface);
+  border: 1px solid var(--rule);
+  border-radius: var(--radius-sm);
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  color: var(--ink);
+  cursor: pointer;
+  transition: border-color 120ms ease, color 120ms ease;
+}
+
+.dep-chip:hover {
+  border-color: var(--accent);
+  color: var(--accent);
+}
+
+.d3d-insp-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.6rem;
+  padding-top: 0.85rem;
+  border-top: 1px solid var(--rule);
+}
+
+.d3d-insp-actions .btn-primary,
+.d3d-insp-actions .btn-secondary {
+  padding: 0.54rem 0.95rem;
+  font-size: 0.84rem;
+}
+
+/* ==========================================================================
    404 Page
    ========================================================================== */
 
@@ -1817,6 +2103,7 @@ input {
 
 @media (max-width: 960px) {
   .hero-grid,
+  .diagram3d-layout,
   .track-panel,
   .quickstart-grid {
     grid-template-columns: 1fr;
@@ -1923,8 +2210,12 @@ input {
   .day-stats {
     grid-column: 3;
   }
-  .reader-pager {
+  .reader-pager,
+  .dep-groups {
     grid-template-columns: 1fr;
+  }
+  .diagram3d-canvas-wrap {
+    height: 360px;
   }
 }
 

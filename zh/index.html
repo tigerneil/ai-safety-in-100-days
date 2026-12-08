@@ -49,6 +49,7 @@
       </a>
 
       <nav class="header-nav" aria-label="主导航">
+        <a href="#architecture-3d">3D 架构图</a>
         <a href="#curriculum">百日大纲</a>
         <a href="#labs">实战实验</a>
         <a href="#tracks">路径与指南</a>
@@ -181,6 +182,69 @@
               全面覆盖推理模型、思维链（CoT）可监控性、CaMeL 能力隔离、AI 控制帕累托博弈、沙袋伪装检测、自动化安全研究、硬件治理与可审计 GSN 安全论证案例。
             </p>
           </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="architecture-3d" aria-labelledby="d3d-section-title">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <p class="section-kicker">图 2 — 课程空间拓扑 · 四重架构层级 · 十个阶段</p>
+            <h2 class="section-title" id="d3d-section-title">3D 课程知识架构图</h2>
+            <p class="section-subtitle">
+              100 篇课节沿四重依赖螺旋逐级攀升——从古德哈特几何与失调模型生物体出发，穿过白盒可解释探针、CaMeL 隔离与 AI 控制博弈，最终汇入可审计的安全论证与前沿治理体系。
+            </p>
+          </div>
+        </div>
+
+        <div class="diagram3d-layout">
+          <div class="diagram3d-stage">
+            <div class="diagram3d-toolbar">
+              <div class="diagram3d-group" role="group" aria-label="3D 视角预设">
+                <button type="button" class="d3d-btn is-active" id="d3d-view-helix" data-d3d-view="helix" aria-pressed="true">3D 螺旋</button>
+                <button type="button" class="d3d-btn" id="d3d-view-strata" data-d3d-view="strata" aria-pressed="false">层级剖面</button>
+                <button type="button" class="d3d-btn" id="d3d-view-top" data-d3d-view="top" aria-pressed="false">俯视依赖</button>
+              </div>
+
+              <div class="diagram3d-group" role="group" aria-label="按学习路径高亮">
+                <button type="button" class="d3d-btn is-track is-active" id="d3d-track-all" data-d3d-track="all" aria-pressed="true">全部</button>
+                <button type="button" class="d3d-btn is-track" id="d3d-track-ml" data-d3d-track="ml-safety" aria-pressed="false">ML 安全</button>
+                <button type="button" class="d3d-btn is-track" id="d3d-track-align" data-d3d-track="alignment-research" aria-pressed="false">对齐研究</button>
+                <button type="button" class="d3d-btn is-track" id="d3d-track-ctrl" data-d3d-track="security-control" aria-pressed="false">安全与控制</button>
+                <button type="button" class="d3d-btn is-track" id="d3d-track-gov" data-d3d-track="governance" aria-pressed="false">技术治理</button>
+              </div>
+
+              <div class="diagram3d-group" role="group" aria-label="视角控制">
+                <button type="button" class="d3d-btn" id="d3d-orbit-toggle" aria-pressed="true">暂停旋转</button>
+                <button type="button" class="d3d-btn" id="d3d-zoom-out" aria-label="缩小">−</button>
+                <button type="button" class="d3d-btn" id="d3d-zoom-in" aria-label="放大">+</button>
+                <button type="button" class="d3d-btn" id="d3d-reset">重置视角</button>
+              </div>
+            </div>
+
+            <div class="diagram3d-canvas-wrap">
+              <canvas
+                class="diagram3d-canvas"
+                id="course-3d-canvas"
+                tabindex="0"
+                aria-label="10 个阶段与 100 天 AI 安全课程的交互式 3D 螺旋架构图；拖拽或按方向键旋转视角，点击节点查看详情"
+              ></canvas>
+            </div>
+
+            <div class="diagram3d-legend">
+              <div class="d3d-legend-items">
+                <span class="d3d-swatch"><span class="d3d-dot is-capstone"></span> 实战节点</span>
+                <span class="d3d-swatch"><span class="d3d-dot is-done"></span> 已完成课节</span>
+                <span class="d3d-swatch"><span class="d3d-line"></span> 跨阶段依赖流</span>
+              </div>
+              <span>拖拽自由旋转 3D 架构 · 点击阶段锚点或课节珠点查看详情</span>
+            </div>
+          </div>
+
+          <aside class="diagram3d-inspector" id="d3d-inspector" aria-live="polite">
+            <p class="d3d-insp-copy">正在加载 3D 架构检查器...</p>
+          </aside>
         </div>
       </div>
     </section>
@@ -334,5 +398,6 @@ python3 -m labs.phase_10_safety_cases</pre>
   </footer>
 
   <script src="../site/app.js"></script>
+  <script src="../site/course-3d.js"></script>
 </body>
 </html>

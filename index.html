@@ -48,6 +48,7 @@
       </a>
 
       <nav class="header-nav" aria-label="Primary navigation">
+        <a href="#architecture-3d">3D Map</a>
         <a href="#curriculum">Curriculum</a>
         <a href="#labs">Capstone Labs</a>
         <a href="#tracks">Tracks &amp; Guides</a>
@@ -188,6 +189,70 @@
               sandbagging detection, automated alignment R&amp;D, hardware-enabled governance, and auditable GSN safety cases.
             </p>
           </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="architecture-3d" aria-labelledby="d3d-section-title">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <p class="section-kicker">Fig. 2 — Spatial Curriculum Topology · 4 Strata · 10 Phases</p>
+            <h2 class="section-title" id="d3d-section-title">3D Course Architecture</h2>
+            <p class="section-subtitle">
+              All 100 daily lessons climb a four-stratum dependency helix—from Goodhart geometry and model organisms
+              through mechanistic probes, CaMeL isolation, and AI Control up to auditable safety cases.
+            </p>
+          </div>
+        </div>
+
+        <div class="diagram3d-layout">
+          <div class="diagram3d-stage">
+            <div class="diagram3d-toolbar">
+              <div class="diagram3d-group" role="group" aria-label="3D projection preset">
+                <button type="button" class="d3d-btn is-active" id="d3d-view-helix" data-d3d-view="helix" aria-pressed="true">3D Helix</button>
+                <button type="button" class="d3d-btn" id="d3d-view-strata" data-d3d-view="strata" aria-pressed="false">Strata</button>
+                <button type="button" class="d3d-btn" id="d3d-view-top" data-d3d-view="top" aria-pressed="false">Top-Down</button>
+              </div>
+
+              <div class="diagram3d-group" role="group" aria-label="Highlight role track">
+                <button type="button" class="d3d-btn is-track is-active" id="d3d-track-all" data-d3d-track="all" aria-pressed="true">All</button>
+                <button type="button" class="d3d-btn is-track" id="d3d-track-ml" data-d3d-track="ml-safety" aria-pressed="false">ML Safety</button>
+                <button type="button" class="d3d-btn is-track" id="d3d-track-align" data-d3d-track="alignment-research" aria-pressed="false">Alignment</button>
+                <button type="button" class="d3d-btn is-track" id="d3d-track-ctrl" data-d3d-track="security-control" aria-pressed="false">Control</button>
+                <button type="button" class="d3d-btn is-track" id="d3d-track-gov" data-d3d-track="governance" aria-pressed="false">Governance</button>
+              </div>
+
+              <div class="diagram3d-group" role="group" aria-label="Camera controls">
+                <button type="button" class="d3d-btn" id="d3d-orbit-toggle" aria-pressed="true">Pause</button>
+                <button type="button" class="d3d-btn" id="d3d-zoom-out" aria-label="Zoom out">−</button>
+                <button type="button" class="d3d-btn" id="d3d-zoom-in" aria-label="Zoom in">+</button>
+                <button type="button" class="d3d-btn" id="d3d-reset">Reset</button>
+              </div>
+            </div>
+
+            <div class="diagram3d-canvas-wrap">
+              <canvas
+                class="diagram3d-canvas"
+                id="course-3d-canvas"
+                tabindex="0"
+                aria-label="Interactive 3D helix of 10 phases and 100 daily AI safety lessons; drag or use arrow keys to orbit and click nodes to inspect"
+              ></canvas>
+            </div>
+
+            <div class="diagram3d-legend">
+              <div class="d3d-legend-items">
+                <span class="d3d-swatch"><span class="d3d-dot is-capstone"></span> Capstone Lab</span>
+                <span class="d3d-swatch"><span class="d3d-dot is-done"></span> Completed Day</span>
+                <span class="d3d-swatch"><span class="d3d-line"></span> Prerequisite Flow</span>
+              </div>
+              <span>Drag to orbit · Click phase or day node to inspect</span>
+            </div>
+          </div>
+
+          <aside class="diagram3d-inspector" id="d3d-inspector" aria-live="polite">
+            <p class="d3d-insp-copy">Loading 3D course inspector...</p>
+          </aside>
         </div>
       </div>
     </section>
@@ -344,5 +409,6 @@ python3 -m labs.phase_10_safety_cases</pre>
   </footer>
 
   <script src="./site/app.js"></script>
+  <script src="./site/course-3d.js"></script>
 </body>
 </html>

@@ -146,11 +146,42 @@ def validate_i18n(repo_root: Path) -> list[str]:
         'data-lang="zh"',
         'href="../site/styles.css"',
         'src="../site/app.js"',
+        'src="../site/course-3d.js"',
+        'id="architecture-3d"',
+        'id="course-3d-canvas"',
         'href="../"',
         "../reader.html?doc=",
     ):
         if snippet not in zh_html:
             errors.append(f"zh/index.html missing expected reference: {snippet}")
+
+    en_html_path = repo_root / "index.html"
+    if not en_html_path.is_file():
+        errors.append("Missing index.html")
+    else:
+        en_html = en_html_path.read_text(encoding="utf-8")
+        for snippet in ('id="architecture-3d"', 'id="course-3d-canvas"', 'src="./site/course-3d.js"'):
+            if snippet not in en_html:
+                errors.append(f"index.html missing expected 3D reference: {snippet}")
+
+    d3d = zh_data.get("diagram3d", {})
+    if not isinstance(d3d, dict):
+        errors.append("Missing diagram3d section in i18n-zh.json")
+    else:
+        strata = d3d.get("strata", [])
+        if not isinstance(strata, list) or len(strata) != 4 or any(
+            not isinstance(s, str) or not CJK_RE.search(s) for s in strata
+        ):
+            errors.append("diagram3d.strata must have 4 CJK strings")
+        pshort = d3d.get("phaseShort", {})
+        for k in (str(i) for i in range(1, 11)):
+            if not isinstance(pshort.get(k), str) or not CJK_RE.search(pshort[k]):
+                errors.append(f"diagram3d.phaseShort[{k}] missing CJK string")
+        for sec in ("views", "tracks", "controls", "inspector", "legend", "edges"):
+            if not isinstance(d3d.get(sec), dict) or not d3d[sec]:
+                errors.append(f"diagram3d.{sec} missing or empty")
+        if not isinstance(d3d.get("hint"), str) or not CJK_RE.search(d3d["hint"]):
+            errors.append("diagram3d.hint missing CJK string")
 
     return errors
 
