@@ -214,15 +214,54 @@ def validate_i18n(repo_root: Path) -> list[str]:
         ("index.html", 'id="ecosystem"'),
         ("index.html", 'id="orgs-grid"'),
         ("index.html", 'src="./site/orgs.js"'),
+        ("index.html", 'id="safety-maps-figure"'),
+        ("index.html", 'id="safety-map-svg"'),
+        ("index.html", 'id="comic-bubble-text"'),
+        ("index.html", 'id="map-lightbox"'),
+        ("index.html", 'src="./site/safety-maps.js"'),
         ("zh/index.html", 'id="ecosystem"'),
         ("zh/index.html", 'id="orgs-grid"'),
         ("zh/index.html", 'src="../site/orgs.js"'),
+        ("zh/index.html", 'id="safety-maps-figure"'),
+        ("zh/index.html", 'id="safety-map-svg"'),
+        ("zh/index.html", 'id="comic-bubble-text"'),
+        ("zh/index.html", 'id="map-lightbox"'),
+        ("zh/index.html", 'src="../site/safety-maps.js"'),
         ("reader.html", 'id="reader-orgs"'),
         ("reader.html", 'src="./site/orgs.js"'),
     ):
         html_path = repo_root / html_name
         if html_path.is_file() and marker not in html_path.read_text(encoding="utf-8"):
-            errors.append(f"{html_name} missing expected org reference: {marker}")
+            errors.append(f"{html_name} missing expected reference: {marker}")
+
+    safety_maps_path = repo_root / "site" / "safety-maps.js"
+    if not safety_maps_path.is_file():
+        errors.append("Missing site/safety-maps.js")
+    else:
+        smap_text = safety_maps_path.read_text(encoding="utf-8")
+        for mid in ("landscape", "failure", "defense", "assurance"):
+            if mid not in smap_text:
+                errors.append(f"site/safety-maps.js missing map id: {mid}")
+        if FORBIDDEN_RE.search(smap_text):
+            errors.append("site/safety-maps.js contains forbidden placeholder")
+        if not CJK_RE.search(smap_text):
+            errors.append("site/safety-maps.js missing Chinese labels")
+
+    smaps_zh = zh_data.get("safetyMaps", {})
+    if not isinstance(smaps_zh, dict):
+        errors.append("Missing safetyMaps section in i18n-zh.json")
+    else:
+        for mid in ("landscape", "failure", "defense", "assurance"):
+            entry = smaps_zh.get(mid)
+            if not isinstance(entry, dict):
+                errors.append(f"safetyMaps.{mid} missing in i18n-zh.json")
+                continue
+            for field in ("tab", "title", "speech", "detail"):
+                val = entry.get(field, "")
+                if not isinstance(val, str) or not CJK_RE.search(val):
+                    errors.append(f"safetyMaps.{mid}.{field} missing CJK text")
+                elif FORBIDDEN_RE.search(val):
+                    errors.append(f"safetyMaps.{mid}.{field} contains forbidden placeholder")
 
     return errors
 

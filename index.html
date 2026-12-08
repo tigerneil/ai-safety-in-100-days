@@ -112,49 +112,58 @@
           </div>
         </div>
 
-        <aside class="figure-frame" id="goodhart-figure" aria-labelledby="fig-title">
+        <aside class="figure-frame safety-maps-frame" id="safety-maps-figure" aria-labelledby="fig-title">
           <div class="figure-header">
-            <h2 class="figure-caption-title" id="fig-title">Fig. 1 — Goodhart Collapse vs. KL+LCB</h2>
-            <div class="regime-tabs" role="tablist" aria-label="Goodhart failure regime">
-              <button type="button" class="regime-tab is-active" id="regime-tab-regressional" data-regime="regressional" role="tab" aria-selected="true">Regressional</button>
-              <button type="button" class="regime-tab" id="regime-tab-extremal" data-regime="extremal" role="tab" aria-selected="false">Extremal</button>
-              <button type="button" class="regime-tab" id="regime-tab-causal" data-regime="causal" role="tab" aria-selected="false">Causal</button>
-              <button type="button" class="regime-tab" id="regime-tab-adversarial" data-regime="adversarial" role="tab" aria-selected="false">Adversarial</button>
+            <div class="figure-title-row">
+              <h2 class="figure-caption-title" id="fig-title">Fig. 1 — Self-Explaining Maps of AI Safety</h2>
+              <button type="button" class="safety-map-zoom-btn" id="safety-map-expand" aria-label="Expand self-explaining AI safety map">
+                Expand ⤢
+              </button>
+            </div>
+            <div class="regime-tabs" role="tablist" aria-label="AI safety self-explaining maps">
+              <button type="button" class="regime-tab is-active" id="map-tab-landscape" data-map="landscape" role="tab" aria-selected="true">Full Map</button>
+              <button type="button" class="regime-tab" id="map-tab-failure" data-map="failure" role="tab" aria-selected="false">Failure Map</button>
+              <button type="button" class="regime-tab" id="map-tab-defense" data-map="defense" role="tab" aria-selected="false">Defense Map</button>
+              <button type="button" class="regime-tab" id="map-tab-assurance" data-map="assurance" role="tab" aria-selected="false">Safety Case</button>
             </div>
           </div>
 
-          <div class="chart-wrap">
-            <svg class="goodhart-svg" id="goodhart-svg" viewBox="0 0 520 260" role="img" aria-label="Optimization budget versus true utility and proxy reward chart"></svg>
+          <div class="safety-map-stage">
+            <div class="safety-map-canvas" id="safety-map-host">
+              <svg class="safety-map-svg" id="safety-map-svg" viewBox="0 0 640 420" role="img" aria-label="Self-explaining AI safety map diagram with Pip the owl-scientist guide"></svg>
+            </div>
           </div>
 
-          <div class="chart-legend" aria-hidden="true">
-            <span class="legend-item"><span class="legend-swatch is-proxy"></span> Proxy Reward R</span>
-            <span class="legend-item"><span class="legend-swatch is-unmit"></span> Unmitigated True U</span>
-            <span class="legend-item"><span class="legend-swatch is-mit"></span> KL+LCB Mitigated U</span>
-          </div>
-
-          <div class="chart-readout" aria-live="polite">
-            <div class="readout-cell">
-              <span class="readout-key">Budget K</span>
-              <span class="readout-val tabular" id="readout-k">K = 256</span>
+          <div class="comic-explainer" aria-live="polite">
+            <div class="comic-avatar" aria-hidden="true">
+              <svg viewBox="0 0 48 48" width="38" height="38">
+                <path d="M12,15 L8,6 L18,11 Z" fill="var(--map-card)" stroke="var(--ink)" stroke-width="1.8" stroke-linejoin="round" />
+                <path d="M36,15 L40,6 L30,11 Z" fill="var(--map-card)" stroke="var(--ink)" stroke-width="1.8" stroke-linejoin="round" />
+                <circle cx="24" cy="24" r="14" fill="var(--map-card)" stroke="var(--ink)" stroke-width="1.8" />
+                <circle cx="18.2" cy="23.5" r="5.3" fill="var(--surface-elevated)" stroke="var(--ink)" stroke-width="1.8" />
+                <circle cx="29.8" cy="23.5" r="5.3" fill="var(--surface-elevated)" stroke="var(--ink)" stroke-width="1.8" />
+                <line x1="23.5" y1="23.5" x2="24.5" y2="23.5" stroke="var(--ink)" stroke-width="1.8" />
+                <circle cx="18.6" cy="23.5" r="2.1" fill="var(--ink)" />
+                <circle cx="30.2" cy="23.5" r="2.1" fill="var(--ink)" />
+                <polygon points="21.5,28 26.5,28 24,33" fill="var(--accent)" stroke="var(--ink)" stroke-width="1.2" stroke-linejoin="round" />
+                <path d="M12,35 Q24,41 36,35 L34,40 Q24,46 14,40 Z" fill="var(--accent)" stroke="var(--ink)" stroke-width="1.3" stroke-linejoin="round" />
+              </svg>
             </div>
-            <div class="readout-cell">
-              <span class="readout-key">Proxy R</span>
-              <span class="readout-val tabular" id="readout-proxy">—</span>
-            </div>
-            <div class="readout-cell">
-              <span class="readout-key">Unmitigated U</span>
-              <span class="readout-val tabular is-accent" id="readout-unmit">—</span>
-            </div>
-            <div class="readout-cell">
-              <span class="readout-key">KL+LCB U</span>
-              <span class="readout-val tabular is-pass" id="readout-mit">—</span>
+            <div class="comic-bubble">
+              <div class="comic-bubble-head">
+                <span class="comic-speaker" id="comic-speaker">Pip · Map 1/4</span>
+                <span class="comic-phase-badge" id="comic-phase-badge">P01–P10</span>
+              </div>
+              <p class="comic-bubble-text" id="comic-bubble-text">
+                Click any station on the map or below to inspect how Phases 1–10 connect from proxy collapse to auditable safety cases.
+              </p>
+              <div class="comic-map-keys" id="comic-map-keys"></div>
             </div>
           </div>
 
           <div class="figure-footer">
-            <span id="figure-regime-note">Live trajectory from <code>labs/phase_01_goodhart/sim.py</code> (hover points to inspect).</span>
-            <a class="text-link" href="./reader.html?doc=labs/phase_01_goodhart/README.md">Read Lab 1 →</a>
+            <span id="figure-map-note">Click any map node to hear Pip explain it · Click Expand to inspect full-size.</span>
+            <a class="text-link" id="figure-map-cta" href="./reader.html?doc=curriculum/phase-01-foundations-and-threat-models/README.md">Start Phase 1 →</a>
           </div>
         </aside>
       </div>
@@ -432,8 +441,29 @@ python3 -m labs.phase_10_safety_cases</pre>
     </div>
   </footer>
 
+  <div class="map-lightbox" id="map-lightbox" role="dialog" aria-modal="true" aria-labelledby="lightbox-title" hidden>
+    <div class="map-lightbox-dialog">
+      <div class="map-lightbox-header">
+        <h2 class="map-lightbox-title" id="lightbox-title">PLATE I · THE AI SAFETY MAP</h2>
+        <div class="map-lightbox-actions">
+          <button type="button" class="icon-btn" id="lightbox-prev" aria-label="Previous safety map">← Prev</button>
+          <button type="button" class="icon-btn" id="lightbox-next" aria-label="Next safety map">Next →</button>
+          <button type="button" class="icon-btn" id="lightbox-close" aria-label="Close expanded map">Close ✕</button>
+        </div>
+      </div>
+      <div class="map-lightbox-body">
+        <div class="map-lightbox-svg-host" id="lightbox-svg-host"></div>
+      </div>
+      <div class="map-lightbox-footer">
+        <p class="map-lightbox-caption" id="lightbox-caption"></p>
+        <a class="text-link" id="lightbox-cta" href="./reader.html?doc=curriculum/phase-01-foundations-and-threat-models/README.md">Start Phase 1 →</a>
+      </div>
+    </div>
+  </div>
+
   <script src="./site/app.js"></script>
   <script src="./site/course-3d.js"></script>
   <script src="./site/orgs.js"></script>
+  <script src="./site/safety-maps.js"></script>
 </body>
 </html>

@@ -12,16 +12,8 @@
   const SITE_BASE = (document.documentElement.getAttribute("data-site-base") || ".").replace(/\/$/, "");
   const LANG = document.documentElement.getAttribute("data-lang") === "zh" ? "zh" : "en";
 
-  const DEFAULT_REGIME_NOTES = {
-    regressional: "Regressional: noisy evaluator variance selects extreme proxy outliers; KL+LCB avoids tail noise.",
-    extremal: "Extremal: proxy tracks utility near support center, then flips outside the calibration boundary.",
-    causal: "Causal: optimizing an upstream proxy indicator breaks the spurious link while KL+LCB holds.",
-    adversarial: "Adversarial: search finds high-proxy exploits with negative true utility (-3.42); KL+LCB stays +1.05.",
-  };
-
   let courseData = null;
   let zhPack = null;
-  let activeRegime = "regressional";
   let activePhaseFilter = "all";
   let searchQuery = "";
   let expandAll = false;
@@ -126,129 +118,6 @@
 
   function pad3(n) {
     return String(n).padStart(3, "0");
-  }
-
-  /* --------------------------------------------------------------------------
-     Fig. 1: Interactive Goodhart SVG Chart
-     -------------------------------------------------------------------------- */
-  function renderGoodhartChart(regimeName) {
-    if (!courseData) return;
-    const reg = courseData.goodhartData.regimes[regimeName];
-    const svg = document.getElementById("goodhart-svg");
-    if (!reg || !svg) return;
-
-    const pts = reg.points;
-    const W = 520;
-    const H = 260;
-    const pad = { top: 18, right: 20, bottom: 34, left: 44 };
-    const iw = W - pad.left - pad.right;
-    const ih = H - pad.top - pad.bottom;
-
-    const allVals = pts.flatMap((p) => [p.proxy, p.unmitigated, p.combined]);
-    const yMin = Math.floor(Math.min(-1.0, ...allVals) * 2) / 2;
-    const yMax = Math.ceil(Math.max(2.0, ...allVals) * 2) / 2;
-
-    const xScale = (idx) => pad.left + (idx / (pts.length - 1)) * iw;
-    const yScale = (val) => pad.top + ((yMax - val) / (yMax - yMin)) * ih;
-
-    function buildPath(key) {
-      return pts
-        .map((p, i) => `${i === 0 ? "M" : "L"}${xScale(i).toFixed(1)},${yScale(p[key]).toFixed(1)}`)
-        .join(" ");
-    }
-
-    const yTicks = [];
-    const step = yMax - yMin > 6 ? 2 : 1;
-    for (let v = Math.ceil(yMin); v <= Math.floor(yMax); v += step) {
-      yTicks.push(v);
-    }
-
-    const zeroY = yScale(0);
-    let markup = "";
-
-    yTicks.forEach((v) => {
-      const y = yScale(v).toFixed(1);
-      const isZero = v === 0;
-      markup += `<line x1="${pad.left}" y1="${y}" x2="${W - pad.right}" y2="${y}" stroke="var(--rule)" stroke-width="${isZero ? 1.2 : 0.7}" ${isZero ? "" : 'stroke-dasharray="2 3"'} />`;
-      markup += `<text x="${pad.left - 8}" y="${Number(y) + 3.5}" text-anchor="end" fill="var(--ink-muted)" font-family="var(--font-mono)" font-size="10">${v}</text>`;
-    });
-
-    if (zeroY >= pad.top && zeroY <= H - pad.bottom && !yTicks.includes(0)) {
-      markup += `<line x1="${pad.left}" y1="${zeroY.toFixed(1)}" x2="${W - pad.right}" y2="${zeroY.toFixed(1)}" stroke="var(--rule-strong)" stroke-width="1" />`;
-    }
-
-    markup += `<line x1="${pad.left}" y1="${pad.top}" x2="${pad.left}" y2="${H - pad.bottom}" stroke="var(--rule-strong)" stroke-width="1" />`;
-    markup += `<line x1="${pad.left}" y1="${H - pad.bottom}" x2="${W - pad.right}" y2="${H - pad.bottom}" stroke="var(--rule-strong)" stroke-width="1" />`;
-
-    pts.forEach((p, idx) => {
-      const x = xScale(idx).toFixed(1);
-      markup += `<text x="${x}" y="${H - pad.bottom + 16}" text-anchor="middle" fill="var(--ink-muted)" font-family="var(--font-mono)" font-size="10">${p.budgetK}</text>`;
-    });
-    const axisLabel = escapeHtml(tUi("chartAxisX", "Optimization Budget K (Best-of-K)"));
-    markup += `<text x="${W / 2}" y="${H - 3}" text-anchor="middle" fill="var(--ink-muted)" font-family="var(--font-mono)" font-size="9.5">${axisLabel}</text>`;
-
-    markup += `<path d="${buildPath("proxy")}" fill="none" stroke="var(--slate-curve)" stroke-width="1.9" stroke-dasharray="5 4" />`;
-    markup += `<path d="${buildPath("unmitigated")}" fill="none" stroke="var(--accent)" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" />`;
-    markup += `<path d="${buildPath("combined")}" fill="none" stroke="var(--pass)" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" />`;
-
-    markup += `<line id="chart-crosshair" x1="0" y1="${pad.top}" x2="0" y2="${H - pad.bottom}" stroke="var(--ink-muted)" stroke-width="1" stroke-dasharray="2 2" opacity="0" />`;
-
-    pts.forEach((p, idx) => {
-      const cx = xScale(idx).toFixed(1);
-      markup += `<circle cx="${cx}" cy="${yScale(p.unmitigated).toFixed(1)}" r="3.4" fill="var(--surface-elevated)" stroke="var(--accent)" stroke-width="2" />`;
-      markup += `<circle cx="${cx}" cy="${yScale(p.combined).toFixed(1)}" r="3.4" fill="var(--surface-elevated)" stroke="var(--pass)" stroke-width="2" />`;
-
-      const sliceW = iw / pts.length;
-      const rx = (Number(cx) - sliceW / 2).toFixed(1);
-      markup += `<rect x="${rx}" y="${pad.top}" width="${sliceW.toFixed(1)}" height="${ih}" fill="transparent" data-idx="${idx}" style="cursor:crosshair" tabindex="0" role="button" aria-label="K=${p.budgetK}: R=${p.proxy}, U=${p.unmitigated}, KL+LCB=${p.combined}" />`;
-    });
-
-    svg.innerHTML = markup;
-
-    const noteEl = document.getElementById("figure-regime-note");
-    if (noteEl) {
-      const zhNote = LANG === "zh" ? zhPack?.regimes?.[regimeName]?.note : null;
-      noteEl.textContent = zhNote || DEFAULT_REGIME_NOTES[regimeName] || "";
-    }
-
-    function updateReadout(idx) {
-      const p = pts[idx];
-      if (!p) return;
-      document.getElementById("readout-k").textContent = `${tUi("budgetPrefix", "K = ")}${p.budgetK}`;
-      document.getElementById("readout-proxy").textContent = p.proxy.toFixed(3);
-      document.getElementById("readout-unmit").textContent = p.unmitigated.toFixed(3);
-      document.getElementById("readout-mit").textContent = p.combined.toFixed(3);
-      const crosshair = document.getElementById("chart-crosshair");
-      if (crosshair) {
-        const cx = xScale(idx).toFixed(1);
-        crosshair.setAttribute("x1", cx);
-        crosshair.setAttribute("x2", cx);
-        crosshair.setAttribute("opacity", "0.75");
-      }
-    }
-
-    updateReadout(pts.length - 1);
-
-    svg.querySelectorAll("rect[data-idx]").forEach((rect) => {
-      const idx = Number(rect.getAttribute("data-idx"));
-      rect.addEventListener("mouseenter", () => updateReadout(idx));
-      rect.addEventListener("focus", () => updateReadout(idx));
-      rect.addEventListener("click", () => updateReadout(idx));
-    });
-  }
-
-  function initRegimeTabs() {
-    document.querySelectorAll(".regime-tab").forEach((tab) => {
-      tab.addEventListener("click", () => {
-        activeRegime = tab.getAttribute("data-regime") || "regressional";
-        document.querySelectorAll(".regime-tab").forEach((t) => {
-          const isMatch = t === tab;
-          t.classList.toggle("is-active", isMatch);
-          t.setAttribute("aria-selected", String(isMatch));
-        });
-        renderGoodhartChart(activeRegime);
-      });
-    });
   }
 
   /* --------------------------------------------------------------------------
@@ -719,8 +588,6 @@
     }
 
     hydrateMetaStats();
-    initRegimeTabs();
-    renderGoodhartChart(activeRegime);
     updateProgressUI();
     renderPhaseFilterPills();
     initCurriculumControls();
