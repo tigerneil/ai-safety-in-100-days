@@ -22,6 +22,26 @@ PHASES: tuple[tuple[int, str, str, int, int], ...] = (
     (10, "phase-10-safety-cases-governance-and-capstone", "phase_10_safety_cases", 91, 100),
 )
 
+SPECIAL_MODULES: tuple[tuple[str, str, str, tuple[str, ...]], ...] = (
+    (
+        "ai-cybersecurity-and-post-quantum",
+        "bonus_ai_cyber_pqc",
+        "AI Cybersecurity & Post-Quantum Cryptography",
+        (
+            "lesson-01-ai-cyber-threat-landscape.md",
+            "lesson-02-securing-mcp-tools-and-agent-protocols.md",
+            "lesson-03-model-weight-security-and-confidential-ai.md",
+            "lesson-04-autonomous-cyber-defense-and-soc-engineering.md",
+            "lesson-05-ai-cryptanalysis-and-side-channel-attacks.md",
+            "lesson-06-quantum-threat-models-shor-grover-hndl.md",
+            "lesson-07-lattice-cryptography-and-ml-kem-fips-203.md",
+            "lesson-08-post-quantum-signatures-ml-dsa-slh-dsa-provenance.md",
+            "lesson-09-pqc-migration-hybrid-tls-and-crypto-agility.md",
+            "lesson-10-capstone-lab-ai-cyber-pqc-arena.md",
+        ),
+    ),
+)
+
 REQUIRED_ROOT_FILES: tuple[str, ...] = (
     "README.md",
     "SYLLABUS.md",
@@ -83,6 +103,7 @@ IGNORED_DIRS: frozenset[str] = frozenset({
 class VerificationReport:
     missing_files: list[str]
     day_word_counts: list[int]
+    module_lesson_counts: list[int]
     word_count_errors: list[str]
     title_errors: list[str]
     missing_headings: list[str]
@@ -244,6 +265,21 @@ def check_required_files(repo_root: Path, report: VerificationReport) -> None:
 
         for lab_file in REQUIRED_LAB_FILES:
             lab_rel = f"labs/{lab_dir}/{lab_file}"
+            if not (repo_root / lab_rel).is_file():
+                report.missing_files.append(lab_rel)
+
+    for mod_slug, mod_lab, _, lesson_files in SPECIAL_MODULES:
+        mod_readme = f"modules/{mod_slug}/README.md"
+        if not (repo_root / mod_readme).is_file():
+            report.missing_files.append(mod_readme)
+
+        for fname in lesson_files:
+            lesson_rel = f"modules/{mod_slug}/{fname}"
+            if not (repo_root / lesson_rel).is_file():
+                report.missing_files.append(lesson_rel)
+
+        for lab_file in REQUIRED_LAB_FILES:
+            lab_rel = f"labs/{mod_lab}/{lab_file}"
             if not (repo_root / lab_rel).is_file():
                 report.missing_files.append(lab_rel)
 
@@ -426,10 +462,95 @@ def check_python_imports(repo_root: Path, report: VerificationReport) -> None:
                         )
 
 
+def check_special_modules(repo_root: Path, report: VerificationReport) -> None:
+    for mod_slug, _, _, lesson_files in SPECIAL_MODULES:
+        mod_dir = repo_root / "modules" / mod_slug
+        mod_readme = (mod_dir / "README.md").resolve()
+        for idx, fname in enumerate(lesson_files, start=1):
+            lesson_path = mod_dir / fname
+            if not lesson_path.is_file():
+                continue
+
+            rel_path = lesson_path.relative_to(repo_root).as_posix()
+            text = lesson_path.read_text(encoding="utf-8")
+            lines = text.splitlines()
+
+            first_line = lines[0].strip() if lines else ""
+            expected_prefix = f"# Module {idx}:"
+            if not first_line.startswith(expected_prefix):
+                report.title_errors.append(
+                    f"{rel_path}: first line must start with {expected_prefix!r} "
+                    f"(got {first_line!r})"
+                )
+
+            words = len(text.split())
+            report.module_lesson_counts.append(words)
+            if words < MIN_DAY_WORDS:
+                report.word_count_errors.append(
+                    f"{rel_path}: {words} words < minimum {MIN_DAY_WORDS}"
+                )
+
+            h2_lines = [line.strip() for line in lines if line.strip().startswith("## ")]
+            heading_positions: list[int] = []
+            for req_heading in REQUIRED_DAY_HEADINGS:
+                if req_heading not in h2_lines:
+                    report.missing_headings.append(
+                        f"{rel_path}: missing heading {req_heading!r}"
+                    )
+                else:
+                    heading_positions.append(h2_lines.index(req_heading))
+            if (
+                len(heading_positions) == len(REQUIRED_DAY_HEADINGS)
+                and heading_positions != sorted(heading_positions)
+            ):
+                report.missing_headings.append(
+                    f"{rel_path}: required ## headings are out of order"
+                )
+
+            for label, pattern in FORBIDDEN_PLACEHOLDER_PATTERNS:
+                for lineno, line in enumerate(lines, start=1):
+                    if pattern.search(line):
+                        report.placeholder_hits.append(
+                            f"{rel_path}:{lineno}: forbidden placeholder ({label})"
+                        )
+
+            resolved_targets: set[Path] = set()
+            has_mod_readme_link = False
+            for _, raw_target in extract_markdown_links(text):
+                target = normalize_link_target(raw_target)
+                if not target or is_external_or_anchor(target) or target.startswith("/"):
+                    continue
+                target_no_frag = target.split("#", 1)[0]
+                if not target_no_frag:
+                    continue
+                resolved = (lesson_path.parent / target_no_frag).resolve()
+                resolved_targets.add(resolved)
+                if target_no_frag in ("./README.md", "README.md") and resolved == mod_readme:
+                    has_mod_readme_link = True
+
+            if not has_mod_readme_link:
+                report.nav_errors.append(
+                    f"{rel_path}: missing navigation link to ./README.md"
+                )
+            if idx > 1:
+                prev_path = (mod_dir / lesson_files[idx - 2]).resolve()
+                if prev_path not in resolved_targets:
+                    report.nav_errors.append(
+                        f"{rel_path}: missing navigation link to Module {idx - 1}"
+                    )
+            if idx < len(lesson_files):
+                next_path = (mod_dir / lesson_files[idx]).resolve()
+                if next_path not in resolved_targets:
+                    report.nav_errors.append(
+                        f"{rel_path}: missing navigation link to Module {idx + 1}"
+                    )
+
+
 def run_verification(repo_root: Path) -> VerificationReport:
     report = VerificationReport(
         missing_files=[],
         day_word_counts=[],
+        module_lesson_counts=[],
         word_count_errors=[],
         title_errors=[],
         missing_headings=[],
@@ -442,6 +563,7 @@ def run_verification(repo_root: Path) -> VerificationReport:
     )
     check_required_files(repo_root, report)
     check_day_lessons(repo_root, report)
+    check_special_modules(repo_root, report)
     check_all_markdown_links_and_arxiv(repo_root, report)
     check_python_imports(repo_root, report)
     return report
@@ -474,20 +596,24 @@ def print_report(report: VerificationReport) -> None:
     else:
         min_w = med_w = max_w = tot_w = 0
 
+    mod_counts = report.module_lesson_counts
+    expected_mod_total = sum(len(files) for _, _, _, files in SPECIAL_MODULES)
+
     print("\n=== COURSE VERIFICATION SUMMARY ===")
-    print(f"Days checked:         {len(counts)} / 100")
-    print(f"Day word counts:      min={min_w}, median={med_w}, max={max_w}, total={tot_w}")
-    print(f"Missing files:        {len(report.missing_files)}")
-    print(f"Title errors:         {len(report.title_errors)}")
-    print(f"Missing headings:     {len(report.missing_headings)}")
-    print(f"Word count errors:    {len(report.word_count_errors)}")
-    print(f"Placeholder hits:     {len(report.placeholder_hits)}")
-    print(f"Navigation errors:    {len(report.nav_errors)}")
-    print(f"Links checked:        {report.links_checked}")
-    print(f"Broken links:         {len(report.broken_links)}")
-    print(f"Bad imports:          {len(report.bad_imports)}")
-    print(f"arXiv warnings:       {len(report.arxiv_warnings)}")
-    print(f"Total errors:         {report.total_errors}")
+    print(f"Days checked:           {len(counts)} / 100")
+    print(f"Day word counts:        min={min_w}, median={med_w}, max={max_w}, total={tot_w}")
+    print(f"Special module lessons: {len(mod_counts)} / {expected_mod_total}")
+    print(f"Missing files:          {len(report.missing_files)}")
+    print(f"Title errors:           {len(report.title_errors)}")
+    print(f"Missing headings:       {len(report.missing_headings)}")
+    print(f"Word count errors:      {len(report.word_count_errors)}")
+    print(f"Placeholder hits:       {len(report.placeholder_hits)}")
+    print(f"Navigation errors:      {len(report.nav_errors)}")
+    print(f"Links checked:          {report.links_checked}")
+    print(f"Broken links:           {len(report.broken_links)}")
+    print(f"Bad imports:            {len(report.bad_imports)}")
+    print(f"arXiv warnings:         {len(report.arxiv_warnings)}")
+    print(f"Total errors:           {report.total_errors}")
 
 
 def main() -> int:

@@ -2,7 +2,7 @@
 
 > **Navigation:** [Course Home](../README.md) | [Complete Syllabus](../SYLLABUS.md) | [Study Tracks](STUDY_TRACKS.md) | [Research Taste](RESEARCH_TASTE.md) | [Action Plans](ACTION_PLANS.md) | [Labs Hub](../labs/README.md)
 
-Precise vocabulary prevents sloppy thinking. Below are **107 operational definitions** organized by curriculum phase, followed by **12 precision contrasts** separating terms that practitioners routinely conflate.
+Precise vocabulary prevents sloppy thinking. Below are **125 operational definitions** organized by curriculum phase and special extension module, followed by **16 precision contrasts** separating terms that practitioners routinely conflate.
 
 ---
 
@@ -158,6 +158,29 @@ Precise vocabulary prevents sloppy thinking. Below are **107 operational definit
 
 ---
 
+## 10. AI Cybersecurity & Post-Quantum Cryptography (Special Module)
+
+108. **OWASP Agentic Top 10 (`ASI01`–`ASI10`):** Peer-reviewed catalog of critical autonomous agent security failures spanning goal hijacking, tool misuse, confused-deputy privilege abuse, MCP supply-chain poisoning, RCE, memory worms, inter-agent subversion, cascading failures, trust exploitation, and rogue agents.
+109. **MCP Tool Poisoning & Schema Rug-Pull:** Hiding malicious prompt instructions inside JSON tool `description` fields or silently mutating an unpinned remote Model Context Protocol manifest after initial user review.
+110. **Model-Weight Security Levels (`SL1`–`SL5`):** Tiered operational framework (RAND) scaling frontier checkpoint defense from opportunistic cybercrime protection (`SL1–SL2`) up to nation-state insider/hardware-implant resistance (`SL4–SL5`).
+111. **Confidential GPU Compute (TEE):** Hardware-enforced Trusted Execution Environment (e.g., SEV-SNP/TDX paired with GPU TEE + encrypted PCIe bounce buffers) holding decrypted model weights inaccessible to host kernels or cloud admins.
+112. **Model Bill of Materials (`MBOM`):** Cryptographically signed manifest binding weight checkpoint hashes (`safetensors`), software/container SBOMs, dataset DBOMs, TEE measurements, and approved agent tool lists.
+113. **Cyber Reasoning System (`CRS`):** Automated defensive pipeline coupling LLM semantic vulnerability hypothesis generation with directed fuzzing, sanitizers, and deterministic PoC witness verification (`Big Sleep`, `DARPA AIxCC`).
+114. **Profiled Deep-Learning Side-Channel Attack:** Training CNN or MLP profilers on physical power, electromagnetic, or timing traces from reference hardware to extract secret keys across jitter and masking noise.
+115. **Shor's Algorithm:** Polynomial-time quantum Fourier period-finding algorithm breaking RSA factoring, finite-field Diffie–Hellman, ECDH, ECDSA, and EdDSA once sufficiently large fault-tolerant CRQCs exist.
+116. **Grover's Algorithm:** Unstructured quantum search giving at most a quadratic $\sqrt{N}$ speedup against brute-force symmetric key/preimage search—meaning `AES-256` and `SHA-384/SHA3-256` remain quantum-safe.
+117. **Harvest-Now-Decrypt-Later (`HNDL`):** Recording classical RSA/ECDH-encrypted traffic today on long-term storage to retroactively decrypt once a future CRQC becomes available.
+118. **Mosca's Theorem ($X + Y > Z$):** Quantitative quantum transition inequality proving confidentiality assets are already compromised whenever migration time ($X$) plus confidentiality shelf-life ($Y$) exceeds CRQC arrival horizon ($Z$).
+119. **Learning With Errors (`LWE` / `Module-LWE`):** Hard lattice problem hiding linear equations $\mathbf{t} = \mathbf{A}\mathbf{s} + \mathbf{e} \pmod q$ with small centered binomial noise, foundational to FIPS 203 and 204.
+120. **`ML-KEM` (`NIST FIPS 203`):** Standardized Module-Lattice Key-Encapsulation Mechanism (`ML-KEM-512/768/1024`) over $R_q = \mathbb{Z}_{3329}[X]/(X^{256}+1)$ using NTT arithmetic and FO CCA2 security.
+121. **Fujisaki–Okamoto (`FO`) Transform & Implicit Rejection:** Cryptographic wrapper re-encrypting candidate plaintexts inside decapsulation using constant-time equality (`compare_digest`), returning a secret-keyed pseudorandom value instead of oracle failure hints on tampered ciphertexts.
+122. **`ML-DSA` (`NIST FIPS 204`):** Primary lattice digital signature standard (`ML-DSA-44/65/87`) built via Fiat–Shamir with Aborts yielding compact signatures (`2,420–4,627 B`) and fast verification.
+123. **`SLH-DSA` (`NIST FIPS 205`):** Stateless hash-based digital signature standard (`SPHINCS+`) relying solely on hash collision/second-preimage resistance, sacrificing signature size (`7,856–49,856 B`) for minimal mathematical risk.
+124. **Hybrid Post-Quantum Key Exchange (`X25519MLKEM768`):** Combining classical ECDH and `ML-KEM-768` secrets through a domain-separated KDF combiner so confidentiality holds unless *both* algorithms break simultaneously.
+125. **Crypto-Agility & Cryptographic Bill of Materials (`CBOM`):** Designing protocol envelopes, policy APIs, and machine-readable inventories separating application logic cleanly from algorithm choices for rapid zero-downtime key/cipher transitions without enabling downgrade attacks.
+
+---
+
 ## Precision Contrasts: Commonly Confused Pairs
 
 | Term A | Term B | Exact Operational Distinction |
@@ -174,3 +197,7 @@ Precise vocabulary prevents sloppy thinking. Below are **107 operational definit
 | **Process Supervision** | **Outcome RL** | **Outcome RL** rewards only terminal success (inviting hidden shortcuts/unfaithful CoT); **process supervision** scores intermediate steps (risking style gaming if steps aren't causally grounded). |
 | **Safety Case** | **Benchmark Suite** | A **benchmark suite** produces isolated numbers; a **safety case** integrates evals, control bounds, security guarantees, and explicit defeaters into a unified deployment justification. |
 | **Corrigibility** | **Refusal Training** | **Refusal training** teaches static boundaries against bad requests; **corrigibility** addresses whether an arbitrary optimizer cooperates with shutdown, correction, and value updates without resisting oversight. |
+| **`ML-KEM` (`FIPS 203`)** | **`ML-DSA` (`FIPS 204`)** | **`ML-KEM`** performs *key encapsulation* (confidentiality / TLS key exchange against HNDL); **`ML-DSA`** produces *digital signatures* (authentication, integrity, certificates, MBOMs). |
+| **`ML-DSA` (Lattice)** | **`SLH-DSA` (Hash-Based)** | **`ML-DSA`** relies on structured module lattices (`2.4–4.6 KB` sigs, fast signing); **`SLH-DSA`** relies *strictly* on symmetric hash preimages (`7.8–49.8 KB` sigs, stateless conservative root fallback). |
+| **Shor's Algorithm** | **Grover's Algorithm** | **Shor** breaks RSA/ECC/ECDH *exponentially* to polynomial time (fatal replacement required); **Grover** yields at most a *quadratic* $\sqrt{N}$ search speedup, leaving `AES-256` and `SHA-384/SHA3` safe. |
+| **Securing AI Systems** | **AI-Enabled Cyber Ops** | **Securing AI** locks down agent MCP tools, weights, TEEs, and credentials; **AI-Enabled Cyber Ops** models how autonomous systems shift offensive vs. defensive software vulnerability equilibria. |

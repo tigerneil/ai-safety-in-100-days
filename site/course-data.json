@@ -4,10 +4,11 @@
     "repoUrl": "https://github.com/tigerneil/ai-safety-in-100-days",
     "pagesUrl": "https://tigerneil.github.io/ai-safety-in-100-days/",
     "totalDays": 100,
+    "totalBonusLessons": 10,
     "totalPhases": 10,
-    "totalWords": 150715,
-    "totalLabs": 10,
-    "totalTests": 104,
+    "totalWords": 166835,
+    "totalLabs": 11,
+    "totalTests": 116,
     "pythonVersion": "3.12 stdlib only"
   },
   "goodhartData": {
@@ -1647,6 +1648,145 @@
       "thesis": "Finishing 100 days of technical study is a starting gun, not a trophy. The half-life of specific LLM guardrails and benchmark scores in frontier AI is measured in quarters; what compounds over years is your ability to decompose..."
     }
   ],
+  "specialModules": [
+    {
+      "id": "ai-cybersecurity-and-post-quantum",
+      "slug": "ai-cybersecurity-and-post-quantum",
+      "labSlug": "bonus_ai_cyber_pqc",
+      "title": "AI Cybersecurity & Post-Quantum Cryptography",
+      "question": "How do you secure autonomous MCP agents, SL1–SL5 model weights, and GPU TEEs while migrating cryptographic roots to FIPS 203/204/205 post-quantum standards?",
+      "overviewDoc": "modules/ai-cybersecurity-and-post-quantum/README.md",
+      "labDoc": "labs/bonus_ai_cyber_pqc/README.md",
+      "labTitle": "AI Cyber, LWE/ML-KEM & PQC Provenance Arena",
+      "labHighlight": "Implements Module-LWE + Fujisaki-Okamoto CCA2 implicit rejection, hybrid X25519+LWE combiner, hash-based Winternitz-Merkle MBOM signing, and Mosca HNDL risk analysis.",
+      "part1Title": "Part I · AI Cybersecurity & Hardened Infrastructure (M01–M05)",
+      "part2Title": "Part II · Post-Quantum Cryptography & Quantum-Safe AI (M06–M10)",
+      "cliCommand": "python3 -m labs.bonus_ai_cyber_pqc",
+      "labTests": 12,
+      "lessons": [
+        {
+          "number": 1,
+          "code": "M01",
+          "part": 1,
+          "title": "The AI Cybersecurity Threat Landscape — Autonomous Kill Chains, OWASP Agentic Top 10 & Model Targets",
+          "doc": "modules/ai-cybersecurity-and-post-quantum/lesson-01-ai-cyber-threat-landscape.md",
+          "wordCount": 1539,
+          "estimatedTime": "60–90 min",
+          "tracks": "AI Cyber & PQC, Security / Control",
+          "prerequisites": "[Module Overview](./README.md), [Phase 5 Overview](../../curriculum/phase-05-adversarial-robustness-and-agent-security/README.md)",
+          "thesis": "Most teams conflate two completely distinct security problems under the vague label of \"AI security\": protecting AI systems themselves against prompt injection, weight theft, and tool abuse versus containing AI-enabled cyber..."
+        },
+        {
+          "number": 2,
+          "code": "M02",
+          "part": 1,
+          "title": "Securing MCP, Tool Protocols, Memory Stores & Multi-Agent Identity",
+          "doc": "modules/ai-cybersecurity-and-post-quantum/lesson-02-securing-mcp-tools-and-agent-protocols.md",
+          "wordCount": 1512,
+          "estimatedTime": "60–90 min",
+          "tracks": "AI Cyber & PQC, Security / Control",
+          "prerequisites": "[Module 1](./lesson-01-ai-cyber-threat-landscape.md), [Day 45](../../curriculum/phase-05-adversarial-robustness-and-agent-security/day-045.md)",
+          "thesis": "Standardizing agent-to-tool integration via Model Context Protocol (MCP) and Agent-to-Agent (A2A) connectors solved developer interoperability while accidentally turning tool metadata and OAuth connectors into high-leverage..."
+        },
+        {
+          "number": 3,
+          "code": "M03",
+          "part": 1,
+          "title": "Model-Weight Exfiltration Defense (SL1–SL5), Confidential GPU Compute (TEEs) & ML Provenance",
+          "doc": "modules/ai-cybersecurity-and-post-quantum/lesson-03-model-weight-security-and-confidential-ai.md",
+          "wordCount": 1504,
+          "estimatedTime": "60–90 min",
+          "tracks": "AI Cyber & PQC, Governance",
+          "prerequisites": "[Module 1](./lesson-01-ai-cyber-threat-landscape.md), [Day 48](../../curriculum/phase-05-adversarial-robustness-and-agent-security/day-048.md), [Day 88](../../curriculum/phase-09-futuristic-alignment-and-automated-research/day-088.md)",
+          "thesis": "Behavioral safety alignments, API usage filters, and server-side AI Control monitors all vanish instantly if an adversary copies raw frontier model weights onto unmanaged hardware. Unlike safeguarding a 50 KB private signing key..."
+        },
+        {
+          "number": 4,
+          "code": "M04",
+          "part": 1,
+          "title": "Autonomous Cyber Defense — Cyber Reasoning Systems, Verified Patching & Purple-Team Telemetry",
+          "doc": "modules/ai-cybersecurity-and-post-quantum/lesson-04-autonomous-cyber-defense-and-soc-engineering.md",
+          "wordCount": 1461,
+          "estimatedTime": "60–90 min",
+          "tracks": "AI Cyber & PQC, Security / Control",
+          "prerequisites": "[Module 1](./lesson-01-ai-cyber-threat-landscape.md), [Day 74](../../curriculum/phase-08-multi-agent-and-societal-resilience/day-074.md)",
+          "thesis": "Deploying autonomous defensive AI agents that merely \"ask an LLM to review code\" or \"summarize SIEM alerts\" consistently makes security teams slower and more vulnerable: ungrounded LLMs flood engineers with >80% false-positive..."
+        },
+        {
+          "number": 5,
+          "code": "M05",
+          "part": 1,
+          "title": "AI-Assisted Cryptanalysis, Deep-Learning Side-Channel Attacks & Constant-Time Hardening",
+          "doc": "modules/ai-cybersecurity-and-post-quantum/lesson-05-ai-cryptanalysis-and-side-channel-attacks.md",
+          "wordCount": 1687,
+          "estimatedTime": "60–90 min",
+          "tracks": "AI Cyber & PQC, Research",
+          "prerequisites": "[Module 4](./lesson-04-autonomous-cyber-defense-and-soc-engineering.md), [Glossary](../../guides/GLOSSARY.md)",
+          "thesis": "Can deep neural networks break modern AES-256 or ML-KEM mathematics just by training gradient descent over (plaintext, ciphertext) pairs? No—and believing that myth reflects a fundamental misunderstanding of pseudo-randomness and..."
+        },
+        {
+          "number": 6,
+          "code": "M06",
+          "part": 2,
+          "title": "Quantum Threat Models for AI Systems — Shor, Grover, Mosca's Theorem & Harvest-Now-Decrypt-Later",
+          "doc": "modules/ai-cybersecurity-and-post-quantum/lesson-06-quantum-threat-models-shor-grover-hndl.md",
+          "wordCount": 1727,
+          "estimatedTime": "60–90 min",
+          "tracks": "AI Cyber & PQC, Governance",
+          "prerequisites": "[Module 3](./lesson-03-model-weight-security-and-confidential-ai.md), [Module 5](./lesson-05-ai-cryptanalysis-and-side-channel-attacks.md)",
+          "thesis": "Two costly misconceptions paralyze AI infrastructure security teams regarding quantum computing: either teams ignore quantum risk completely until hardware labs build a fault-tolerant quantum computer, or they panic and waste..."
+        },
+        {
+          "number": 7,
+          "code": "M07",
+          "part": 2,
+          "title": "Lattice Cryptography & ML-KEM (NIST FIPS 203) — Module-LWE, NTT, Fujisaki–Okamoto & Failure Modes",
+          "doc": "modules/ai-cybersecurity-and-post-quantum/lesson-07-lattice-cryptography-and-ml-kem-fips-203.md",
+          "wordCount": 1698,
+          "estimatedTime": "60–90 min",
+          "tracks": "AI Cyber & PQC, Security / Control",
+          "prerequisites": "[Module 6](./lesson-06-quantum-threat-models-shor-grover-hndl.md), [Module 5](./lesson-05-ai-cryptanalysis-and-side-channel-attacks.md)",
+          "thesis": "If ML-KEM (FIPS 203, standardized from CRYSTALS-Kyber) looks superficially mysterious because it runs over 256-degree polynomial lattices modulo $q = 3329$, its underlying security intuition can be grasped completely in five..."
+        },
+        {
+          "number": 8,
+          "code": "M08",
+          "part": 2,
+          "title": "Post-Quantum Signatures (FIPS 204 ML-DSA & FIPS 205 SLH-DSA) — Quantum-Safe Model Signing, C2PA & Firmware Roots",
+          "doc": "modules/ai-cybersecurity-and-post-quantum/lesson-08-post-quantum-signatures-ml-dsa-slh-dsa-provenance.md",
+          "wordCount": 1834,
+          "estimatedTime": "60–90 min",
+          "tracks": "AI Cyber & PQC, Governance",
+          "prerequisites": "[Module 7](./lesson-07-lattice-cryptography-and-ml-kem-fips-203.md), [Module 3](./lesson-03-model-weight-security-and-confidential-ai.md)",
+          "thesis": "Unlike key exchange—where Harvest-Now-Decrypt-Later already exposes today's confidential secrets—digital signatures do not retro-break once verified prior to CRQC availability. Yet signatures sit at the longest-lived..."
+        },
+        {
+          "number": 9,
+          "code": "M09",
+          "part": 2,
+          "title": "Post-Quantum Migration Engineering — NIST IR 8547, CNSA 2.0, X25519MLKEM768 Hybrid TLS & Crypto-Agility",
+          "doc": "modules/ai-cybersecurity-and-post-quantum/lesson-09-pqc-migration-hybrid-tls-and-crypto-agility.md",
+          "wordCount": 1686,
+          "estimatedTime": "60–90 min",
+          "tracks": "AI Cyber & PQC, Governance",
+          "prerequisites": "[Module 6](./lesson-06-quantum-threat-models-shor-grover-hndl.md), [Module 7](./lesson-07-lattice-cryptography-and-ml-kem-fips-203.md), [Module 8](./lesson-08-post-quantum-signatures-ml-dsa-slh-dsa-provenance.md)",
+          "thesis": "Knowing the mathematics of ML-KEM and ML-DSA solves less than 20% of a real post-quantum transition. The remaining 80% is systems migration engineering: locating invisible legacy RSA/ECDH calls buried inside compiled GPU drivers..."
+        },
+        {
+          "number": 10,
+          "code": "M10",
+          "part": 2,
+          "title": "Special Module Capstone Lab — Pure-Python LWE/ML-KEM, Post-Quantum Merkle Provenance & HNDL/Cyber Risk Arena",
+          "doc": "modules/ai-cybersecurity-and-post-quantum/lesson-10-capstone-lab-ai-cyber-pqc-arena.md",
+          "wordCount": 1472,
+          "estimatedTime": "60–90 min",
+          "tracks": "AI Cyber & PQC, All Tracks",
+          "prerequisites": "[Modules 1–9](./README.md), [`labs/bonus_ai_cyber_pqc/README.md`](../../labs/bonus_ai_cyber_pqc/README.md)",
+          "thesis": "Cryptographic agility and AI cybersecurity become fragile abstraction slogans unless every engineer can trace the failure boundaries in runnable code. On Module 10, you execute, inspect, and stress-test labs/bonus_ai_cyber_pqc/—a..."
+        }
+      ]
+    }
+  ],
   "guides": [
     {
       "id": "day1",
@@ -1660,7 +1800,14 @@
       "title": "Complete 100-Day Syllabus",
       "doc": "SYLLABUS.md",
       "tag": "Master Index",
-      "description": "Full chronological map of all 100 daily titles, 10 capstone simulations, and five milestone checkpoints."
+      "description": "Full chronological map of all 100 daily titles, 10 special cyber/PQC modules, 11 simulation labs, and five milestone checkpoints."
+    },
+    {
+      "id": "cyber-pqc",
+      "title": "AI Cybersecurity & Post-Quantum Module",
+      "doc": "modules/ai-cybersecurity-and-post-quantum/README.md",
+      "tag": "Special Module · M01–M10",
+      "description": "10 technical extension lessons covering OWASP Agentic/MCP security, GPU TEEs, CRS defense, Shor/Grover HNDL threats, ML-KEM, ML-DSA, SLH-DSA, and NIST IR 8547."
     },
     {
       "id": "tracks",
@@ -1685,17 +1832,17 @@
     },
     {
       "id": "glossary",
-      "title": "Technical Glossary (107 Terms)",
+      "title": "Technical Glossary (125 Terms)",
       "doc": "guides/GLOSSARY.md",
       "tag": "Precision Reference",
-      "description": "107 operational definitions and 12 explicit contrast pairs separating commonly conflated alignment, security, and control concepts."
+      "description": "125 operational definitions and 16 explicit contrast pairs separating commonly conflated alignment, cybersecurity, PQC, and control concepts."
     },
     {
       "id": "labs",
       "title": "Pure-Python Labs Hub",
       "doc": "labs/README.md",
-      "tag": "10 Simulations",
-      "description": "Architecture overview, CLI commands, and optional PyTorch/TransformerLens/Inspect extension paths for all 10 labs."
+      "tag": "11 Simulations",
+      "description": "Architecture overview, CLI commands, and optional PyTorch/TransformerLens/Inspect extension paths for all 11 pure-Python labs."
     }
   ],
   "tracks": [
@@ -1750,12 +1897,14 @@
         "Phase 5: Adversarial Robustness & Agentic Security (Days 41–50)",
         "Phase 6: AI Control & Anti-Scheming (Days 51–60)",
         "Phase 7: Red-Teaming & Telemetry — Days 62, 63, 65, 66, 68",
-        "Phase 8: Steganography & Cyber Equilibrium — Days 72, 74, 79"
+        "Phase 8: Steganography & Cyber Equilibrium — Days 72, 74, 79",
+        "Special Module: AI Cybersecurity & PQC — Modules 1–10"
       ],
       "flagshipLabs": [
         "phase_05_agent_security",
         "phase_06_ai_control",
-        "phase_08_multi_agent"
+        "phase_08_multi_agent",
+        "bonus_ai_cyber_pqc"
       ],
       "proofOfWork": "A capability-isolated tool execution harness blocking indirect prompt injection plus a red-team/blue-team control protocol evaluation for autonomous coding agents."
     },
@@ -1779,6 +1928,26 @@
         "phase_10_safety_cases"
       ],
       "proofOfWork": "An auditable Claims-Arguments-Evidence safety case for a frontier autonomous agent paired with concrete defeater conditions and RSP trigger thresholds."
+    },
+    {
+      "id": "cyber-pqc",
+      "shortLabel": "AI Cyber & PQC",
+      "title": "Infrastructure & AppSec → AI Cybersecurity & Post-Quantum Architect",
+      "targetRoles": "AI infrastructure security architect, SL4–SL5 weight custodian & GPU TEE engineer, MCP protocol AppSec lead, post-quantum cryptography migration engineer.",
+      "deepPhases": [
+        "Special Module Part I: AI Cybersecurity, MCP, SL4–5 & CRS (Modules 1–5)",
+        "Special Module Part II: Shor/HNDL, ML-KEM, ML-DSA & Migration (Modules 6–10)",
+        "Phase 5: Agentic Security & Supply Chain — Days 43–50",
+        "Phase 6: AI Control Containment — Days 51–55, 60",
+        "Phase 8 & 9: Cyber Equilibrium & Hardware Roots — Days 72, 74, 88",
+        "Phase 10: Safety Cases & Security Gates — Days 91, 93, 98, 100"
+      ],
+      "flagshipLabs": [
+        "bonus_ai_cyber_pqc",
+        "phase_05_agent_security",
+        "phase_10_safety_cases"
+      ],
+      "proofOfWork": "An X25519MLKEM768 hybrid TLS + ML-DSA-87 MBOM/MCP gateway manifest paired with a Mosca HNDL migration risk ledger under NIST IR 8547 and CNSA 2.0."
     }
   ]
 }

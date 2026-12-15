@@ -48,6 +48,14 @@ REQUIRED_UI_KEYS: tuple[str, ...] = (
     "readerNavGlossary",
     "readerNavLabs",
     "readerNotice",
+    "specialModuleBadge",
+    "specialModuleOverview",
+    "specialModuleLabLabel",
+    "sidebarSpecialModules",
+    "sidebarModuleOverview",
+    "sidebarBonusLabReadme",
+    "prevModule",
+    "nextModule",
 )
 
 
@@ -229,10 +237,66 @@ def validate_i18n(repo_root: Path) -> list[str]:
         ("zh/index.html", 'src="../site/safety-maps.js"'),
         ("reader.html", 'id="reader-orgs"'),
         ("reader.html", 'src="./site/orgs.js"'),
+        ("index.html", 'id="special-module"'),
+        ("index.html", 'id="special-module-card"'),
+        ("zh/index.html", 'id="special-module"'),
+        ("zh/index.html", 'id="special-module-card"'),
     ):
         html_path = repo_root / html_name
         if html_path.is_file() and marker not in html_path.read_text(encoding="utf-8"):
             errors.append(f"{html_name} missing expected reference: {marker}")
+
+    bonus_lab_dir = repo_root / "labs" / "bonus_ai_cyber_pqc"
+    for req_file in ("__init__.py", "sim.py", "test_lab.py", "README.md"):
+        if not (bonus_lab_dir / req_file).is_file():
+            errors.append(f"Missing bonus lab file: labs/bonus_ai_cyber_pqc/{req_file}")
+
+    special_mods = course_data.get("specialModules", [])
+    special_zh = zh_data.get("specialModules", {})
+    if not isinstance(special_mods, list) or not special_mods:
+        errors.append("Missing or empty specialModules in course-data.json")
+    elif not isinstance(special_zh, dict):
+        errors.append("Missing specialModules section in i18n-zh.json")
+    else:
+        for mod in special_mods:
+            mid = mod["id"]
+            entry = special_zh.get(mid)
+            if not isinstance(entry, dict):
+                errors.append(f"Missing specialModules[{mid}] in i18n-zh.json")
+                continue
+            for field in (
+                "title",
+                "question",
+                "labTitle",
+                "labHighlight",
+                "part1Title",
+                "part2Title",
+            ):
+                val = entry.get(field, "")
+                if not isinstance(val, str) or not CJK_RE.search(val):
+                    errors.append(f"specialModules[{mid}].{field} missing CJK text")
+                elif FORBIDDEN_RE.search(val):
+                    errors.append(f"specialModules[{mid}].{field} contains placeholder")
+            les_zh = entry.get("lessons", {})
+            if not isinstance(les_zh, dict):
+                errors.append(f"specialModules[{mid}].lessons missing in i18n-zh.json")
+                continue
+            for les in mod.get("lessons", []):
+                lkey = str(les["number"])
+                lentry = les_zh.get(lkey)
+                if not isinstance(lentry, dict):
+                    errors.append(f"Missing specialModules[{mid}].lessons[{lkey}]")
+                    continue
+                for field in ("title", "thesis"):
+                    val = lentry.get(field, "")
+                    if not isinstance(val, str) or not CJK_RE.search(val):
+                        errors.append(
+                            f"specialModules[{mid}].lessons[{lkey}].{field} missing CJK text"
+                        )
+                    elif FORBIDDEN_RE.search(val):
+                        errors.append(
+                            f"specialModules[{mid}].lessons[{lkey}].{field} has placeholder"
+                        )
 
     safety_maps_path = repo_root / "site" / "safety-maps.js"
     if not safety_maps_path.is_file():
@@ -275,7 +339,10 @@ def main() -> int:
             print(f"  - {err}")
         return 1
 
-    print("Chinese site verification PASSED: 10/10 phases, 100/100 days, 7/7 guides, 4/4 tracks, /zh/index.html OK.")
+    print(
+        "Chinese site verification PASSED: 10/10 phases, 100/100 days, "
+        "10/10 bonus lessons, 8/8 guides, 5/5 tracks, /zh/index.html OK."
+    )
     return 0
 
 

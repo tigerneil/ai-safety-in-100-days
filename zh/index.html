@@ -96,15 +96,15 @@
               <span class="metric-label">天硬核课程与 45 分钟实战演练</span>
             </div>
             <div class="metric-item">
-              <span class="metric-value tabular" id="stat-words">150.7k</span>
+              <span class="metric-value tabular" id="stat-words">166.8k</span>
               <span class="metric-label">英文原版技术正文总词数</span>
             </div>
             <div class="metric-item">
-              <span class="metric-value tabular" id="stat-labs">10</span>
+              <span class="metric-value tabular" id="stat-labs">11</span>
               <span class="metric-label">项纯 Python 3.12 标准库实验</span>
             </div>
             <div class="metric-item">
-              <span class="metric-value tabular" id="stat-tests">104</span>
+              <span class="metric-value tabular" id="stat-tests">116</span>
               <span class="metric-label">条确定性 pytest 单元测试</span>
             </div>
           </div>
@@ -306,14 +306,33 @@
       </div>
     </section>
 
+    <section class="section" id="special-module" aria-labelledby="special-module-title">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <p class="section-kicker">前沿专题扩展 · 10 篇技术课节 + 专题仿真实验</p>
+            <h2 class="section-title" id="special-module-title">AI 网络安全与后量子密码学</h2>
+            <p class="section-subtitle">
+              系统覆盖智能体协议（MCP）加固、模型权重机密计算、自主 SOC 攻防，以及 Shor/Grover 量子威胁、NIST FIPS 203/204/205 格密码与混合加密敏捷迁移。
+            </p>
+          </div>
+          <a class="btn-secondary" href="../reader.html?doc=modules/ai-cybersecurity-and-post-quantum/README.md&lang=zh">进入专题总览 →</a>
+        </div>
+
+        <div id="special-module-card" aria-live="polite">
+          <p class="empty-state">正在加载 AI 网络安全与后量子密码专题...</p>
+        </div>
+      </div>
+    </section>
+
     <section class="section" id="labs">
       <div class="container">
         <div class="section-header">
           <div>
-            <p class="section-kicker">10 项阶段实战实验 · 仅依赖 Python 3.12 标准库</p>
+            <p class="section-kicker">11 项实证仿真实验（10 阶段核心 + 1 项安全与后量子专题） · 仅依赖 Python 3.12 标准库</p>
             <h2 class="section-title">实证仿真实验套件</h2>
             <p class="section-subtitle">
-              每逢第 10 天都将抽象理论落为可运行代码。所有实验均可在纯 Python 3.12 环境下两秒内跑完，并附带可复现的 <code>pytest</code> 不变量检查。
+              10 项阶段压轴实验与 1 项 AI 网络安全及后量子密码专题实验将抽象理论落为可运行代码。全部实验在纯 Python 3.12 环境下两秒内完成，附带可复现的 <code>pytest</code> 不变量检查。
             </p>
           </div>
           <a class="btn-secondary" href="../reader.html?doc=labs/README.md&lang=zh">进入实验中心 →</a>
@@ -384,25 +403,26 @@
             <pre class="terminal-pre" id="quickstart-code">git clone https://github.com/tigerneil/ai-safety-in-100-days.git
 cd ai-safety-in-100-days
 
-# 1. 校验全部 100 篇课节、1,192 条链接与纯标准库导入
+# 1. 校验 100 篇核心课节 + 10 篇专题课节、1,338 条链接与纯标准库导入
 python3 scripts/verify_course.py
 
-# 2. 运行全部 10 项实验共 104 条确定性 pytest 测试
+# 2. 运行全部 11 项实验共 116 条确定性 pytest 测试
 pytest -q
 
-# 3. 直接运行任意阶段实战仿真
+# 3. 直接运行任意阶段实战仿真或安全与后量子竞技场
 python3 -m labs.phase_01_goodhart
 python3 -m labs.phase_06_ai_control
-python3 -m labs.phase_10_safety_cases</pre>
+python3 -m labs.phase_10_safety_cases
+python3 -m labs.bonus_ai_cyber_pqc</pre>
           </div>
 
           <aside class="telemetry-box">
             <h3 class="figure-caption-title">仓库自动化验证门禁</h3>
             <ul class="telemetry-list">
-              <li><span class="telemetry-key">课程完整度</span><span class="telemetry-val tabular">100 / 100 天</span></li>
-              <li><span class="telemetry-key">相对 Markdown 链接</span><span class="telemetry-val tabular">1,192 / 1,192 有效</span></li>
+              <li><span class="telemetry-key">课程 + 专题课节总数</span><span class="telemetry-val tabular">100 + 10 课</span></li>
+              <li><span class="telemetry-key">相对 Markdown 链接</span><span class="telemetry-val tabular">1,338 / 1,338 有效</span></li>
               <li><span class="telemetry-key">实验外部运行时依赖</span><span class="telemetry-val tabular">0 外部依赖 (stdlib)</span></li>
-              <li><span class="telemetry-key">实验测试套件 (pytest)</span><span class="telemetry-val tabular" id="telemetry-tests">104 / 104 通过</span></li>
+              <li><span class="telemetry-key">实验测试套件 (pytest)</span><span class="telemetry-val tabular" id="telemetry-tests">116 / 116 通过</span></li>
               <li><span class="telemetry-key">2020 原始提交保留</span><span class="telemetry-val tabular">Day1.md (2020)</span></li>
             </ul>
           </aside>

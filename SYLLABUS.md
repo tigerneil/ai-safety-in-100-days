@@ -183,3 +183,20 @@ Every day requires **60–90 minutes** (concept mechanics, 2026–2035 horizon a
 100. [Day 100: Day 100 & Beyond — Your 12-Month Action Plan, Research Agenda, and Live Safety Case Lab](curriculum/phase-10-safety-cases-governance-and-capstone/day-100.md)
 
 > **Milestone Checkpoint 5 (Day 100):** You have shipped a complete, stress-tested Claims-Arguments-Evidence safety case for a frontier autonomous coding agent, ran all 10 simulation labs, and locked in a concrete 12-month research or engineering execution plan.
+
+---
+
+## Special Extension Module: AI Cybersecurity & Post-Quantum Cryptography (Modules 1–10)
+
+- **Overview:** [AI Cybersecurity & PQC Module Overview](modules/ai-cybersecurity-and-post-quantum/README.md) | **Bonus Lab:** [Bonus Lab — AI Cyber & Post-Quantum Arena](labs/bonus_ai_cyber_pqc/README.md)
+
+1. [Module 1: The AI Cybersecurity Threat Landscape — Autonomous Kill Chains, OWASP Agentic Top 10 & Model Targets](modules/ai-cybersecurity-and-post-quantum/lesson-01-ai-cyber-threat-landscape.md)
+2. [Module 2: Securing MCP, Tool Protocols, Memory Stores & Multi-Agent Identity](modules/ai-cybersecurity-and-post-quantum/lesson-02-securing-mcp-tools-and-agent-protocols.md)
+3. [Module 3: Model-Weight Exfiltration Defense (SL1–SL5), Confidential GPU Compute (TEEs) & ML Provenance](modules/ai-cybersecurity-and-post-quantum/lesson-03-model-weight-security-and-confidential-ai.md)
+4. [Module 4: Autonomous Cyber Defense — Cyber Reasoning Systems, Verified Patching & Purple-Team Telemetry](modules/ai-cybersecurity-and-post-quantum/lesson-04-autonomous-cyber-defense-and-soc-engineering.md)
+5. [Module 5: AI-Assisted Cryptanalysis, Deep-Learning Side-Channel Attacks & Constant-Time Hardening](modules/ai-cybersecurity-and-post-quantum/lesson-05-ai-cryptanalysis-and-side-channel-attacks.md)
+6. [Module 6: Quantum Threat Models for AI Systems — Shor, Grover, Mosca's Theorem & Harvest-Now-Decrypt-Later](modules/ai-cybersecurity-and-post-quantum/lesson-06-quantum-threat-models-shor-grover-hndl.md)
+7. [Module 7: Lattice Cryptography & ML-KEM (NIST FIPS 203) — Module-LWE, NTT, Fujisaki–Okamoto & Failure Modes](modules/ai-cybersecurity-and-post-quantum/lesson-07-lattice-cryptography-and-ml-kem-fips-203.md)
+8. [Module 8: Post-Quantum Signatures (FIPS 204 ML-DSA & FIPS 205 SLH-DSA) — Quantum-Safe Model Signing, C2PA & Firmware Roots](modules/ai-cybersecurity-and-post-quantum/lesson-08-post-quantum-signatures-ml-dsa-slh-dsa-provenance.md)
+9. [Module 9: Post-Quantum Migration Engineering — NIST IR 8547, CNSA 2.0, X25519MLKEM768 Hybrid TLS & Crypto-Agility](modules/ai-cybersecurity-and-post-quantum/lesson-09-pqc-migration-hybrid-tls-and-crypto-agility.md)
+10. [Module 10: Special Module Capstone Lab — Pure-Python LWE/ML-KEM, Post-Quantum Merkle Provenance & HNDL/Cyber Risk Arena](modules/ai-cybersecurity-and-post-quantum/lesson-10-capstone-lab-ai-cyber-pqc-arena.md)

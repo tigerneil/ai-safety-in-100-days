@@ -2,11 +2,11 @@
 
 > **Navigation:** [Course Home](../README.md) | [Complete Syllabus](../SYLLABUS.md) | [Research Taste](RESEARCH_TASTE.md) | [Action Plans](ACTION_PLANS.md) | [Glossary](GLOSSARY.md) | [Labs Hub](../labs/README.md)
 
-A 100-day curriculum works only if the cadence fits your background and target role. Everyone should read **Phase 1 (Days 1–10)** and **Phase 10 (Days 91–100)** end-to-end; in between, use one of the four role tracks below to decide where to go deep (code + proofs + extensions) versus where to build working literacy.
+A 100-day curriculum works only if the cadence fits your background and target role. Everyone should read **Phase 1 (Days 1–10)** and **Phase 10 (Days 91–100)** end-to-end; in between, use one of the five role tracks below to decide where to go deep (code + proofs + extensions) versus where to build working literacy.
 
 ---
 
-## Four Role-Based Tracks
+## Five Role-Based Tracks
 
 ### Track 1: ML Engineer → AI Safety & Post-Training Engineer
 
@@ -52,8 +52,9 @@ A 100-day curriculum works only if the cadence fits your background and target r
   - [Phase 6: AI Control & Anti-Scheming](../curriculum/phase-06-ai-control-and-anti-scheming/README.md) (Days 51–60 — full priority)
   - [Phase 7: Evaluations & Elicitation](../curriculum/phase-07-evaluations-red-teaming-and-elicitation/README.md) (Days 62, 63, 65, 66, 68, 70)
   - [Phase 8: Multi-Agent & Societal Resilience](../curriculum/phase-08-multi-agent-and-societal-resilience/README.md) (Days 72, 74, 79, 80)
+  - [Special Extension: AI Cybersecurity & PQC](../modules/ai-cybersecurity-and-post-quantum/README.md) (`M01–M10` — optional full specialization)
 - **Working-Literacy Phases:** Phases 3, 4, 9.
-- **Flagship Labs to Extend:** [`phase_05_agent_security`](../labs/phase_05_agent_security/README.md), [`phase_06_ai_control`](../labs/phase_06_ai_control/README.md), [`phase_08_multi_agent`](../labs/phase_08_multi_agent/README.md).
+- **Flagship Labs to Extend:** [`phase_05_agent_security`](../labs/phase_05_agent_security/README.md), [`phase_06_ai_control`](../labs/phase_06_ai_control/README.md), [`phase_08_multi_agent`](../labs/phase_08_multi_agent/README.md), [`bonus_ai_cyber_pqc`](../labs/bonus_ai_cyber_pqc/README.md).
 - **Signature Proof-of-Work:** A capability-isolated tool execution harness blocking indirect prompt injection plus a red-team/blue-team control protocol evaluation for autonomous coding agents.
 
 ---
@@ -73,6 +74,23 @@ A 100-day curriculum works only if the cadence fits your background and target r
 - **Working-Literacy Phases:** Phases 2, 3, 5 (focus on conceptual takeaways and running the lab CLIs to see failure curves firsthand).
 - **Flagship Labs to Extend:** [`phase_06_ai_control`](../labs/phase_06_ai_control/README.md), [`phase_07_evals_sandbagging`](../labs/phase_07_evals_sandbagging/README.md), [`phase_10_safety_cases`](../labs/phase_10_safety_cases/README.md).
 - **Signature Proof-of-Work:** An auditable Claims-Arguments-Evidence safety case for a frontier autonomous agent paired with concrete defeater conditions and RSP trigger thresholds.
+
+---
+
+### Track 5: Security / Infrastructure Architect → AI Cybersecurity & Post-Quantum Engineer
+
+**Target roles:** AI infrastructure security architect, confidential GPU / SL4–SL5 weight custodian, MCP/agent AppSec engineer, post-quantum cryptography (PQC) migration lead.
+
+- **Deep-Dive Phases & Special Module:**
+  - [Special Extension: AI Cybersecurity & Post-Quantum Cryptography](../modules/ai-cybersecurity-and-post-quantum/README.md) (`Modules 1–10` — primary focus)
+  - [Phase 5: Adversarial Robustness & Agentic Security](../curriculum/phase-05-adversarial-robustness-and-agent-security/README.md) (Days 43–50 — MCP, CaMeL isolation & weights supply chain)
+  - [Phase 6: AI Control & Anti-Scheming](../curriculum/phase-06-ai-control-and-anti-scheming/README.md) (Days 51–55, 60 — autonomous coding containment)
+  - [Phase 8: Multi-Agent & Societal Resilience](../curriculum/phase-08-multi-agent-and-societal-resilience/README.md) (Days 72, 74, 76 — AI cyber equilibrium & provenance)
+  - [Phase 9: Hardware Governance & Crypto Proofs](../curriculum/phase-09-futuristic-alignment-and-automated-research/README.md) (Days 83, 88 — FlexHEG hardware roots)
+  - [Phase 10: Safety Cases & Security Gates](../curriculum/phase-10-safety-cases-governance-and-capstone/README.md) (Days 91, 93, 98, 100 — embedding HNDL/MBOM defeaters)
+- **Working-Literacy Phases:** Phases 1, 7 (Goodhart proxy failure and cyber capability elicitation benchmarks).
+- **Flagship Labs to Extend:** [`bonus_ai_cyber_pqc`](../labs/bonus_ai_cyber_pqc/README.md), [`phase_05_agent_security`](../labs/phase_05_agent_security/README.md), [`phase_10_safety_cases`](../labs/phase_10_safety_cases/README.md).
+- **Signature Proof-of-Work:** An `X25519MLKEM768` hybrid TLS + `ML-DSA-87` signed MBOM/MCP gateway manifest paired with a Mosca HNDL asset risk ledger under `NIST IR 8547` / `CNSA 2.0`.
 
 ---
 

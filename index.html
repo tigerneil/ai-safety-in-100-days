@@ -98,15 +98,15 @@
               <span class="metric-label">Daily lessons with 45-min drills</span>
             </div>
             <div class="metric-item">
-              <span class="metric-value tabular" id="stat-words">150.7k</span>
+              <span class="metric-value tabular" id="stat-words">166.8k</span>
               <span class="metric-label">Words of technical depth</span>
             </div>
             <div class="metric-item">
-              <span class="metric-value tabular" id="stat-labs">10</span>
+              <span class="metric-value tabular" id="stat-labs">11</span>
               <span class="metric-label">Pure Python 3.12 stdlib labs</span>
             </div>
             <div class="metric-item">
-              <span class="metric-value tabular" id="stat-tests">104</span>
+              <span class="metric-value tabular" id="stat-tests">116</span>
               <span class="metric-label">Deterministic pytest checks</span>
             </div>
           </div>
@@ -315,15 +315,33 @@
       </div>
     </section>
 
+    <section class="section" id="special-module" aria-labelledby="special-module-title">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <p class="section-kicker">Special Extension Module · 10 Technical Lessons + Bonus Lab</p>
+            <h2 class="section-title" id="special-module-title">AI Cybersecurity &amp; Post-Quantum Cryptography</h2>
+            <p class="section-subtitle">
+              Securing agentic protocols (MCP), model weights, confidential AI hardware, and autonomous SOCs alongside Shor/Grover threat models, NIST FIPS 203/204/205 lattice &amp; hash signatures, and hybrid crypto-agile migration.
+            </p>
+          </div>
+          <a class="btn-secondary" href="./reader.html?doc=modules/ai-cybersecurity-and-post-quantum/README.md">Open Module Hub →</a>
+        </div>
+
+        <div id="special-module-card" aria-live="polite">
+          <p class="empty-state">Loading AI Cybersecurity &amp; Post-Quantum module...</p>
+        </div>
+      </div>
+    </section>
+
     <section class="section" id="labs">
       <div class="container">
         <div class="section-header">
           <div>
-            <p class="section-kicker">10 Capstone Simulations · Python 3.12 Stdlib Only</p>
+            <p class="section-kicker">11 Simulation Labs (10 Core + Cyber &amp; PQC Bonus) · Python 3.12 Stdlib Only</p>
             <h2 class="section-title">Empirical Lab Suite</h2>
             <p class="section-subtitle">
-              Every 10th day turns theory into runnable code. Each lab executes in under two seconds on pure Python
-              3.12 stdlib with deterministic <code>pytest</code> invariants and zero external runtime packages.
+              Ten phase capstones plus the AI Cybersecurity &amp; Post-Quantum bonus lab turn theory into runnable code. Each lab executes in under two seconds on pure Python 3.12 stdlib with deterministic <code>pytest</code> invariants and zero external runtime packages.
             </p>
           </div>
           <a class="btn-secondary" href="./reader.html?doc=labs/README.md">Open Labs Hub →</a>
@@ -398,25 +416,26 @@
             <pre class="terminal-pre" id="quickstart-code">git clone https://github.com/tigerneil/ai-safety-in-100-days.git
 cd ai-safety-in-100-days
 
-# 1. Verify all 100 lessons, 1,192 links, and pure-stdlib imports
+# 1. Verify 100 core lessons, 10 bonus lessons, 1,338 links, and stdlib imports
 python3 scripts/verify_course.py
 
-# 2. Run all 104 deterministic tests across the 10 labs
+# 2. Run all 116 deterministic tests across all 11 simulation labs
 pytest -q
 
-# 3. Run any capstone simulation directly
+# 3. Run any phase capstone or Cyber/PQC arena simulation directly
 python3 -m labs.phase_01_goodhart
 python3 -m labs.phase_06_ai_control
-python3 -m labs.phase_10_safety_cases</pre>
+python3 -m labs.phase_10_safety_cases
+python3 -m labs.bonus_ai_cyber_pqc</pre>
           </div>
 
           <aside class="telemetry-box">
             <h3 class="figure-caption-title">Repository Verification Gate</h3>
             <ul class="telemetry-list">
-              <li><span class="telemetry-key">Curriculum completeness</span><span class="telemetry-val tabular">100 / 100 days</span></li>
-              <li><span class="telemetry-key">Relative markdown links</span><span class="telemetry-val tabular">1,192 / 1,192 valid</span></li>
+              <li><span class="telemetry-key">Curriculum + module lessons</span><span class="telemetry-val tabular">100 + 10 lessons</span></li>
+              <li><span class="telemetry-key">Relative markdown links</span><span class="telemetry-val tabular">1,338 / 1,338 valid</span></li>
               <li><span class="telemetry-key">Lab runtime dependencies</span><span class="telemetry-val tabular">0 external (stdlib)</span></li>
-              <li><span class="telemetry-key">Lab test suite (pytest)</span><span class="telemetry-val tabular" id="telemetry-tests">104 / 104 passing</span></li>
+              <li><span class="telemetry-key">Lab test suite (pytest)</span><span class="telemetry-val tabular" id="telemetry-tests">116 / 116 passing</span></li>
               <li><span class="telemetry-key">Origin commit preserved</span><span class="telemetry-val tabular">Day1.md (2020)</span></li>
             </ul>
           </aside>

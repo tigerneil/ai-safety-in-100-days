@@ -1283,6 +1283,192 @@ body.has-lightbox {
   font-size: 0.84rem;
 }
 
+.lab-entry.is-bonus {
+  border-left: 3px solid var(--pass);
+}
+
+.lab-entry.is-bonus .lab-phase-tag {
+  color: var(--pass);
+}
+
+/* ==========================================================================
+   Special Extension Module (AI Cybersecurity & Post-Quantum)
+   ========================================================================== */
+
+.special-module-card {
+  background: var(--surface-elevated);
+  border: 1px solid var(--rule);
+  border-top: 3px solid var(--pass);
+  border-radius: var(--radius-md);
+  box-shadow: var(--shadow-subtle);
+  overflow: hidden;
+}
+
+.special-module-head {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 1.25rem;
+  padding: 1.5rem 1.65rem 1.25rem;
+  border-bottom: 1px solid var(--rule);
+  background: var(--surface);
+}
+
+.special-module-meta {
+  flex: 1 1 420px;
+  min-width: 0;
+}
+
+.special-module-badge {
+  display: inline-flex;
+  align-items: center;
+  padding: 0.2rem 0.58rem;
+  border-radius: var(--radius-sm);
+  background: var(--pass-soft);
+  color: var(--pass);
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+.special-module-name {
+  margin: 0.55rem 0 0.35rem;
+  font-family: var(--font-serif);
+  font-size: 1.45rem;
+  font-weight: 600;
+  letter-spacing: -0.02em;
+  line-height: 1.25;
+  color: var(--ink);
+}
+
+.special-module-question {
+  margin: 0;
+  font-size: 0.93rem;
+  color: var(--ink-muted);
+  line-height: 1.55;
+  max-width: 66ch;
+}
+
+.special-module-actions {
+  flex: 0 1 340px;
+  display: flex;
+  flex-direction: column;
+  gap: 0.7rem;
+  min-width: 240px;
+}
+
+.special-module-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1rem;
+  font-size: 0.85rem;
+}
+
+.special-module-columns {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+.special-part {
+  padding: 1.35rem 1.65rem 1.5rem;
+  min-width: 0;
+}
+
+.special-part + .special-part {
+  border-left: 1px solid var(--rule);
+}
+
+.special-part-title {
+  margin: 0 0 0.9rem;
+  padding-bottom: 0.55rem;
+  border-bottom: 1px solid var(--rule);
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
+  font-weight: 600;
+  letter-spacing: 0.03em;
+  color: var(--ink-muted);
+  text-transform: uppercase;
+}
+
+.special-lesson-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.special-lesson-row {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  gap: 0.75rem;
+  align-items: start;
+  padding: 0.78rem 0.45rem;
+  border-bottom: 1px solid var(--rule);
+  transition: background-color 120ms ease;
+}
+
+.special-lesson-row:last-child {
+  border-bottom: 0;
+}
+
+.special-lesson-row:hover {
+  background: var(--surface);
+}
+
+.special-lesson-code {
+  display: inline-block;
+  margin-top: 0.12rem;
+  padding: 0.14rem 0.42rem;
+  border-radius: var(--radius-sm);
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.special-lesson-code.is-part1 {
+  background: var(--accent-soft);
+  color: var(--accent);
+}
+
+.special-lesson-code.is-part2 {
+  background: var(--pass-soft);
+  color: var(--pass);
+}
+
+.special-lesson-body {
+  min-width: 0;
+}
+
+.special-lesson-title {
+  font-weight: 600;
+  font-size: 0.94rem;
+  line-height: 1.4;
+  color: var(--ink);
+  transition: color 120ms ease;
+}
+
+.special-lesson-title:hover {
+  color: var(--accent);
+}
+
+.special-lesson-thesis {
+  margin: 0.24rem 0 0;
+  font-size: 0.84rem;
+  color: var(--ink-muted);
+  line-height: 1.5;
+}
+
+.special-lesson-words {
+  font-family: var(--font-mono);
+  font-size: 0.74rem;
+  color: var(--ink-muted);
+  white-space: nowrap;
+  padding-top: 0.16rem;
+}
+
 /* ==========================================================================
    Study Tracks & Guides
    ========================================================================== */
@@ -2548,8 +2734,13 @@ body.has-lightbox {
   }
   .labs-grid,
   .guides-ledger,
-  .orgs-grid {
+  .orgs-grid,
+  .special-module-columns {
     grid-template-columns: 1fr;
+  }
+  .special-part + .special-part {
+    border-left: 0;
+    border-top: 1px solid var(--rule);
   }
   .hero-metrics {
     grid-template-columns: repeat(2, minmax(0, 1fr));

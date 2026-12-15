@@ -37,6 +37,7 @@ python3 scripts/verify_course.py
 | **8** | [`phase_08_multi_agent`](phase_08_multi_agent/README.md) | `python3 -m labs.phase_08_multi_agent` | [Day 80](../curriculum/phase-08-multi-agent-and-societal-resilience/day-080.md) | Multi-agent pricing collusion, covert steganographic signaling, and paraphrase/audit defenses |
 | **9** | [`phase_09_auto_alignment`](phase_09_auto_alignment/README.md) | `python3 -m labs.phase_09_auto_alignment` | [Day 90](../curriculum/phase-09-futuristic-alignment-and-automated-research/day-090.md) | Automated safety R&D loop showing weak-verifier metric hacking vs. formal-invariant anti-Goodhart gating |
 | **10** | [`phase_10_safety_cases`](phase_10_safety_cases/README.md) | `python3 -m labs.phase_10_safety_cases` | [Day 100](../curriculum/phase-10-safety-cases-governance-and-capstone/day-100.md) | Auditable Claims-Arguments-Evidence safety case compiler, stale-evidence detection, and adversarial defeaters |
+| **Bonus** | [`bonus_ai_cyber_pqc`](bonus_ai_cyber_pqc/README.md) | `python3 -m labs.bonus_ai_cyber_pqc` | [Module 10](../modules/ai-cybersecurity-and-post-quantum/lesson-10-capstone-lab-ai-cyber-pqc-arena.md) | Module-LWE / FO-KEM CCA2 implicit rejection, Winternitz-Merkle MBOM signing, Mosca HNDL & cyber defense scaling |
 
 ---
 

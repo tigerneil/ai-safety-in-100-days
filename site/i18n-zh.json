@@ -58,7 +58,15 @@
     "readerNavTracks": "学习路径",
     "readerNavGlossary": "术语表",
     "readerNavLabs": "实验中心",
-    "readerNotice": "<strong>双语阅读说明：</strong>站点导航、100 天大纲摘要、学习路径与本地进度追踪已完整汉化；100 篇长篇课程正文（共 150,715 词）与实验文档目前保留英文原版，支持侧边栏双语筛选与数学公式渲染。",
+    "readerNotice": "<strong>双语阅读说明：</strong>站点导航、100 天大纲摘要、前沿专题扩展、学习路径与本地进度追踪已完整汉化；110 篇长篇课程正文与实验文档目前保留英文原版，支持侧边栏双语筛选与数学公式渲染。",
+    "specialModuleBadge": "前沿专题 · 10 课",
+    "specialModuleOverview": "专题总览",
+    "specialModuleLabLabel": "专题仿真实验",
+    "sidebarSpecialModules": "前沿专题扩展（M01–M10）",
+    "sidebarModuleOverview": "专题模块总览",
+    "sidebarBonusLabReadme": "AI 安全与后量子实验说明",
+    "prevModule": "← 上一节 · M{num}",
+    "nextModule": "下一节 · M{num} →",
     "loadErrorTitle": "无法加载文档",
     "returnDay1": "返回第 1 天",
     "goHome": "回到首页"
@@ -554,12 +562,17 @@
     "syllabus": {
       "title": "完整 100 天课程大纲",
       "tag": "总索引",
-      "description": "完整收录全部 100 天课节标题、10 项纯 Python 仿真实验与五大阶段里程碑校验清单。"
+      "description": "完整收录全部 100 天课节标题、10 节 AI 安全与后量子专题、11 项纯 Python 仿真实验与五大里程碑。"
+    },
+    "cyber-pqc": {
+      "title": "AI 网络安全与后量子密码专题",
+      "tag": "专题扩展 · M01–M10",
+      "description": "10 篇工程专题课：覆盖 OWASP 智能体与 MCP 安全、机密 GPU 计算、自主网络防御与 NIST 后量子标准迁移（FIPS 203/204/205）。"
     },
     "tracks": {
       "title": "学习路径与时间规划",
       "tag": "执行节奏",
-      "description": "面向四类目标岗位的深耕权重配置，提供 100 天每日 60–90 分钟、25 天冲刺与 20 周共读三种时间表。"
+      "description": "面向五类目标岗位的深耕权重配置，提供 100 天每日 60–90 分钟、25 天冲刺与 20 周共读三种时间表。"
     },
     "taste": {
       "title": "研究品味宣言",
@@ -572,14 +585,14 @@
       "description": "从零搭建个人实验作品集、交付开源评测与控制测试床，以及撰写达到 MATS 与前沿实验室水准的技术备忘录。"
     },
     "glossary": {
-      "title": "核心技术术语表（107 词）",
+      "title": "核心技术术语表（125 词）",
       "tag": "精确词典",
-      "description": "107 条可操作工程定义与 12 组高频易混概念对比（外/内对齐、越狱/注入、安全/控制、能力/倾向等）。"
+      "description": "125 条可操作工程定义与 16 组高频易混概念对比（涵盖对齐、智能体安全、AI 控制与后量子密码核心概念）。"
     },
     "labs": {
       "title": "纯 Python 仿真实验中心",
-      "tag": "10 项实战实验",
-      "description": "全部 10 个零依赖实验的运行指南、架构说明以及向 PyTorch、TransformerLens 与 Inspect 扩展的实战路径。"
+      "tag": "11 项实战实验",
+      "description": "全部 11 个零依赖实验的运行指南、架构说明以及向 PyTorch、TransformerLens 与 Inspect 扩展的实战路径。"
     }
   },
   "tracks": {
@@ -620,7 +633,8 @@
         "第 5 阶段：对抗鲁棒性与智能体安全（第 41–50 天）",
         "第 6 阶段：AI 控制与反密谋工程（第 51–60 天）",
         "第 7 阶段：红队攻防与遥测监控——第 62、63、65、66、68 天",
-        "第 8 阶段：隐写信道与网络攻防均衡——第 72、74、79 天"
+        "第 8 阶段：隐写信道与网络攻防均衡——第 72、74、79 天",
+        "前沿专题：AI 网络安全与后量子密码——M01–M10"
       ],
       "proofOfWork": "实现一套彻底阻断间接提示词注入的能力隔离工具执行引擎，并交付面向自主编码代理的红蓝对抗控制协议评测报告。"
     },
@@ -638,6 +652,72 @@
         "第 10 阶段：安全论证案例与前沿治理（第 91–100 天）"
       ],
       "proofOfWork": "为前沿自主智能体撰写一份可机审的 Claims-Arguments-Evidence 安全论证案例，并明确量化失效反驳条件与 RSP 触发阈值。"
+    },
+    "cyber-pqc": {
+      "shortLabel": "AI 网络安全与后量子",
+      "title": "安全与基础设施架构师 → AI 网络安全与后量子迁移工程师",
+      "targetRoles": "AI 基础设施安全架构师、SL4–SL5 权重保护与 GPU TEE 工程师、MCP 协议应用安全负责人、后量子密码（PQC）迁移工程负责人。",
+      "deepPhases": [
+        "专题第一部分：AI 网络安全、MCP 隔离、SL4–5 与自主防御（M01–M05）",
+        "专题第二部分：量子威胁、Module-LWE / ML-KEM、ML-DSA 与迁移工程（M06–M10）",
+        "第 5 阶段：智能体安全与模型供应链——第 43–50 天",
+        "第 6 阶段：自主编码智能体控制——第 51–55、60 天",
+        "第 8 与 9 阶段：网络攻防均衡与硬件安全根基——第 72、74、88 天",
+        "第 10 阶段：安全论证门禁——第 91、93、98、100 天"
+      ],
+      "proofOfWork": "构建基于 X25519MLKEM768 混合 TLS 与 ML-DSA-87 签名的 MBOM / MCP 工具网关清单，并输出符合 NIST IR 8547 与 CNSA 2.0 的 Mosca HNDL 资产风险账本。"
+    }
+  },
+  "specialModules": {
+    "ai-cybersecurity-and-post-quantum": {
+      "title": "AI 网络安全与后量子密码（PQC）前沿专题",
+      "question": "如何抵御面向智能体、MCP 工具与 GPU 集群的新型网络攻击，并抢在 HNDL 与量子计算机就绪前完成 FIPS 203/204/205 后量子根基迁移？",
+      "labTitle": "AI 网络安全、LWE/ML-KEM 与后量子溯源仿真实验",
+      "labHighlight": "纯 Python 实现 Module-LWE 与藤崎-冈本（FO）隐式拒绝 CCA2 变换、X25519+LWE 混合密钥合成、Winternitz-Merkle 哈希签名溯源及 Mosca HNDL 风险分析。",
+      "part1Title": "第一部分 · AI 网络安全与基础设施加固（M01–M05）",
+      "part2Title": "第二部分 · 后量子密码与抗量子 AI 系统（M06–M10）",
+      "lessons": {
+        "1": {
+          "title": "AI 网络安全威胁全景——自主杀伤链、OWASP 智能体 Top 10 与模型防御目标",
+          "thesis": "区分「保护 AI 自身（MCP/权重/记忆）」与「AI 赋能网络攻防」，借助 OWASP ASI01–ASI10、MITRE ATLAS 与 RAND SL1–SL5 建立可核验威胁模型。"
+        },
+        "2": {
+          "title": "保护 MCP、工具协议、记忆库与多智能体身份链",
+          "thesis": "把每台外部 MCP 服务器、JSON Schema 更新与向量记忆分片视为不可信网络代码，实施清单锁定、衰减权限令牌与出口隔离。"
+        },
+        "3": {
+          "title": "模型权重防窃取（SL1–SL5）、机密 GPU 计算（TEE）与供应链溯源",
+          "thesis": "通过硬件 GPU TEE 远程证明、PCIe 加密传输以及签名的 SBOM/DBOM/MBOM 清单，在激活态下保护 TB 级前沿模型权重不被内部人或宿主机窃取。"
+        },
+        "4": {
+          "title": "自主网络防御——网络推理系统（CRS）、PoC 实证补丁与紫队蜜罐遥测",
+          "thesis": "摒弃纯靠大模型「看代码找漏洞」的幻觉噪音，将语义推理与定向模糊测试、Sanitizer 崩溃实证及自动化回归门禁耦合，扭转攻防天平。"
+        },
+        "5": {
+          "title": "AI 辅助密码分析、深度学习侧信道攻击与恒定时间（Constant-Time）加固",
+          "thesis": "深度学习攻破的不是 AES-256 或 LWE 的纯数学难题，而是硬件功耗、电磁与缓存时序侧信道；防线在于二进制级恒定时间实现与算术掩码。"
+        },
+        "6": {
+          "title": "AI 系统的量子威胁模型——Shor、Grover、Mosca 定理与「先窃取后解密」",
+          "thesis": "用 Mosca 不等式 X + Y > Z 区分 Shor 对 RSA/ECC 的指数级摧毁与 Grover 对 AES-256/SHA-3 的有限影响，立即清查十年期 HNDL 高敏资产。"
+        },
+        "7": {
+          "title": "格密码与 ML-KEM（NIST FIPS 203）——Module-LWE、NTT、FO 变换与失效边界",
+          "thesis": "从零推导模 3329 多项式环上的噪声误差消去机制、藤崎-冈本（FO）隐式拒绝 CCA2 封装防护，以及噪音失衡与随机数重用导致的密钥崩塌。"
+        },
+        "8": {
+          "title": "后量子数字签名（FIPS 204 ML-DSA 与 FIPS 205 SLH-DSA）——权重签名、C2PA 与硬件根基",
+          "thesis": "对比晶格签名 ML-DSA、无状态哈希签名 SLH-DSA 与有状态固件方案 LMS/XMSS，为模型清单 MBOM、C2PA 溯源与 GPU 启动固件选定正确签名底座。"
+        },
+        "9": {
+          "title": "后量子迁移工程——NIST IR 8547、CNSA 2.0、X25519MLKEM768 混合 TLS 与密码敏捷性",
+          "thesis": "面向 2030/2035 硬性淘汰线制定 CBOM 清单与混合 TLS 分波部署顺序，规避握手包分片卡死，并设计防降级攻击的密码敏捷架构。"
+        },
+        "10": {
+          "title": "专题实战实验——纯 Python Module-LWE / ML-KEM、哈希溯源树与 HNDL 攻防评测场",
+          "thesis": "运行并破坏纯 Python 标准库三引擎仿真套件，亲手验证 FO 隐式拒绝、Winternitz-Merkle 篡改拦截、Mosca HNDL 资产清零与攻防风险压降。"
+        }
+      }
     }
   },
   "diagram3d": {

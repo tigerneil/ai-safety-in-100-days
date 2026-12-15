@@ -13,7 +13,7 @@ if str(_REPO_ROOT) not in sys.path:
     sys.path.insert(0, str(_REPO_ROOT))
 
 from labs.phase_01_goodhart.sim import SimConfig, run_all_regimes
-from scripts.verify_course import PHASES
+from scripts.verify_course import PHASES, SPECIAL_MODULES
 
 REPO_URL = "https://github.com/tigerneil/ai-safety-in-100-days"
 PAGES_URL = "https://tigerneil.github.io/ai-safety-in-100-days/"
@@ -111,6 +111,23 @@ PHASE_METADATA: dict[int, dict[str, str]] = {
     },
 }
 
+SPECIAL_MODULE_METADATA: dict[str, dict[str, str]] = {
+    "ai-cybersecurity-and-post-quantum": {
+        "title": "AI Cybersecurity & Post-Quantum Cryptography",
+        "question": (
+            "How do you secure autonomous MCP agents, SL1–SL5 model weights, and GPU TEEs "
+            "while migrating cryptographic roots to FIPS 203/204/205 post-quantum standards?"
+        ),
+        "labTitle": "AI Cyber, LWE/ML-KEM & PQC Provenance Arena",
+        "labHighlight": (
+            "Implements Module-LWE + Fujisaki-Okamoto CCA2 implicit rejection, hybrid X25519+LWE "
+            "combiner, hash-based Winternitz-Merkle MBOM signing, and Mosca HNDL risk analysis."
+        ),
+        "part1Title": "Part I · AI Cybersecurity & Hardened Infrastructure (M01–M05)",
+        "part2Title": "Part II · Post-Quantum Cryptography & Quantum-Safe AI (M06–M10)",
+    }
+}
+
 GUIDES_META: list[dict[str, str]] = [
     {
         "id": "day1",
@@ -128,8 +145,18 @@ GUIDES_META: list[dict[str, str]] = [
         "doc": "SYLLABUS.md",
         "tag": "Master Index",
         "description": (
-            "Full chronological map of all 100 daily titles, 10 capstone simulations, and "
-            "five milestone checkpoints."
+            "Full chronological map of all 100 daily titles, 10 special cyber/PQC modules, "
+            "11 simulation labs, and five milestone checkpoints."
+        ),
+    },
+    {
+        "id": "cyber-pqc",
+        "title": "AI Cybersecurity & Post-Quantum Module",
+        "doc": "modules/ai-cybersecurity-and-post-quantum/README.md",
+        "tag": "Special Module · M01–M10",
+        "description": (
+            "10 technical extension lessons covering OWASP Agentic/MCP security, GPU TEEs, CRS "
+            "defense, Shor/Grover HNDL threats, ML-KEM, ML-DSA, SLH-DSA, and NIST IR 8547."
         ),
     },
     {
@@ -164,22 +191,22 @@ GUIDES_META: list[dict[str, str]] = [
     },
     {
         "id": "glossary",
-        "title": "Technical Glossary (107 Terms)",
+        "title": "Technical Glossary (125 Terms)",
         "doc": "guides/GLOSSARY.md",
         "tag": "Precision Reference",
         "description": (
-            "107 operational definitions and 12 explicit contrast pairs separating commonly "
-            "conflated alignment, security, and control concepts."
+            "125 operational definitions and 16 explicit contrast pairs separating commonly "
+            "conflated alignment, cybersecurity, PQC, and control concepts."
         ),
     },
     {
         "id": "labs",
         "title": "Pure-Python Labs Hub",
         "doc": "labs/README.md",
-        "tag": "10 Simulations",
+        "tag": "11 Simulations",
         "description": (
             "Architecture overview, CLI commands, and optional PyTorch/TransformerLens/Inspect "
-            "extension paths for all 10 labs."
+            "extension paths for all 11 pure-Python labs."
         ),
     },
 ]
@@ -252,11 +279,13 @@ TRACKS_DATA: list[dict[str, object]] = [
             "Phase 6: AI Control & Anti-Scheming (Days 51–60)",
             "Phase 7: Red-Teaming & Telemetry — Days 62, 63, 65, 66, 68",
             "Phase 8: Steganography & Cyber Equilibrium — Days 72, 74, 79",
+            "Special Module: AI Cybersecurity & PQC — Modules 1–10",
         ],
         "flagshipLabs": [
             "phase_05_agent_security",
             "phase_06_ai_control",
             "phase_08_multi_agent",
+            "bonus_ai_cyber_pqc",
         ],
         "proofOfWork": (
             "A capability-isolated tool execution harness blocking indirect prompt injection plus "
@@ -288,6 +317,32 @@ TRACKS_DATA: list[dict[str, object]] = [
         "proofOfWork": (
             "An auditable Claims-Arguments-Evidence safety case for a frontier autonomous agent "
             "paired with concrete defeater conditions and RSP trigger thresholds."
+        ),
+    },
+    {
+        "id": "cyber-pqc",
+        "shortLabel": "AI Cyber & PQC",
+        "title": "Infrastructure & AppSec → AI Cybersecurity & Post-Quantum Architect",
+        "targetRoles": (
+            "AI infrastructure security architect, SL4–SL5 weight custodian & GPU TEE engineer, "
+            "MCP protocol AppSec lead, post-quantum cryptography migration engineer."
+        ),
+        "deepPhases": [
+            "Special Module Part I: AI Cybersecurity, MCP, SL4–5 & CRS (Modules 1–5)",
+            "Special Module Part II: Shor/HNDL, ML-KEM, ML-DSA & Migration (Modules 6–10)",
+            "Phase 5: Agentic Security & Supply Chain — Days 43–50",
+            "Phase 6: AI Control Containment — Days 51–55, 60",
+            "Phase 8 & 9: Cyber Equilibrium & Hardware Roots — Days 72, 74, 88",
+            "Phase 10: Safety Cases & Security Gates — Days 91, 93, 98, 100",
+        ],
+        "flagshipLabs": [
+            "bonus_ai_cyber_pqc",
+            "phase_05_agent_security",
+            "phase_10_safety_cases",
+        ],
+        "proofOfWork": (
+            "An X25519MLKEM768 hybrid TLS + ML-DSA-87 MBOM/MCP gateway manifest paired with "
+            "a Mosca HNDL migration risk ledger under NIST IR 8547 and CNSA 2.0."
         ),
     },
 ]
@@ -420,6 +475,7 @@ def build_goodhart_payload() -> dict[str, object]:
 def build_site_data(repo_root: Path) -> dict[str, object]:
     phases_out: list[dict[str, object]] = []
     days_out: list[dict[str, object]] = []
+    special_modules_out: list[dict[str, object]] = []
     total_words = 0
     total_tests = 0
 
@@ -470,21 +526,75 @@ def build_site_data(repo_root: Path) -> dict[str, object]:
                 }
             )
 
+    total_bonus_lessons = 0
+    for mod_slug, mod_lab, _mod_name, lesson_files in SPECIAL_MODULES:
+        mmeta = SPECIAL_MODULE_METADATA[mod_slug]
+        lab_tests = count_lab_tests(repo_root, mod_lab)
+        total_tests += lab_tests
+        mod_lessons: list[dict[str, object]] = []
+
+        for idx, fname in enumerate(lesson_files, start=1):
+            rel_doc = f"modules/{mod_slug}/{fname}"
+            text = (repo_root / rel_doc).read_text(encoding="utf-8")
+            lines = text.splitlines()
+            first_line = lines[0].strip()
+            prefix = f"# Module {idx}:"
+            title = first_line[len(prefix) :].strip() if first_line.startswith(prefix) else first_line
+            word_count = len(text.split())
+            total_words += word_count
+            total_bonus_lessons += 1
+            meta = parse_day_metadata(lines)
+            mod_lessons.append(
+                {
+                    "number": idx,
+                    "code": f"M{idx:02d}",
+                    "part": 1 if idx <= 5 else 2,
+                    "title": title,
+                    "doc": rel_doc,
+                    "wordCount": word_count,
+                    "estimatedTime": meta["estimatedTime"],
+                    "tracks": meta["tracks"],
+                    "prerequisites": meta["prerequisites"],
+                    "thesis": extract_thesis_excerpt(text),
+                }
+            )
+
+        special_modules_out.append(
+            {
+                "id": mod_slug,
+                "slug": mod_slug,
+                "labSlug": mod_lab,
+                "title": mmeta["title"],
+                "question": mmeta["question"],
+                "overviewDoc": f"modules/{mod_slug}/README.md",
+                "labDoc": f"labs/{mod_lab}/README.md",
+                "labTitle": mmeta["labTitle"],
+                "labHighlight": mmeta["labHighlight"],
+                "part1Title": mmeta["part1Title"],
+                "part2Title": mmeta["part2Title"],
+                "cliCommand": f"python3 -m labs.{mod_lab}",
+                "labTests": lab_tests,
+                "lessons": mod_lessons,
+            }
+        )
+
     return {
         "meta": {
             "title": "AI Safety in 100 Days",
             "repoUrl": REPO_URL,
             "pagesUrl": PAGES_URL,
             "totalDays": len(days_out),
+            "totalBonusLessons": total_bonus_lessons,
             "totalPhases": len(phases_out),
             "totalWords": total_words,
-            "totalLabs": len(phases_out),
+            "totalLabs": len(phases_out) + len(special_modules_out),
             "totalTests": total_tests,
             "pythonVersion": "3.12 stdlib only",
         },
         "goodhartData": build_goodhart_payload(),
         "phases": phases_out,
         "days": days_out,
+        "specialModules": special_modules_out,
         "guides": GUIDES_META,
         "tracks": TRACKS_DATA,
     }
@@ -499,8 +609,8 @@ def main() -> int:
     meta = payload["meta"]
     print(
         f"Wrote {out_path.relative_to(repo_root)}: "
-        f"{meta['totalDays']} days, {meta['totalPhases']} phases, "
-        f"{meta['totalWords']} words, {meta['totalTests']} tests."
+        f"{meta['totalDays']} days + {meta['totalBonusLessons']} module lessons, "
+        f"{meta['totalLabs']} labs, {meta['totalWords']} words, {meta['totalTests']} tests."
     )
     return 0
 

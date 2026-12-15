@@ -57,15 +57,25 @@ Start reading immediately at [Day 1 Origin Manifesto](Day1.md) → [Day 1: What 
 
 ---
 
+## Special Extension Module: AI Cybersecurity & Post-Quantum Cryptography (`M01–M10`)
+
+Beyond the core 100-day alignment spine, the repository includes a **10-lesson special extension track + pure-Python 3.12 lab** uniting **agentic/model cybersecurity** with **NIST post-quantum cryptography transitions (`FIPS 203/204/205`, `NIST IR 8547`, `CNSA 2.0`)**:
+
+- **Curriculum (`10 Lessons`, ~16k words):** [AI Cybersecurity & Post-Quantum Cryptography Overview](modules/ai-cybersecurity-and-post-quantum/README.md) — Part I (`M01–M05`: OWASP Agentic Top 10, MCP security, SL1–SL5 model-weight protection & GPU TEEs, autonomous cyber defense CRS, deep-learning side-channel attacks) + Part II (`M06–M10`: Shor/Grover/Mosca HNDL risk, Module-LWE & ML-KEM FO transform, ML-DSA/SLH-DSA provenance, X25519MLKEM768 hybrid TLS & capstone).
+- **Bonus Lab:** `python3 -m labs.bonus_ai_cyber_pqc` ([Bonus Cyber & PQC Lab](labs/bonus_ai_cyber_pqc/README.md)) — Educational Module-LWE / FO-KEM, hash-based Winternitz-Merkle MBOM signing, and Mosca HNDL + Garfinkel-Dafoe cyber equilibrium analyzer (`12` deterministic `pytest` checks).
+
+---
+
 ## Core Guides & Curriculum Infrastructure
 
-- **[SYLLABUS.md](SYLLABUS.md)** — Clickable 100-day index with exact day titles, phase overviews, lab links, and milestone checkpoints.
+- **[SYLLABUS.md](SYLLABUS.md)** — Clickable 100-day + 10-lesson special extension index with exact titles, phase overviews, lab links, and milestone checkpoints.
 - **[Day1.md](Day1.md)** — Preserves the original March 2020 `# What is safety` commit and opens the modern engineering manifesto.
-- **[Study Tracks & Schedules](guides/STUDY_TRACKS.md)** — Tailored routes for ML Engineers, CS/Math Researchers, Security Engineers, and Policy/Governance Leads across 100-day, 25-day sprint, and weekend cohort schedules.
+- **[Special Module: AI Cyber & PQC](modules/ai-cybersecurity-and-post-quantum/README.md)** — Standalone 10-lesson engineering extension on OWASP Agentic/MCP security, confidential GPU compute, and NIST post-quantum migration (`FIPS 203/204/205`).
+- **[Study Tracks & Schedules](guides/STUDY_TRACKS.md)** — Tailored routes for ML Engineers, CS/Math Researchers, Security Engineers, Policy/Governance Leads, and AI Cyber & PQC Architects.
 - **[Research Taste Manifesto](guides/RESEARCH_TASTE.md)** — Problem selection, value of information, model organisms, falsifiability, spotting cargo-cult safety, steelmanning both sides, and designing 1-week minimal experiments.
 - **[30 / 60 / 90 / 100-Day Action Plans](guides/ACTION_PLANS.md)** — Concrete portfolio blueprints, open-source eval/control deliverables, MATS/lab-caliber memo templates, and breaking into frontier safety teams.
-- **[Technical Glossary](guides/GLOSSARY.md)** — 100+ crisp operational definitions and precision contrasts for commonly confused safety concepts.
-- **[Labs Hub](labs/README.md)** — Execution guide, architecture summary, and optional PyTorch/TransformerLens/Inspect extension paths for all 10 capstone simulations.
+- **[Technical Glossary](guides/GLOSSARY.md)** — 125 crisp operational definitions and precision contrasts for commonly confused safety, cyber, and PQC concepts.
+- **[Labs Hub](labs/README.md)** — Execution guide, architecture summary, and optional PyTorch/TransformerLens/Inspect extension paths for all 11 simulations.
 
 ---
 

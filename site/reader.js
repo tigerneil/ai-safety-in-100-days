@@ -52,6 +52,27 @@
     return d.title;
   }
 
+  function getModuleLoc(mod) {
+    const loc = lang === "zh" ? zhPack?.specialModules?.[mod.id] : null;
+    if (!loc) return mod;
+    return {
+      ...mod,
+      title: loc.title || mod.title,
+      question: loc.question || mod.question,
+      labTitle: loc.labTitle || mod.labTitle,
+      labHighlight: loc.labHighlight || mod.labHighlight,
+      part1Title: loc.part1Title || mod.part1Title,
+      part2Title: loc.part2Title || mod.part2Title,
+    };
+  }
+
+  function getModuleLessonTitle(modId, lesson) {
+    if (lang === "zh" && zhPack?.specialModules?.[modId]?.lessons?.[String(lesson.number)]?.title) {
+      return zhPack.specialModules[modId].lessons[String(lesson.number)].title;
+    }
+    return lesson.title;
+  }
+
   function readerUrlFor(docPath) {
     const suffix = lang === "zh" ? "&lang=zh" : "";
     return `reader.html?doc=${encodeURIComponent(docPath)}${suffix}`;
@@ -288,6 +309,50 @@
       `;
     });
 
+    (courseData.specialModules || []).forEach((rawMod) => {
+      const mod = getModuleLoc(rawMod);
+      const lessons = (mod.lessons || []).filter((l) => {
+        if (!q) return true;
+        const locTitle = getModuleLessonTitle(mod.id, l);
+        return (
+          locTitle.toLowerCase().includes(q) ||
+          l.title.toLowerCase().includes(q) ||
+          l.code.toLowerCase().includes(q) ||
+          `module ${l.number}`.includes(q) ||
+          `第 ${l.number} 节`.includes(q)
+        );
+      });
+      if (lessons.length === 0 && q) return;
+
+      const isExpanded =
+        Boolean(q) ||
+        currentDoc === mod.overviewDoc ||
+        currentDoc === mod.labDoc ||
+        (mod.lessons || []).some((l) => l.doc === currentDoc);
+      const groupLabel = tUi("sidebarSpecialModules", "Special Modules (M01–M10)");
+      const overviewLabel = tUi("sidebarModuleOverview", "Module Overview");
+      const bonusLabLabel = tUi("sidebarBonusLabReadme", "AI Cyber & PQC Lab README");
+
+      html += `
+        <div class="sidebar-group">
+          <button type="button" class="sidebar-phase-toggle" data-sp-toggle="${escapeHtml(mod.id)}" aria-expanded="${isExpanded}">
+            <span>${escapeHtml(groupLabel)}</span>
+            <span aria-hidden="true">${isExpanded ? "▾" : "▸"}</span>
+          </button>
+          <ul class="sidebar-links ${isExpanded ? "" : "is-collapsed"}">
+            <li><a class="sidebar-link ${currentDoc === mod.overviewDoc ? "is-active" : ""}" href="${readerUrlFor(mod.overviewDoc)}">${escapeHtml(overviewLabel)}</a></li>
+            ${lessons
+              .map((l) => {
+                const isAct = l.doc === currentDoc;
+                return `<li><a class="sidebar-link ${isAct ? "is-active" : ""}" href="${readerUrlFor(l.doc)}"><span class="mono" style="font-size:0.74rem;opacity:0.75;">${escapeHtml(l.code)}</span><span>${escapeHtml(getModuleLessonTitle(mod.id, l))}</span></a></li>`;
+              })
+              .join("")}
+            <li><a class="sidebar-link ${currentDoc === mod.labDoc ? "is-active" : ""}" href="${readerUrlFor(mod.labDoc)}">${escapeHtml(bonusLabLabel)}</a></li>
+          </ul>
+        </div>
+      `;
+    });
+
     nav.innerHTML = html;
 
     nav.querySelectorAll(".sidebar-phase-toggle").forEach((btn) => {
@@ -331,7 +396,60 @@
 
     const idx = courseData.days.findIndex((d) => d.doc === currentDoc);
     if (idx === -1) {
-      pager.innerHTML = "";
+      let modMatch = null;
+      let lesIdx = -1;
+      for (const rawMod of courseData.specialModules || []) {
+        const lIdx = (rawMod.lessons || []).findIndex((l) => l.doc === currentDoc);
+        if (lIdx !== -1) {
+          modMatch = getModuleLoc(rawMod);
+          lesIdx = lIdx;
+          break;
+        }
+      }
+      if (!modMatch) {
+        pager.innerHTML = "";
+        return;
+      }
+
+      const lessons = modMatch.lessons || [];
+      const prevLes = lesIdx > 0 ? lessons[lesIdx - 1] : null;
+      const nextLes = lesIdx < lessons.length - 1 ? lessons[lesIdx + 1] : null;
+
+      let mHtml = "";
+      if (prevLes) {
+        const padPrev = String(prevLes.number).padStart(2, "0");
+        mHtml += `
+          <a class="pager-card" href="${readerUrlFor(prevLes.doc)}">
+            <span class="pager-dir">${escapeHtml(tUi("prevModule", `← Previous · M${padPrev}`, { num: padPrev }))}</span>
+            <span class="pager-title">${escapeHtml(getModuleLessonTitle(modMatch.id, prevLes))}</span>
+          </a>
+        `;
+      } else {
+        mHtml += `
+          <a class="pager-card" href="${readerUrlFor(modMatch.overviewDoc)}">
+            <span class="pager-dir">← ${escapeHtml(tUi("sidebarModuleOverview", "Module Overview"))}</span>
+            <span class="pager-title">${escapeHtml(modMatch.title)}</span>
+          </a>
+        `;
+      }
+
+      if (nextLes) {
+        const padNext = String(nextLes.number).padStart(2, "0");
+        mHtml += `
+          <a class="pager-card is-next" href="${readerUrlFor(nextLes.doc)}">
+            <span class="pager-dir">${escapeHtml(tUi("nextModule", `Next · M${padNext} →`, { num: padNext }))}</span>
+            <span class="pager-title">${escapeHtml(getModuleLessonTitle(modMatch.id, nextLes))}</span>
+          </a>
+        `;
+      } else {
+        mHtml += `
+          <a class="pager-card is-next" href="${readerUrlFor(modMatch.labDoc)}">
+            <span class="pager-dir">${escapeHtml(tUi("sidebarBonusLabReadme", "AI Cyber & PQC Lab README"))} →</span>
+            <span class="pager-title">${escapeHtml(modMatch.labTitle)}</span>
+          </a>
+        `;
+      }
+      pager.innerHTML = mHtml;
       return;
     }
 
@@ -470,7 +588,14 @@
           const pObj = courseData.phases.find(
             (p) => p.overviewDoc === currentDoc || p.labDoc === currentDoc
           );
-          if (pObj) activePhaseNum = pObj.number;
+          if (pObj) {
+            activePhaseNum = pObj.number;
+          } else if (
+            currentDoc.startsWith("modules/ai-cybersecurity-and-post-quantum/") ||
+            currentDoc.startsWith("labs/bonus_ai_cyber_pqc/")
+          ) {
+            activePhaseNum = 5;
+          }
         }
       }
       window.CourseOrgs.renderPhaseOrgsStrip("reader-orgs", activePhaseNum, lang);

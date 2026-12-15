@@ -59,6 +59,25 @@
     return track;
   }
 
+  function getSpecialModuleLoc(mod) {
+    const loc = LANG === "zh" ? zhPack?.specialModules?.[mod.id] : null;
+    if (!loc) return mod;
+    const localizedLessons = (mod.lessons || []).map((les) => {
+      const lloc = loc.lessons?.[String(les.number)];
+      return lloc ? { ...les, ...lloc } : les;
+    });
+    return {
+      ...mod,
+      title: loc.title || mod.title,
+      question: loc.question || mod.question,
+      labTitle: loc.labTitle || mod.labTitle,
+      labHighlight: loc.labHighlight || mod.labHighlight,
+      part1Title: loc.part1Title || mod.part1Title,
+      part2Title: loc.part2Title || mod.part2Title,
+      lessons: localizedLessons,
+    };
+  }
+
   function readerHref(docPath) {
     const langSuffix = LANG === "zh" ? "&lang=zh" : "";
     return `${SITE_BASE}/reader.html?doc=${encodeURIComponent(docPath)}${langSuffix}`;
@@ -402,6 +421,88 @@
     });
   }
 
+  function renderSpecialModule() {
+    const host = document.getElementById("special-module-card");
+    if (!host || !courseData) return;
+
+    const mods = courseData.specialModules || [];
+    if (mods.length === 0) {
+      host.innerHTML = "";
+      return;
+    }
+
+    const badgeText = tUi("specialModuleBadge", "SPECIAL EXTENSION · 10 LESSONS");
+    const overviewLabel = tUi("specialModuleOverview", "Module Overview →");
+    const labLabel = tUi("specialModuleLabLabel", "Bonus Lab README →");
+    const copyLabel = tUi("copy", "Copy");
+    const wordUnit = tUi("wordUnit", "w");
+
+    host.innerHTML = mods
+      .map((rawMod) => {
+        const mod = getSpecialModuleLoc(rawMod);
+        const lessons = mod.lessons || [];
+        const part1 = lessons.filter((l) => l.part === 1);
+        const part2 = lessons.filter((l) => l.part === 2);
+
+        const renderPartRows = (rows, codeCls) =>
+          rows
+            .map(
+              (l) => `
+              <li class="special-lesson-row">
+                <span class="special-lesson-code ${codeCls}">${escapeHtml(l.code)}</span>
+                <div class="special-lesson-body">
+                  <a class="special-lesson-title" href="${readerHref(l.doc)}">${escapeHtml(l.title)}</a>
+                  <p class="special-lesson-thesis">${escapeHtml(l.thesis || "")}</p>
+                </div>
+                <span class="special-lesson-words tabular">${l.wordCount.toLocaleString()} ${escapeHtml(wordUnit)}</span>
+              </li>
+            `
+            )
+            .join("");
+
+        return `
+          <article class="special-module-card">
+            <div class="special-module-head">
+              <div class="special-module-meta">
+                <span class="special-module-badge">${escapeHtml(badgeText)}</span>
+                <h3 class="special-module-name">${escapeHtml(mod.title)}</h3>
+                <p class="special-module-question">${escapeHtml(mod.question)}</p>
+              </div>
+              <div class="special-module-actions">
+                <div class="cli-bar">
+                  <code>${escapeHtml(mod.cliCommand)}</code>
+                  <button type="button" class="copy-btn" data-cli="${escapeHtml(mod.cliCommand)}">${escapeHtml(copyLabel)}</button>
+                </div>
+                <div class="special-module-links">
+                  <a class="text-link" href="${readerHref(mod.overviewDoc)}">${escapeHtml(overviewLabel)}</a>
+                  <a class="text-link" href="${readerHref(mod.labDoc)}">${escapeHtml(labLabel)}</a>
+                </div>
+              </div>
+            </div>
+            <div class="special-module-columns">
+              <div class="special-part">
+                <h4 class="special-part-title">${escapeHtml(mod.part1Title || "Part I · AI Cybersecurity (M01–M05)")}</h4>
+                <ul class="special-lesson-list">
+                  ${renderPartRows(part1, "is-part1")}
+                </ul>
+              </div>
+              <div class="special-part">
+                <h4 class="special-part-title">${escapeHtml(mod.part2Title || "Part II · Post-Quantum Cryptography (M06–M10)")}</h4>
+                <ul class="special-lesson-list">
+                  ${renderPartRows(part2, "is-part2")}
+                </ul>
+              </div>
+            </div>
+          </article>
+        `;
+      })
+      .join("");
+
+    host.querySelectorAll("button[data-cli]").forEach((btn) => {
+      attachCopyHandler(btn, btn.getAttribute("data-cli"), copyLabel);
+    });
+  }
+
   function renderLabsGrid() {
     const grid = document.getElementById("labs-grid");
     if (!grid || !courseData) return;
@@ -410,7 +511,7 @@
     const readLabLabel = tUi("readLabGuide", "Read Lab Guide →");
     const sourceLabel = tUi("source", "Source ↗");
 
-    grid.innerHTML = courseData.phases
+    const phaseCards = courseData.phases
       .map((rawPhase) => {
         const p = getPhaseLoc(rawPhase);
         const sourceUrl = `${REPO_URL}/tree/master/labs/${p.labSlug}`;
@@ -445,6 +546,48 @@
         `;
       })
       .join("");
+
+    const bonusCards = (courseData.specialModules || [])
+      .map((rawMod) => {
+        const mod = getSpecialModuleLoc(rawMod);
+        const sourceUrl = `${REPO_URL}/tree/master/labs/${mod.labSlug}`;
+        const badgeTag = tUi("specialModuleBadge", "SPECIAL MODULE · BONUS LAB");
+        const testsBadge = tUi("testsBadge", `${mod.labTests} pytest checks`, { tests: mod.labTests });
+        const lessons = mod.lessons || [];
+        const capstone = lessons[lessons.length - 1];
+        const capstoneLabel =
+          LANG === "zh" ? "M10 专题压轴演练" : "M10 Capstone Drill";
+        return `
+          <article class="lab-entry is-bonus">
+            <div>
+              <div class="lab-top">
+                <span class="lab-phase-tag">${escapeHtml(badgeTag)}</span>
+                <span class="lab-tests-tag tabular">${escapeHtml(testsBadge)}</span>
+              </div>
+              <h3 class="lab-title">${escapeHtml(mod.labTitle)}</h3>
+              <p class="lab-desc">${escapeHtml(mod.labHighlight)}</p>
+            </div>
+            <div style="display:flex;flex-direction:column;gap:0.75rem;">
+              <div class="cli-bar">
+                <code>${escapeHtml(mod.cliCommand)}</code>
+                <button type="button" class="copy-btn" data-cli="${escapeHtml(mod.cliCommand)}">${escapeHtml(copyLabel)}</button>
+              </div>
+              <div class="lab-links">
+                <a class="text-link" href="${readerHref(mod.labDoc)}">${escapeHtml(readLabLabel)}</a>
+                ${
+                  capstone
+                    ? `<a class="text-link" href="${readerHref(capstone.doc)}">${escapeHtml(capstoneLabel)}</a>`
+                    : ""
+                }
+                <a class="text-link" href="${escapeHtml(sourceUrl)}" target="_blank" rel="noopener noreferrer">${escapeHtml(sourceLabel)}</a>
+              </div>
+            </div>
+          </article>
+        `;
+      })
+      .join("");
+
+    grid.innerHTML = phaseCards + bonusCards;
 
     grid.querySelectorAll("button[data-cli]").forEach((btn) => {
       attachCopyHandler(btn, btn.getAttribute("data-cli"), copyLabel);
@@ -592,6 +735,7 @@
     renderPhaseFilterPills();
     initCurriculumControls();
     renderCurriculumList();
+    renderSpecialModule();
     renderLabsGrid();
     renderTracksSection();
   }
